@@ -9,14 +9,86 @@ dengan antarmuka buku catatan terbuka yang serasi dengan tema ruang baca.
 
 from __future__ import annotations
 
+import importlib
+import os
+import sys
+
 import streamlit as st
-import streamlit.components.v1 as components
+
+_WATCHED_SRC_MODULES = (
+    "src.config",
+    "src.styles",
+    "src.ui_helpers",
+    "src.room_builder",
+    "src.views.search_lab",
+)
+
+
+def _refresh_stale_src_modules() -> None:
+    """Sinkronkan modul `src.*` di sys.modules terhadap berkas terbaru di disk.
+
+    Pada Streamlit Community Cloud, `git pull` memperbarui berkas ke dalam proses
+    Python yang sedang berjalan. Jika modul seperti `src.styles` masih tertahan di
+    `sys.modules` versi lama, `from src.styles import ...` akan gagal dengan
+    ImportError. Fungsi ini hanya me-reload modul bila mtime berkas berubah.
+    """
+    for mod_name in _WATCHED_SRC_MODULES:
+        mod = sys.modules.get(mod_name)
+        if mod is None:
+            continue
+        mod_file = getattr(mod, "__file__", None)
+        if not mod_file or not os.path.exists(mod_file):
+            continue
+        try:
+            disk_mtime = os.path.getmtime(mod_file)
+        except OSError:
+            continue
+        if getattr(mod, "__app_loaded_mtime__", None) != disk_mtime:
+            try:
+                reloaded = importlib.reload(mod)
+            except KeyError:
+                sys.modules.pop(mod_name, None)
+                reloaded = importlib.import_module(mod_name)
+            setattr(reloaded, "__app_loaded_mtime__", disk_mtime)
+
+
+def _stamp_src_module_mtimes() -> None:
+    """Catat mtime awal modul `src.*` agar rerun biasa tidak memicu reload."""
+    for mod_name in _WATCHED_SRC_MODULES:
+        mod = sys.modules.get(mod_name)
+        mod_file = getattr(mod, "__file__", None) if mod is not None else None
+        if mod is not None and mod_file and os.path.exists(mod_file):
+            if getattr(mod, "__app_loaded_mtime__", None) is None:
+                try:
+                    setattr(mod, "__app_loaded_mtime__", os.path.getmtime(mod_file))
+                except OSError:
+                    pass
+
+
+_refresh_stale_src_modules()
 
 from src.data_loader import load_research_bundle
-from src.room_builder import render_study_room_html
+from src.room_builder import TEMPLATE_PATH, render_study_room_html
 from src.styles import inject_notebook_search_css
 from src.ui_helpers import render_button
 from src.views.search_lab import render_search_lab
+
+_stamp_src_module_mtimes()
+
+
+def _render_room_iframe(room_html: str) -> None:
+    """Render HTML Ruang Baca 3D memakai `st.iframe` (tanpa warning deprecated)."""
+    if hasattr(st, "iframe"):
+        st.iframe(
+            room_html,
+            width="stretch",
+            height=900,
+            alt="Ruang Baca 3D Interaktif Semantic Library",
+        )
+    else:
+        import streamlit.components.v1 as components
+
+        components.html(room_html, height=900, scrolling=False)
 
 
 def _inject_fullscreen_room_chrome() -> None:
@@ -47,7 +119,9 @@ def _inject_fullscreen_room_chrome() -> None:
             max-width: 100vw !important;
         }
         div[data-testid="stHtml"],
+        div[data-testid="stIFrame"],
         iframe[title="st.iframe"],
+        iframe[title="Ruang Baca 3D Interaktif Semantic Library"],
         iframe {
             position: fixed !important;
             inset: 0 !important;
@@ -113,9 +187,13 @@ def main() -> None:
     # MODE 1 (DEFAULT): RUANG BACA 3D THREE.JS + PENJAGA PERPUSTAKAAN + 10 BUKU TERBUKA
     if st.session_state["view_surface"] == "3d_room":
         _inject_fullscreen_room_chrome()
-        sig = f"bookv2_{bundle.source_mode}_{len(bundle.docs_df) if bundle.docs_df is not None else 0}_{bundle.has_embeddings}"
+        tpl_mtime = int(os.path.getmtime(TEMPLATE_PATH)) if TEMPLATE_PATH.exists() else 0
+        sig = (
+            f"bookv3_{tpl_mtime}_{bundle.source_mode}_"
+            f"{len(bundle.docs_df) if bundle.docs_df is not None else 0}_{bundle.has_embeddings}"
+        )
         room_html = render_study_room_html(sig)
-        components.html(room_html, height=900, scrolling=False)
+        _render_room_iframe(room_html)
 
         if st.button(
             "Tanya Penjaga · Live E5 →",

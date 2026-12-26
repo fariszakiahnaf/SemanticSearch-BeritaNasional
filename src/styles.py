@@ -1687,36 +1687,65 @@ def inject_notebook_search_css() -> None:
 
 
 def render_blank_notebook_page() -> str:
-    """Tampilan kertas buku kosong dengan pena tergeletak sebelum user mengetik pencarian."""
+    """Tampilan kertas buku kosong dengan garis panduan pensil samar sebelum user mencari."""
     return """
-    <div class="nb-blank-sheet" aria-live="polite">
-        <svg class="nb-resting-pen" viewBox="0 0 210 110" width="194" height="100" aria-hidden="true">
-            <ellipse cx="106" cy="86" rx="76" ry="7" fill="rgba(61,49,39,0.12)"/>
-            <g transform="translate(36, 72) rotate(-14)">
-                <path d="M0 0 L18 -11 L132 -11 C141 -11, 145 -6, 145 0 C145 6, 141 11, 132 11 L18 11 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.8" stroke-linejoin="round"/>
-                <rect x="30" y="-11" width="9" height="22" fill="#e8cd70" stroke="#221b15" stroke-width="1.4"/>
-                <path d="M0 0 L22 -9 L22 9 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.5" stroke-linejoin="round"/>
-                <line x1="2" y1="0" x2="15" y2="0" stroke="#221b15" stroke-width="1.2"/>
-                <circle cx="14" cy="0" r="1.6" fill="#221b15"/>
-                <path d="M98 -11 L134 -11 L134 -15 L100 -15" fill="none" stroke="#c2a25e" stroke-width="2.2" stroke-linecap="round"/>
-            </g>
+    <div class="nb-blank-sheet" aria-live="polite" style="padding:1.25rem 0.5rem;">
+        <div style="font-family:var(--hand);font-size:1.7rem;font-weight:700;color:#221b15;margin-bottom:0.2rem;">
+            Results &amp; Overview
+        </div>
+        <svg viewBox="0 0 200 10" width="180" height="8" aria-hidden="true" style="margin-bottom:1rem;">
+            <path d="M4 6 Q 60 2, 120 5 T 196 4" fill="none" stroke="#3d3127" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 8.5 Q 95 6.5, 178 7.5" fill="none" stroke="#8a6c4c" stroke-width="1.1" stroke-linecap="round"/>
         </svg>
-        <div class="nb-blank-title">Lembar hasil masih kosong...</div>
-        <div class="nb-blank-sub">
-            Ketik kata kunci di kotak pencarian di atas (lalu tekan <strong>Enter</strong>) atau pilih salah satu catatan contoh query cepat — pena akan mulai menuliskan grafik sketsa dan hasil berita langsung di buku ini.
+        <div style="width:100%;max-width:740px;opacity:0.24;pointer-events:none;" aria-hidden="true">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1rem;">
+                <svg viewBox="0 0 280 118" width="100%" style="display:block;">
+                    <line x1="24" y1="100" x2="266" y2="100" stroke="#6e5f52" stroke-width="1.4"/>
+                    <line x1="24" y1="100" x2="24" y2="14" stroke="#6e5f52" stroke-width="1.4"/>
+                    <line x1="24" y1="68" x2="260" y2="68" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+                    <line x1="24" y1="36" x2="260" y2="36" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+                </svg>
+                <svg viewBox="0 0 280 118" width="100%" style="display:block;">
+                    <line x1="24" y1="100" x2="266" y2="100" stroke="#6e5f52" stroke-width="1.4"/>
+                    <line x1="24" y1="100" x2="24" y2="14" stroke="#6e5f52" stroke-width="1.4"/>
+                    <line x1="24" y1="68" x2="260" y2="68" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+                    <line x1="24" y1="36" x2="260" y2="36" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+                </svg>
+            </div>
+            <div style="border:1.4px solid #6e5f52;border-radius:6px;overflow:hidden;">
+                <div style="height:26px;border-bottom:1.4px solid #6e5f52;background:rgba(194,162,94,0.16);"></div>
+                <div style="height:28px;border-bottom:1px solid #8a7968;"></div>
+                <div style="height:28px;border-bottom:1px solid #8a7968;"></div>
+                <div style="height:28px;"></div>
+            </div>
+        </div>
+        <div class="nb-blank-sub" style="margin-top:0.9rem;">
+            Lembar hasil masih kosong — ketik kata kunci di atas (lalu tekan <strong>Enter</strong>) atau pilih contoh query cepat untuk melihat pena menuliskan grafik sketsa dan daftar berita di buku ini.
         </div>
     </div>
     """
 
 
 def render_writing_notebook_loader(query: str, method_label: str) -> str:
-    """Animasi SVG tangan memegang pena menulis langsung di kertas kosong saat mencari."""
+    """Animasi SVG pena tinta hitam-emas (tanpa tangan) menulis langsung di kertas kosong."""
     q_short = query.strip()
     if len(q_short) > 64:
         q_short = q_short[:64] + "…"
     return f"""
     <div class="nb-writing-loader" role="status" aria-live="polite">
-        <svg viewBox="0 0 340 232" width="335" height="228" aria-hidden="true">
+        <svg viewBox="0 0 360 236" width="355" height="232" aria-hidden="true" style="overflow:visible;">
+            <defs>
+                <linearGradient id="nbGoldNib" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f7e5a8"/>
+                    <stop offset="52%" stop-color="#cfa345"/>
+                    <stop offset="100%" stop-color="#87611a"/>
+                </linearGradient>
+                <linearGradient id="nbBarrel" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#474340"/>
+                    <stop offset="35%" stop-color="#1f1c1a"/>
+                    <stop offset="100%" stop-color="#0d0b0a"/>
+                </linearGradient>
+            </defs>
             <path class="nb-wp-head" d="M84 30 Q 170 24, 256 30" fill="none" stroke="#3d3127" stroke-width="2.4" stroke-linecap="round"/>
             <path class="nb-wp-curve" d="M36 108 L36 58 M36 108 L152 108 M44 70 Q 76 72, 94 90 T 146 101" fill="none" stroke="#3d3127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="186" y1="108" x2="304" y2="108" stroke="#3d3127" stroke-width="1.8" stroke-linecap="round"/>
@@ -1726,20 +1755,22 @@ def render_writing_notebook_loader(query: str, method_label: str) -> str:
             <path class="nb-ink-1" d="M36 148 Q 95 142, 155 148 T 296 146" fill="none" stroke="#2c2117" stroke-width="2.2" stroke-linecap="round"/>
             <path class="nb-ink-2" d="M36 174 Q 100 169, 165 175 T 278 173" fill="none" stroke="#5a3316" stroke-width="2.1" stroke-linecap="round"/>
             <path class="nb-ink-3" d="M36 200 Q 92 195, 154 201 T 242 199" fill="none" stroke="#2c2117" stroke-width="2.1" stroke-linecap="round"/>
+            <!-- Sleek Black-and-Gold Fountain Pen ONLY (NO HAND!) -->
             <g class="nb-pen-mover">
-                <g transform="translate(0, 0)">
-                    <path d="M0 0 L9 -17 L44 -52 C49 -57, 56 -50, 51 -45 L16 -10 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M0 0 L7 -13 L14 -6 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.4" stroke-linejoin="round"/>
-                    <line x1="2" y1="-2" x2="9" y2="-9" stroke="#221b15" stroke-width="1.1"/>
-                    <ellipse cx="32" cy="-22" rx="13" ry="8" transform="rotate(-38 32 -22)" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
-                    <ellipse cx="42" cy="-16" rx="14" ry="9" transform="rotate(-24 42 -16)" fill="#e8be9e" stroke="#3d3127" stroke-width="1.4"/>
-                    <path d="M34 -34 C46 -44, 62 -36, 68 -20 L52 -8 C44 -14, 34 -22, 34 -34 Z" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
-                    <path d="M56 -28 L78 -42 L90 -24 L66 -10 Z" fill="#6b4730" stroke="#221b15" stroke-width="1.5"/>
-                    <circle class="nb-spark" cx="-3" cy="2" r="2.8" fill="#d98c45"/>
+                <g transform="rotate(-36)">
+                    <path d="M0 0 L19 -6.5 L24 -5 L24 5 L19 6.5 Z" fill="url(#nbGoldNib)" stroke="#2b1e0a" stroke-width="1.2" stroke-linejoin="round"/>
+                    <line x1="0.8" y1="0" x2="13" y2="0" stroke="#2b1e0a" stroke-width="1"/>
+                    <circle cx="13.5" cy="0" r="1.2" fill="#2b1e0a"/>
+                    <path d="M23 -5.4 L48 -7.4 L48 7.4 L23 5.4 Z" fill="#252220" stroke="#110f0d" stroke-width="1.1"/>
+                    <rect x="46.5" y="-7.7" width="3.8" height="15.4" rx="1" fill="url(#nbGoldNib)" stroke="#2b1e0a" stroke-width="0.8"/>
+                    <path d="M50 -7.7 L128 -8.8 C136 -8.8, 140 -4.8, 140 0 C140 4.8, 136 8.8, 128 8.8 L50 7.7 Z" fill="url(#nbBarrel)" stroke="#0e0c0a" stroke-width="1.1"/>
+                    <path d="M54 -4.5 L124 -5.3" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="92" y="-8.3" width="3.2" height="16.6" fill="url(#nbGoldNib)"/>
+                    <path d="M98 -8.3 L130 -8.3 L130 -11.4 L99 -10.9" fill="none" stroke="url(#nbGoldNib)" stroke-width="2.1" stroke-linecap="round"/>
                 </g>
             </g>
         </svg>
-        <div class="nb-writing-title">Menulis hasil ke lembar buku catatan...</div>
+        <div class="nb-writing-title">Pena sedang menuliskan hasil ke buku catatan...</div>
         <div class="nb-writing-sub">Menyusun sketsa grafik &amp; peringkat <strong>{html.escape(method_label)}</strong> untuk <em>“{html.escape(q_short)}”</em></div>
     </div>
     """

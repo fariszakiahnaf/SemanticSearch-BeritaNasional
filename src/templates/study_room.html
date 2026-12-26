@@ -656,7 +656,7 @@
   }
 
   /* =========================================================================
-     FOUNTAIN PEN WRITING-IN-NOTEBOOK ANIMATION (WHILE SEARCHING!)
+     DIRECT PEN-ONLY WRITING ANIMATION (MATCHING REFERENCE VIDEO — NO HAND!)
      ========================================================================= */
   .typing-quill-hint {
     display: inline-flex; align-items: center; gap: 5px;
@@ -670,129 +670,61 @@
     100% { transform: translate(3px, -2px) rotate(6deg); }
   }
 
-  /* Blank Dot-Grid Right Page (Before User Searches!) */
-  .blank-paper-stage {
-    min-height: 495px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 28px 20px; text-align: center;
-    position: relative;
+  /* Blank Page Faint Pencil Blueprint Guides (Frame 00:00 of reference video!) */
+  .blueprint-ghost {
+    opacity: 0.24;
+    user-select: none;
+    pointer-events: none;
   }
-  .blank-paper-caption {
-    font-family: var(--hand); font-size: 22px; font-weight: 700;
-    color: rgba(61, 49, 39, 0.72); margin-top: 12px;
-  }
-  .blank-paper-sub {
-    font-family: var(--hand-body); font-size: 15.5px; color: rgba(92, 77, 64, 0.85);
-    max-width: 34ch; margin-top: 6px; line-height: 1.45;
-  }
-  .resting-pen-svg {
-    filter: drop-shadow(3px 6px 5px rgba(45, 28, 14, 0.22));
-    animation: penIdleFloat 3.4s ease-in-out infinite alternate;
-  }
-  @keyframes penIdleFloat {
-    0%   { transform: translateY(0px) rotate(-1.5deg); }
-    100% { transform: translateY(-4px) rotate(1.5deg); }
+  .blueprint-hint {
+    font-family: var(--hand-body); font-size: 14.5px; color: rgba(92, 77, 64, 0.78);
+    text-align: center; margin-top: 10px; font-style: italic;
   }
 
-  /* Phase 2A: Hand Holding Fountain Pen Writing Directly on Blank Dot-Grid Paper! */
-  .writing-stage {
-    min-height: 495px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 16px 12px; text-align: center;
-    position: relative;
+  /* Sleek Black-and-Gold Fountain Pen Actor (NO HAND — Gold Nib Anchored at 0,0!) */
+  .direct-pen-actor {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1px; height: 1px;
+    pointer-events: none;
+    z-index: 30;
+    will-change: transform, opacity;
+    transition: opacity 280ms ease-out;
   }
-  .writing-caption {
-    font-family: var(--hand); font-size: 21px; font-weight: 700;
-    color: var(--book-ink); margin-top: 6px;
+  .direct-pen-actor svg {
+    position: absolute;
+    left: -10px;
+    top: -136px;
+    overflow: visible;
+    filter: drop-shadow(5px 9px 6px rgba(34, 22, 12, 0.26));
   }
-  .writing-sub {
-    font-family: var(--hand-body); font-size: 15.5px; color: var(--book-ink-2);
-    max-width: 36ch; margin-top: 4px; line-height: 1.38;
+
+  /* Initial hidden-ink state during direct pen-drawing (driven 1:1 by JS rAF!) */
+  .pen-canvas-wrap { position: relative; }
+  .pen-canvas-wrap.is-pen-drawing .pen-wipe {
+    clip-path: inset(0 100% 0 0);
   }
-  .hand-pen-mover {
+  .pen-canvas-wrap.is-pen-drawing .pen-fade {
+    opacity: 0;
+  }
+  .pen-canvas-wrap.is-pen-drawing .pen-axes {
+    opacity: 0.22;
+  }
+  .pen-canvas-wrap.is-pen-drawing .pen-dot {
+    opacity: 0;
+  }
+  .pen-canvas-wrap.is-pen-drawing .pen-bar {
     transform-box: fill-box;
-    animation: handWriteFullPage 1.15s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
-  }
-  .wp-head-stroke  { stroke-dasharray: 185; stroke-dashoffset: 185; animation: wpDraw 0.26s 0.02s ease-out forwards; }
-  .wp-chart-curve  { stroke-dasharray: 190; stroke-dashoffset: 190; animation: wpDraw 0.30s 0.24s ease-out forwards; }
-  .wp-bar-1        { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: wpBarGrow 0.22s 0.44s ease-out forwards; }
-  .wp-bar-2        { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: wpBarGrow 0.22s 0.52s ease-out forwards; }
-  .wp-bar-3        { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); animation: wpBarGrow 0.22s 0.60s ease-out forwards; }
-  .wp-row-1        { stroke-dasharray: 245; stroke-dashoffset: 245; animation: wpDraw 0.24s 0.62s ease-out forwards; }
-  .wp-row-2        { stroke-dasharray: 225; stroke-dashoffset: 225; animation: wpDraw 0.24s 0.78s ease-out forwards; }
-  .wp-row-3        { stroke-dasharray: 195; stroke-dashoffset: 195; animation: wpDraw 0.24s 0.92s ease-out forwards; }
-  .ink-spark       { animation: sparkPulse 0.45s ease-in-out infinite alternate; }
-
-  @keyframes handWriteFullPage {
-    0%   { transform: translate(75px, 24px) rotate(-5deg); }
-    20%  { transform: translate(235px, 26px) rotate(3deg); }
-    30%  { transform: translate(42px, 98px) rotate(-6deg); }
-    46%  { transform: translate(152px, 74px) rotate(4deg); }
-    56%  { transform: translate(262px, 92px) rotate(-3deg); }
-    64%  { transform: translate(42px, 152px) rotate(-5deg); }
-    78%  { transform: translate(265px, 154px) rotate(3deg); }
-    84%  { transform: translate(42px, 180px) rotate(-5deg); }
-    94%  { transform: translate(248px, 182px) rotate(2deg); }
-    100% { transform: translate(210px, 204px) rotate(4deg); }
-  }
-  @keyframes wpDraw {
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes wpBarGrow {
-    to { transform: scaleY(1); }
-  }
-  @keyframes sparkPulse {
-    0%   { opacity: 0.35; transform: scale(0.85); }
-    100% { opacity: 1; transform: scale(1.22); }
-  }
-
-  /* Phase 2B: Progressive Ink-Writing Reveal on REAL Charts & Table Rows! */
-  .ink-write-reveal { position: relative; }
-  .ink-write-reveal .ink-wipe-head {
-    animation: inkWipeRight 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .ink-write-reveal .draw-curve-line {
-    stroke-dasharray: 560; stroke-dashoffset: 560;
-    animation: wpDraw 680ms 120ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-  }
-  .ink-write-reveal .draw-area-wash {
-    opacity: 0; animation: inkFadeIn 480ms 420ms ease-out forwards;
-  }
-  .ink-write-reveal .draw-bar-grow {
-    transform-box: fill-box; transform-origin: bottom;
+    transform-origin: bottom;
     transform: scaleY(0);
-    animation: wpBarGrow 420ms calc(180ms + var(--bi, 0) * 90ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  .ink-write-reveal .ink-row-write {
-    animation: inkWipeRight 420ms calc(320ms + var(--ri, 0) * 95ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  .pen-canvas-wrap.is-pen-drawing .pen-table-shell {
+    border-color: rgba(61, 49, 39, 0.22);
+    background: rgba(255, 252, 245, 0.35);
   }
-  .ink-write-reveal .ink-foot-write {
-    opacity: 0; animation: inkFadeIn 380ms 920ms ease-out forwards;
-  }
-  @keyframes inkWipeRight {
-    0%   { opacity: 0.15; clip-path: inset(0 100% 0 0); }
-    100% { opacity: 1; clip-path: inset(0 0 0 0); }
-  }
-  @keyframes inkFadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Floating Live Pen Sweeping Across the Real Results While Writing Them! */
-  .live-pen-sweep {
-    position: absolute; top: 0; left: 0; width: 72px; height: 72px;
-    pointer-events: none; z-index: 12;
-    filter: drop-shadow(3px 5px 4px rgba(45, 28, 14, 0.28));
-    animation: livePenFinish 1280ms cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
-  }
-  @keyframes livePenFinish {
-    0%   { opacity: 1; transform: translate(18px, 68px) rotate(-8deg); }
-    24%  { opacity: 1; transform: translate(220px, 95px) rotate(4deg); }
-    42%  { opacity: 1; transform: translate(345px, 115px) rotate(-4deg); }
-    54%  { opacity: 1; transform: translate(42px, 245px) rotate(-6deg); }
-    72%  { opacity: 1; transform: translate(310px, 275px) rotate(3deg); }
-    86%  { opacity: 1; transform: translate(230px, 355px) rotate(2deg); }
-    100% { opacity: 0; transform: translate(300px, 330px) rotate(16deg) scale(0.92); }
+  .pen-canvas-wrap.is-pen-drawing .pen-note-card {
+    opacity: 0;
+    transform: rotate(-2deg) translateY(6px);
   }
 
   /* Accessible Keyboard Fallback Directory */
@@ -1043,7 +975,7 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
 
-    let searchTimer = null;
+    let penAnimRaf = null;
     let flipMidTimer = null;
     let flipEndTimer = null;
     let closeStageTimer = null;
@@ -1060,7 +992,7 @@
       clockSpinCurrent: 0,
       mouseX: 0, mouseY: 0,
       webglReady: false,
-      search: { q: "", method: "Hybrid (RRF)", cat: "Semua", topK: 8, onlyGT: false, showTokens: true, selectedDocId: null, hasSearched: false, isWriting: false, justRevealed: false },
+      search: { q: "", method: "Hybrid (RRF)", cat: "Semua", topK: 8, onlyGT: false, showTokens: true, selectedDocId: null, hasSearched: false, animatePen: false },
       compareQ: "P3",
       setAMetric: "MAP@10",
       setBMetric: "MAP@10",
@@ -1230,83 +1162,302 @@
     const MAGNIFIER_SVG = `<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2d231b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="13.5" r="8" fill="#d9e5ec" fill-opacity="0.7"/><line x1="19.5" y1="19.5" x2="27.5" y2="27.5" stroke-width="3.2" stroke="#6d5039"/><path d="M10 11a4.5 4.5 0 0 1 5-2" stroke="#ffffff" stroke-width="1.6"/><path d="M25 6l1 2.2L28 9l-2 .8L25 12l-.8-2.2L22 9l2.2-.8z" fill="#e8cd70" stroke="#3d3127" stroke-width="1"/></svg>`;
     const QUILL_MINI_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7a4218" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 3.8a3 3 0 0 0-4.2 0L5.5 14.3 4 20l5.7-1.5L20.2 8a3 3 0 0 0 0-4.2Z" fill="#ebcf9b"/><path d="M14 6l4 4"/></svg>`;
 
-    function renderBlankPaperStageHTML() {
-      return `
-        <div class="blank-paper-stage" aria-live="polite">
-          <svg class="resting-pen-svg" viewBox="0 0 210 110" width="188" height="98" aria-hidden="true">
-            <g filter="url(#inkWobble)">
-              <!-- Soft shadow under resting fountain pen -->
-              <ellipse cx="106" cy="86" rx="76" ry="7" fill="rgba(61,49,39,0.12)"/>
-              <!-- Resting Wooden & Brass Fountain Pen -->
-              <g transform="translate(36, 72) rotate(-14)">
-                <path d="M0 0 L18 -11 L132 -11 C141 -11, 145 -6, 145 0 C145 6, 141 11, 132 11 L18 11 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.8" stroke-linejoin="round"/>
-                <rect x="30" y="-11" width="9" height="22" fill="#e8cd70" stroke="#221b15" stroke-width="1.4"/>
-                <path d="M0 0 L22 -9 L22 9 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.5" stroke-linejoin="round"/>
-                <line x1="2" y1="0" x2="15" y2="0" stroke="#221b15" stroke-width="1.2"/>
-                <circle cx="14" cy="0" r="1.6" fill="#221b15"/>
-                <!-- Brass clip -->
-                <path d="M98 -11 L134 -11 L134 -15 L100 -15" fill="none" stroke="#c2a25e" stroke-width="2.2" stroke-linecap="round"/>
-              </g>
-            </g>
-          </svg>
-          <div class="blank-paper-caption">Halaman hasil masih kosong...</div>
-          <div class="blank-paper-sub">
-            Ketik kata kunci di halaman kiri lalu tekan <strong>Search</strong>, atau klik salah satu catatan kueri tempel — pena akan mulai menuliskan sketsa grafik &amp; hasil berita langsung di kertas ini.
-          </div>
-        </div>
-      `;
-    }
-
-    function renderWritingStageHTML(query, method) {
-      const qShort = query.length > 52 ? query.slice(0, 52) + "…" : query;
-      return `
-        <div class="writing-stage" role="status" aria-live="polite">
-          <svg viewBox="0 0 340 245" width="100%" style="max-width:348px;display:block;" aria-hidden="true">
-            <!-- Sketched progressive title underline -->
-            <path class="wp-head-stroke" d="M84 32 Q 170 26, 256 32" fill="none" stroke="#3d3127" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- Sketched progressive mini Score Curve (left) -->
-            <path class="wp-chart-curve" d="M36 112 L36 62 M36 112 L152 112 M44 74 Q 76 76, 94 94 T 146 105" fill="none" stroke="#3d3127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Sketched progressive mini Watercolor Bars (right) -->
-            <line x1="186" y1="112" x2="304" y2="112" stroke="#3d3127" stroke-width="1.8" stroke-linecap="round"/>
-            <rect class="wp-bar-1" x="202" y="64" width="22" height="48" rx="2" fill="url(#hatchOchre)" stroke="#3d3127" stroke-width="1.4"/>
-            <rect class="wp-bar-2" x="234" y="78" width="22" height="34" rx="2" fill="url(#hatchGold)" stroke="#3d3127" stroke-width="1.4"/>
-            <rect class="wp-bar-3" x="266" y="88" width="22" height="24" rx="2" fill="url(#hatchCoral)" stroke="#3d3127" stroke-width="1.4"/>
-            <!-- Sketched progressive table rows being written -->
-            <path class="wp-row-1" d="M36 154 Q 95 148, 155 154 T 296 152" fill="none" stroke="#2c2117" stroke-width="2.2" stroke-linecap="round"/>
-            <path class="wp-row-2" d="M36 180 Q 100 175, 165 181 T 278 179" fill="none" stroke="#5a3316" stroke-width="2.1" stroke-linecap="round"/>
-            <path class="wp-row-3" d="M36 206 Q 92 201, 154 207 T 242 205" fill="none" stroke="#2c2117" stroke-width="2.1" stroke-linecap="round"/>
-            <!-- Stylized Hand Holding Brass-Nibbed Fountain Pen Writing Across the Page! -->
-            <g class="hand-pen-mover">
-              <g transform="translate(0, 0)">
-                <!-- Pen nib & body -->
-                <path d="M0 0 L9 -17 L44 -52 C49 -57, 56 -50, 51 -45 L16 -10 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M0 0 L7 -13 L14 -6 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.4" stroke-linejoin="round"/>
-                <line x1="2" y1="-2" x2="9" y2="-9" stroke="#221b15" stroke-width="1.1"/>
-                <!-- Warm editorial fingers gripping the pen -->
-                <ellipse cx="32" cy="-22" rx="13" ry="8" transform="rotate(-38 32 -22)" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
-                <ellipse cx="42" cy="-16" rx="14" ry="9" transform="rotate(-24 42 -16)" fill="#e8be9e" stroke="#3d3127" stroke-width="1.4"/>
-                <path d="M34 -34 C46 -44, 62 -36, 68 -20 L52 -8 C44 -14, 34 -22, 34 -34 Z" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
-                <!-- Tweed cardigan cuff -->
-                <path d="M56 -28 L78 -42 L90 -24 L66 -10 Z" fill="#6b4730" stroke="#221b15" stroke-width="1.5"/>
-                <circle class="ink-spark" cx="-3" cy="2" r="2.8" fill="#d98c45"/>
-              </g>
-            </g>
-          </svg>
-          <div class="writing-caption">Menulis hasil ke buku catatan...</div>
-          <div class="writing-sub">Menyusun sketsa grafik &amp; peringkat <strong>${esc(method)}</strong> untuk <em>“${esc(qShort)}”</em></div>
-        </div>
-      `;
-    }
-
-    const LIVE_PEN_SWEEP_SVG = `<svg class="live-pen-sweep" viewBox="0 0 96 96" aria-hidden="true">
-      <g transform="translate(8, 86)">
-        <path d="M0 0 L10 -18 L48 -56 C53 -61, 61 -53, 56 -48 L18 -10 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M0 0 L8 -14 L15 -7 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.5" stroke-linejoin="round"/>
-        <ellipse cx="36" cy="-24" rx="13" ry="8" transform="rotate(-36 36 -24)" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
-        <path d="M54 -36 L76 -50 L86 -33 L64 -18 Z" fill="#6b4730" stroke="#221b15" stroke-width="1.5"/>
-        <circle cx="-2" cy="2" r="2.6" fill="#d98c45"/>
+    /* Sleek Black-Lacquer & Gold-Nib Fountain Pen ONLY (NO HAND! Tip sits at exact 0,0) */
+    const FOUNTAIN_PEN_ONLY_SVG = `<svg width="166" height="148" viewBox="-10 -136 166 148" aria-hidden="true">
+      <defs>
+        <linearGradient id="fpGoldNib" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f7e5a8"/>
+          <stop offset="52%" stop-color="#cfa345"/>
+          <stop offset="100%" stop-color="#87611a"/>
+        </linearGradient>
+        <linearGradient id="fpBarrel" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#474340"/>
+          <stop offset="35%" stop-color="#1f1c1a"/>
+          <stop offset="100%" stop-color="#0d0b0a"/>
+        </linearGradient>
+      </defs>
+      <!-- Subtle soft pen shadow on cream paper -->
+      <ellipse cx="44" cy="-16" rx="46" ry="5" transform="rotate(-34 44 -16)" fill="rgba(42,28,16,0.16)"/>
+      <!-- Fountain pen rotated at graceful natural writing angle (-36deg), nib tip at exact (0,0) -->
+      <g transform="rotate(-36)">
+        <!-- Gold fountain nib -->
+        <path d="M0 0 L22 -7.5 L28 -5.8 L28 5.8 L22 7.5 Z" fill="url(#fpGoldNib)" stroke="#2b1e0a" stroke-width="1.2" stroke-linejoin="round"/>
+        <line x1="0.8" y1="0" x2="15" y2="0" stroke="#2b1e0a" stroke-width="1"/>
+        <circle cx="15.5" cy="0" r="1.4" fill="#2b1e0a"/>
+        <!-- Matte black grip section + gold collar -->
+        <path d="M27 -6.2 L55 -8.5 L55 8.5 L27 6.2 Z" fill="#252220" stroke="#110f0d" stroke-width="1.2"/>
+        <rect x="53" y="-8.8" width="4.5" height="17.6" rx="1" fill="url(#fpGoldNib)" stroke="#2b1e0a" stroke-width="0.9"/>
+        <!-- Glossy black resin barrel -->
+        <path d="M57.5 -8.8 L152 -10.2 C161 -10.2, 166 -5.5, 166 0 C166 5.5, 161 10.2, 152 10.2 L57.5 8.8 Z" fill="url(#fpBarrel)" stroke="#0e0c0a" stroke-width="1.2"/>
+        <!-- Specular highlight along barrel -->
+        <path d="M62 -5.2 L148 -6.2" stroke="rgba(255,255,255,0.3)" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Classic double gold band & pocket clip -->
+        <rect x="108" y="-9.6" width="3.8" height="19.2" fill="url(#fpGoldNib)"/>
+        <rect x="114" y="-9.6" width="2" height="19.2" fill="url(#fpGoldNib)"/>
+        <path d="M116 -9.6 L154 -9.6 L154 -13.2 L117 -12.6" fill="none" stroke="url(#fpGoldNib)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </svg>`;
+
+    function renderBlankPaperStageHTML() {
+      return `
+        <h2 class="page-h1" style="font-size:27px;">Results &amp; Overview</h2>
+        ${HAND_UNDERLINE}
+        <div class="blueprint-ghost" aria-hidden="true">
+          <div class="sketch-row" style="margin-top:12px;margin-bottom:14px;">
+            <svg viewBox="0 0 256 134" width="100%" style="display:block;">
+              <line x1="28" y1="112" x2="246" y2="112" stroke="#6e5f52" stroke-width="1.3"/>
+              <line x1="28" y1="112" x2="28" y2="14" stroke="#6e5f52" stroke-width="1.3"/>
+              <line x1="28" y1="76" x2="242" y2="76" stroke="#8a7968" stroke-width="0.8" stroke-dasharray="3 4"/>
+              <line x1="28" y1="42" x2="242" y2="42" stroke="#8a7968" stroke-width="0.8" stroke-dasharray="3 4"/>
+            </svg>
+            <svg viewBox="0 0 236 134" width="100%" style="display:block;">
+              <line x1="24" y1="112" x2="226" y2="112" stroke="#6e5f52" stroke-width="1.3"/>
+              <line x1="24" y1="112" x2="24" y2="14" stroke="#6e5f52" stroke-width="1.3"/>
+              <line x1="24" y1="76" x2="222" y2="76" stroke="#8a7968" stroke-width="0.8" stroke-dasharray="3 4"/>
+              <line x1="24" y1="42" x2="222" y2="42" stroke="#8a7968" stroke-width="0.8" stroke-dasharray="3 4"/>
+            </svg>
+          </div>
+          <div class="ink-table-wrap" style="border-color:rgba(92,77,64,0.45);background:transparent;">
+            <table class="ink-tbl">
+              <thead><tr><th style="width:14%;">&nbsp;</th><th style="width:54%;">&nbsp;</th><th style="width:16%;">&nbsp;</th><th style="width:16%;">&nbsp;</th></tr></thead>
+              <tbody>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="blueprint-hint">
+          Kertas hasil masih kosong — ketik kueri di halaman kiri lalu klik <strong>Search</strong> (atau pilih contoh catatan kueri tempel) untuk melihat pena menuliskan grafik &amp; hasil secara langsung.
+        </div>
+      `;
+    }
+
+    function stopPenWritingSequence() {
+      if (penAnimRaf) {
+        cancelAnimationFrame(penAnimRaf);
+        penAnimRaf = null;
+      }
+      const oldPen = $bookSpread.querySelector(".direct-pen-actor");
+      if (oldPen) oldPen.remove();
+      const wrap = document.getElementById("bPenCanvasWrap");
+      if (wrap) wrap.classList.remove("is-pen-drawing");
+    }
+
+    function startRealPenWritingSequence() {
+      stopPenWritingSequence();
+      const wrap = document.getElementById("bPenCanvasWrap");
+      if (!wrap) return;
+      if (REDUCED_MOTION) {
+        wrap.classList.remove("is-pen-drawing");
+        return;
+      }
+
+      // Mount single sleek black-and-gold fountain pen (NO HAND!) directly on the right page
+      const pen = document.createElement("div");
+      pen.className = "direct-pen-actor";
+      pen.innerHTML = FOUNTAIN_PEN_ONLY_SVG;
+      wrap.appendChild(pen);
+
+      const relRect = (el) => {
+        if (!el) return null;
+        const wr = wrap.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return { x: r.left - wr.left, y: r.top - wr.top, w: r.width, h: r.height };
+      };
+      const setPen = (x, y, tiltDeg) => {
+        pen.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(tiltDeg || 0).toFixed(1)}deg)`;
+      };
+
+      const titleCurve = document.getElementById("bTitleCurve");
+      const titleBars = document.getElementById("bTitleBars");
+      const curveSvg = document.getElementById("bCurveSvg");
+      const curveLine = wrap.querySelector(".draw-curve-line");
+      const curveArea = wrap.querySelector(".draw-area-wash");
+      const curveDots = [...wrap.querySelectorAll(".pen-dot")];
+      const curveLabels = [...wrap.querySelectorAll(".pen-curve-lbl")];
+      const axesGroups = [...wrap.querySelectorAll(".pen-axes")];
+      const barRects = [...wrap.querySelectorAll(".pen-bar")];
+      const barLbls = [...wrap.querySelectorAll(".pen-bar-lbl")];
+      const tblHeadTitle = document.getElementById("bTblTitleRow");
+      const tblShell = document.getElementById("bTblShell");
+      const tblHeaderTr = wrap.querySelector("#bTblShell thead tr");
+      const allRows = [...wrap.querySelectorAll("#bTblShell tbody tr.pen-wipe")];
+      const visRows = allRows.slice(0, 6);
+      const footNote = document.getElementById("bFootNote");
+      const paperclip = document.getElementById("bPaperclipNote");
+      const paperclipTxt = document.getElementById("bPaperclipTxt");
+
+      // Prepare polyline total length so the gold nib traces every real vertex!
+      let curveLen = 0;
+      if (curveLine && typeof curveLine.getTotalLength === "function") {
+        curveLen = curveLine.getTotalLength();
+        curveLine.style.strokeDasharray = `${curveLen}`;
+        curveLine.style.strokeDashoffset = `${curveLen}`;
+      }
+
+      const svgPointToWrap = (svgEl, pt) => {
+        if (!svgEl || !pt) return null;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return null;
+        const wr = wrap.getBoundingClientRect();
+        return {
+          x: pt.x * ctm.a + pt.y * ctm.c + ctm.e - wr.left,
+          y: pt.x * ctm.b + pt.y * ctm.d + ctm.f - wr.top
+        };
+      };
+
+      const rowDur = 230;
+      const t0 = 0;
+      const tTitlesEnd = 420;
+      const tCurveEnd = 1140;
+      const tBarsEnd = 1800;
+      const tHeadEnd = 2080;
+      const tRowsEnd = tHeadEnd + Math.max(1, visRows.length) * rowDur;
+      const tNoteEnd = tRowsEnd + 460;
+      const tLiftEnd = tNoteEnd + 280;
+
+      const tStart = performance.now();
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+      function tick(now) {
+        if (!document.body.contains(wrap)) { stopPenWritingSequence(); return; }
+        const dt = now - tStart;
+
+        // 1. Chart Titles & Axes Ink-In (0 -> 420ms)
+        if (dt <= tTitlesEnd) {
+          const p = clamp01((dt - t0) / (tTitlesEnd - t0));
+          axesGroups.forEach((g) => { g.style.opacity = (0.22 + 0.78 * p).toFixed(2); });
+          if (p < 0.52) {
+            const p1 = clamp01(p / 0.52);
+            if (titleCurve) titleCurve.style.clipPath = `inset(0 ${(1 - p1) * 100}% 0 0)`;
+            const r = relRect(titleCurve);
+            if (r) setPen(r.x + p1 * r.w, r.y + r.h * 0.78 + Math.sin(p1 * 18) * 2, Math.sin(p1 * 14) * 2.5);
+          } else {
+            if (titleCurve) titleCurve.style.clipPath = "inset(0 0 0 0)";
+            const p2 = clamp01((p - 0.52) / 0.48);
+            if (titleBars) titleBars.style.clipPath = `inset(0 ${(1 - p2) * 100}% 0 0)`;
+            const r = relRect(titleBars);
+            if (r) setPen(r.x + p2 * r.w, r.y + r.h * 0.78 + Math.sin(p2 * 18) * 2, Math.sin(p2 * 14) * 2.5);
+          }
+        }
+        // 2. Score Curve Point-by-Point Pen Trace (420 -> 1140ms)
+        else if (dt <= tCurveEnd) {
+          axesGroups.forEach((g) => { g.style.opacity = "1"; });
+          if (titleCurve) titleCurve.style.clipPath = "inset(0 0 0 0)";
+          if (titleBars) titleBars.style.clipPath = "inset(0 0 0 0)";
+          const p = clamp01((dt - tTitlesEnd) / (tCurveEnd - tTitlesEnd));
+          if (curveLine && curveLen > 0) {
+            curveLine.style.strokeDashoffset = `${(1 - p) * curveLen}`;
+            const pt = curveLine.getPointAtLength(p * curveLen);
+            const wp = svgPointToWrap(curveSvg, pt);
+            if (wp) setPen(wp.x, wp.y, Math.sin(p * 22) * 2.2);
+          }
+          if (curveArea) curveArea.style.opacity = `${clamp01((p - 0.25) / 0.75)}`;
+          curveDots.forEach((dot, i) => {
+            const thresh = curveDots.length <= 1 ? 0.2 : i / (curveDots.length - 1);
+            if (p >= thresh * 0.96) dot.style.opacity = "1";
+          });
+          curveLabels.forEach((lb) => { lb.style.opacity = `${clamp01((p - 0.55) / 0.45)}`; });
+        }
+        // 3. Categories & Hits Watercolor Hatched Bars Rise One-by-One (1140 -> 1800ms)
+        else if (dt <= tBarsEnd) {
+          if (curveLine) curveLine.style.strokeDashoffset = "0";
+          if (curveArea) curveArea.style.opacity = "1";
+          curveDots.forEach((d) => { d.style.opacity = "1"; });
+          curveLabels.forEach((lb) => { lb.style.opacity = "1"; });
+          const p = clamp01((dt - tCurveEnd) / (tBarsEnd - tCurveEnd));
+          const n = Math.max(1, barRects.length);
+          const idx = Math.min(n - 1, Math.floor(p * n));
+          const bp = clamp01(p * n - idx);
+          barRects.forEach((rect, i) => {
+            if (i < idx) rect.style.transform = "scaleY(1)";
+            else if (i === idx) rect.style.transform = `scaleY(${bp.toFixed(3)})`;
+          });
+          barLbls.forEach((lb, i) => {
+            if (i < idx || (i === idx && bp > 0.6)) lb.style.opacity = "1";
+          });
+          const r = relRect(barRects[idx]);
+          if (r) {
+            const hatchZig = Math.sin(bp * 20) * (r.w * 0.35);
+            setPen(r.x + r.w * 0.5 + hatchZig, r.y + r.h * (1 - bp * 0.85), Math.sin(bp * 20) * 3.5);
+          }
+        }
+        // 4. Table Title & Column Headers Ink-In (1800 -> 2080ms)
+        else if (dt <= tHeadEnd) {
+          barRects.forEach((rect) => { rect.style.transform = "scaleY(1)"; });
+          barLbls.forEach((lb) => { lb.style.opacity = "1"; });
+          const p = clamp01((dt - tBarsEnd) / (tHeadEnd - tBarsEnd));
+          if (tblHeadTitle) tblHeadTitle.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+          if (tblShell) { tblShell.style.borderColor = ""; tblShell.style.background = ""; }
+          if (tblHeaderTr) tblHeaderTr.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+          const r = relRect(tblHeadTitle || tblHeaderTr);
+          if (r) setPen(r.x + p * r.w * 0.82, r.y + r.h * 0.72 + Math.sin(p * 18) * 2, Math.sin(p * 16) * 2.5);
+        }
+        // 5. Writing Every Visible Table Row Left-to-Right in Exact 1:1 Lockstep with Nib!
+        else if (dt <= tRowsEnd) {
+          if (tblHeadTitle) tblHeadTitle.style.clipPath = "inset(0 0 0 0)";
+          if (tblHeaderTr) tblHeaderTr.style.clipPath = "inset(0 0 0 0)";
+          const elapsed = dt - tHeadEnd;
+          const rIdx = Math.min(visRows.length - 1, Math.floor(elapsed / rowDur));
+          const rp = clamp01((elapsed - rIdx * rowDur) / rowDur);
+          visRows.forEach((tr, i) => {
+            if (i < rIdx) tr.style.clipPath = "inset(0 0 0 0)";
+            else if (i === rIdx) tr.style.clipPath = `inset(0 ${(1 - rp) * 100}% 0 0)`;
+          });
+          const curTr = visRows[rIdx];
+          const r = relRect(curTr);
+          if (r) {
+            const nibX = r.x + 12 + rp * Math.max(20, r.w - 22);
+            const nibY = r.y + Math.min(20, r.h * 0.42) + Math.sin(rp * 28) * 2.6;
+            setPen(nibX, nibY, Math.sin(rp * 24) * 3.2);
+          }
+        }
+        // 6. Paperclip Sticky Note Written & Finished!
+        else if (dt <= tNoteEnd) {
+          allRows.forEach((tr) => { tr.style.clipPath = "inset(0 0 0 0)"; });
+          if (footNote) footNote.style.opacity = "1";
+          const p = clamp01((dt - tRowsEnd) / (tNoteEnd - tRowsEnd));
+          if (paperclip) {
+            paperclip.style.opacity = `${clamp01(p * 3.5)}`;
+            paperclip.style.transform = `rotate(-2deg) translateY(${((1 - clamp01(p * 3)) * 6).toFixed(1)}px)`;
+          }
+          if (paperclipTxt) paperclipTxt.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+          const r = relRect(paperclipTxt || paperclip);
+          if (r) {
+            const lineStep = p < 0.5 ? 0.35 : 0.72;
+            const localX = p < 0.5 ? p * 2 : (p - 0.5) * 2;
+            setPen(r.x + localX * r.w, r.y + r.h * lineStep + Math.sin(p * 26) * 2.2, Math.sin(p * 22) * 2.8);
+          }
+        }
+        // 7. Gentle Pen Lift-Off & Cleanup
+        else if (dt <= tLiftEnd) {
+          if (paperclip) { paperclip.style.opacity = "1"; paperclip.style.transform = ""; }
+          if (paperclipTxt) paperclipTxt.style.clipPath = "inset(0 0 0 0)";
+          const p = clamp01((dt - tNoteEnd) / (tLiftEnd - tNoteEnd));
+          const r = relRect(paperclip || tblShell);
+          if (r) setPen(r.x + r.w + p * 28, r.y + r.h * 0.6 - p * 22, p * 12);
+          pen.style.opacity = `${(1 - p).toFixed(2)}`;
+        } else {
+          // Restore pristine final DOM state
+          wrap.classList.remove("is-pen-drawing");
+          [titleCurve, titleBars, tblHeadTitle, tblHeaderTr, paperclipTxt, ...allRows].forEach((el) => { if (el) el.style.clipPath = ""; });
+          [curveArea, footNote, paperclip, ...axesGroups, ...curveDots, ...curveLabels, ...barLbls].forEach((el) => { if (el) el.style.opacity = ""; });
+          barRects.forEach((el) => { el.style.transform = ""; });
+          if (curveLine) { curveLine.style.strokeDasharray = ""; curveLine.style.strokeDashoffset = ""; }
+          if (paperclip) paperclip.style.transform = "";
+          pen.remove();
+          penAnimRaf = null;
+          return;
+        }
+        penAnimRaf = requestAnimationFrame(tick);
+      }
+
+      penAnimRaf = requestAnimationFrame(tick);
+    }
 
     function sketchScoreTrendSVG(hits, method) {
       const W = 256, H = 138, pL = 28, pR = 14, pT = 18, pB = 24;
@@ -1324,22 +1475,24 @@
       const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
       const areaPts = `${pts[0].x.toFixed(1)},${H - pB} ${poly} ${pts[pts.length - 1].x.toFixed(1)},${H - pB}`;
       const dots = pts.map((p, i) =>
-        `<g><title>#${i + 1} ${p.h.id}: ${p.h.score.toFixed(4)}</title><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === 0 ? 4.4 : 3.4}" fill="${i === 0 ? "#e59356" : "#3d3127"}" stroke="#f6efe0" stroke-width="1.3"/></g>`
+        `<g class="pen-dot"><title>#${i + 1} ${p.h.id}: ${p.h.score.toFixed(4)}</title><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === 0 ? 4.4 : 3.4}" fill="${i === 0 ? "#e59356" : "#3d3127"}" stroke="#f6efe0" stroke-width="1.3"/></g>`
       ).join("");
       const peak = pts[0];
-      return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">
+      return `<svg id="bCurveSvg" viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">
         <g filter="url(#inkWobble)">
-          <polygon class="draw-area-wash" points="${areaPts}" fill="#e8cd70" fill-opacity="0.24"/>
-          <line x1="${pL}" y1="${H - pB}" x2="${W - 8}" y2="${H - pB}" stroke="#3d3127" stroke-width="1.6"/>
-          <path d="M${W - 13} ${H - pB - 3.5} L${W - 6} ${H - pB} L${W - 13} ${H - pB + 3.5}" fill="none" stroke="#3d3127" stroke-width="1.6"/>
-          <line x1="${pL}" y1="${H - pB}" x2="${pL}" y2="10" stroke="#3d3127" stroke-width="1.6"/>
-          <path d="M${pL - 3.5} 15 L${pL} 8 L${pL + 3.5} 15" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+          <polygon class="draw-area-wash pen-fade" points="${areaPts}" fill="#e8cd70" fill-opacity="0.24"/>
+          <g class="pen-axes">
+            <line x1="${pL}" y1="${H - pB}" x2="${W - 8}" y2="${H - pB}" stroke="#3d3127" stroke-width="1.6"/>
+            <path d="M${W - 13} ${H - pB - 3.5} L${W - 6} ${H - pB} L${W - 13} ${H - pB + 3.5}" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+            <line x1="${pL}" y1="${H - pB}" x2="${pL}" y2="10" stroke="#3d3127" stroke-width="1.6"/>
+            <path d="M${pL - 3.5} 15 L${pL} 8 L${pL + 3.5} 15" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+          </g>
           <polyline class="draw-curve-line" points="${poly}" fill="none" stroke="#3d3127" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M${Math.min(peak.x + 28, W - 70)} ${Math.max(peak.y - 12, 16)} Q ${peak.x + 12} ${peak.y - 12}, ${peak.x + 5} ${peak.y - 3}" fill="none" stroke="#8c4a14" stroke-width="1.2"/>
+          <path class="pen-curve-lbl pen-fade" d="M${Math.min(peak.x + 28, W - 70)} ${Math.max(peak.y - 12, 16)} Q ${peak.x + 12} ${peak.y - 12}, ${peak.x + 5} ${peak.y - 3}" fill="none" stroke="#8c4a14" stroke-width="1.2"/>
         </g>
         ${dots}
-        <text x="${Math.min(peak.x + 30, W - 68)}" y="${Math.max(peak.y - 7, 15)}" font-family="Patrick Hand,cursive" font-size="11.5" fill="#6e3d1e">Puncak #1 (${peak.h.score.toFixed(3)})</text>
-        <text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="11.5" fill="#4b3e33">Peringkat #1 → #${hits.length} (${esc(method)})</text>
+        <text class="pen-curve-lbl pen-fade" x="${Math.min(peak.x + 30, W - 68)}" y="${Math.max(peak.y - 7, 15)}" font-family="Patrick Hand,cursive" font-size="11.5" fill="#6e3d1e">Puncak #1 (${peak.h.score.toFixed(3)})</text>
+        <text class="pen-curve-lbl pen-fade" x="${W / 2}" y="${H - 4}" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="11.5" fill="#4b3e33">Peringkat #1 → #${hits.length} (${esc(method)})</text>
       </svg>`;
     }
 
@@ -1362,13 +1515,13 @@
         const x = pL + 14 + i * (bw + gap);
         const y = H - pB - bh;
         return `<g><title>${it.l}: ${it.v}</title>
-          <rect class="draw-bar-grow" style="--bi:${i};" x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(bh, 3).toFixed(1)}" rx="2" fill="${it.c}" stroke="#3d3127" stroke-width="1.4" filter="url(#inkWobble)"/>
-          <text x="${x + bw / 2}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#221b15">${it.v}</text>
+          <rect class="pen-bar" x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${Math.max(bh, 3).toFixed(1)}" rx="2" fill="${it.c}" stroke="#3d3127" stroke-width="1.4" filter="url(#inkWobble)"/>
+          <text class="pen-bar-lbl pen-fade" x="${x + bw / 2}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-family="Fira Code,monospace" font-size="10" fill="#221b15">${it.v}</text>
           <text x="${x + bw / 2}" y="${H - 7}" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="12" fill="#4b3e33">${it.l}</text>
         </g>`;
       }).join("");
       return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">
-        <g filter="url(#inkWobble)">
+        <g class="pen-axes" filter="url(#inkWobble)">
           <line x1="${pL}" y1="${H - pB}" x2="${W - 8}" y2="${H - pB}" stroke="#3d3127" stroke-width="1.6"/>
           <path d="M${W - 13} ${H - pB - 3.5} L${W - 6} ${H - pB} L${W - 13} ${H - pB + 3.5}" fill="none" stroke="#3d3127" stroke-width="1.6"/>
           <line x1="${pL}" y1="${H - pB}" x2="${pL}" y2="10" stroke="#3d3127" stroke-width="1.6"/>
@@ -1727,12 +1880,11 @@
     }
 
     function triggerAnimatedSearch(keepFocus) {
-      if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; }
+      stopPenWritingSequence();
       const trimmed = String(state.search.q || "").trim();
       if (!trimmed) {
         state.search.hasSearched = false;
-        state.search.isWriting = false;
-        state.search.justRevealed = false;
+        state.search.animatePen = false;
         renderBookSpread("search");
         if (keepFocus) {
           const el0 = document.getElementById("bSearchInput");
@@ -1741,31 +1893,16 @@
         return;
       }
       state.search.hasSearched = true;
-      if (REDUCED_MOTION) {
-        state.search.isWriting = false;
-        state.search.justRevealed = false;
-        renderBookSpread("search");
-        return;
-      }
-      state.search.isWriting = true;
-      state.search.justRevealed = false;
+      state.search.animatePen = !REDUCED_MOTION;
       renderBookSpread("search");
+      state.search.animatePen = false;
       if (keepFocus) {
         const el = document.getElementById("bSearchInput");
         if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       }
-      searchTimer = setTimeout(() => {
-        state.search.isWriting = false;
-        state.search.justRevealed = true;
-        if (state.openBookId === "search") {
-          renderBookSpread("search");
-          if (keepFocus) {
-            const el2 = document.getElementById("bSearchInput");
-            if (el2) { el2.focus(); el2.setSelectionRange(el2.value.length, el2.value.length); }
-          }
-        }
-        state.search.justRevealed = false;
-      }, 1150);
+      if (!REDUCED_MOTION) {
+        startRealPenWritingSequence();
+      }
     }
 
     function renderBook01Spread(book) {
@@ -1871,63 +2008,58 @@
       `;
 
       const tableRows = hits.length
-        ? hits.map((h, rowIdx) => {
+        ? hits.map((h) => {
             const relPill = h.rel === true
               ? `<span class="ink-pill ink-rel-yes">✓ GT</span>`
               : (h.rel === false ? `<span class="ink-pill ink-rel-no">✕ Non</span>` : `<span class="ink-pill ink-rel-unk">${esc(h.cat || "News")}</span>`);
-            return `<tr class="ink-row-write" style="--ri:${rowIdx};">
+            return `<tr class="pen-wipe">
               <td class="ink-num">${h.id}</td>
               <td><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)} ↗</a><div style="font-size:11px;color:#5c4d40;margin-top:2px;">${esc(h.lead.slice(0, 88))}…</div></td>
               <td class="ink-num">${s.method === "BM25" ? h.score.toFixed(2) : h.score.toFixed(3)}</td>
               <td>${relPill}</td>
             </tr>`;
           }).join("")
-        : `<tr><td colspan="4" style="padding:14px;text-align:center;font-family:var(--hand-body);font-size:15px;">
+        : `<tr class="pen-wipe"><td colspan="4" style="padding:14px;text-align:center;font-family:var(--hand-body);font-size:15px;">
             Query bebas untuk metode <b>${esc(s.method)}</b> memerlukan encoder Live E5 Python (klik tombol <b>Tanya Penjaga · Live E5</b> di pojok kanan bawah layar), atau ganti metode ke <b>BM25 / TF-IDF</b> untuk hasil instan.
           </td></tr>`;
 
       let right = "";
       if (!s.hasSearched) {
         right = renderBlankPaperStageHTML();
-      } else if (s.isWriting) {
-        right = renderWritingStageHTML(s.q, s.method);
       } else {
         right = `
-          <div class="${s.justRevealed ? "ink-write-reveal" : ""}">
-            ${s.justRevealed ? LIVE_PEN_SWEEP_SVG : ""}
-            <div class="ink-wipe-head">
-              <h2 class="page-h1" style="font-size:27px;">Results &amp; Overview</h2>
-              ${HAND_UNDERLINE}
-            </div>
+          <div id="bPenCanvasWrap" class="pen-canvas-wrap${s.animatePen ? " is-pen-drawing" : ""}">
+            <h2 class="page-h1" style="font-size:27px;">Results &amp; Overview</h2>
+            ${HAND_UNDERLINE}
             <div class="sketch-row" style="margin-top:10px;margin-bottom:10px;">
               <div>
-                <div style="font-family:var(--hand);font-size:15px;font-weight:700;margin-bottom:2px;">Score Curve &amp; Rank Trend</div>
+                <div id="bTitleCurve" class="pen-wipe" style="font-family:var(--hand);font-size:15px;font-weight:700;margin-bottom:2px;">Score Curve &amp; Rank Trend</div>
                 ${sketchScoreTrendSVG(hits, s.method)}
               </div>
               <div>
-                <div style="font-family:var(--hand);font-size:15px;font-weight:700;margin-bottom:2px;">Categories &amp; Hits</div>
+                <div id="bTitleBars" class="pen-wipe" style="font-family:var(--hand);font-size:15px;font-weight:700;margin-bottom:2px;">Categories &amp; Hits</div>
                 ${sketchCategoryBarsSVG(hits)}
               </div>
             </div>
 
-            <div class="page-h2" style="font-size:18px;margin-bottom:6px;">
+            <div id="bTblTitleRow" class="page-h2 pen-wipe" style="font-size:18px;margin-bottom:6px;">
               <span>Search Hits Table (${hits.length} Berita)</span>
               <span class="ink-chip">${esc(s.method)}</span>
             </div>
-            <div class="ink-table-wrap">
+            <div id="bTblShell" class="ink-table-wrap pen-table-shell">
               <table class="ink-tbl">
-                <thead><tr><th>ID</th><th>Judul &amp; Cuplikan Berita</th><th>Skor</th><th>Status</th></tr></thead>
+                <thead><tr class="pen-wipe"><th>ID</th><th>Judul &amp; Cuplikan Berita</th><th>Skor</th><th>Status</th></tr></thead>
                 <tbody>${tableRows}</tbody>
               </table>
             </div>
 
-            <div class="ink-foot-write" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
-              <div style="font-family:var(--hand-body);font-size:13.5px;color:#5c4d40;max-width:255px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+              <div id="bFootNote" class="pen-fade" style="font-family:var(--hand-body);font-size:13.5px;color:#5c4d40;max-width:255px;">
                 <strong>Ingat skor E5:</strong> nilai cosine selalu di 0,70–0,91; yang bermakna adalah <em>urutan peringkat</em>.
               </div>
-              <div class="paperclip-note" data-jump="compare" data-dir="fwd">
+              <div id="bPaperclipNote" class="paperclip-note pen-note-card" data-jump="compare" data-dir="fwd">
                 ${PAPERCLIP_SVG}
-                Cek <strong>Book #2 (Compare)</strong> atau <strong>Book #5 (Cases)</strong> untuk membandingkan peringkat BM25 vs Semantic lebih dalam!
+                <span id="bPaperclipTxt" class="pen-wipe" style="display:block;">Cek <strong>Book #2 (Compare)</strong> atau <strong>Book #5 (Cases)</strong> untuk membandingkan peringkat BM25 vs Semantic lebih dalam!</span>
               </div>
             </div>
           </div>
@@ -2395,7 +2527,7 @@
 
     function openStage(bookId, explicitDir) {
       if (closeStageTimer) { clearTimeout(closeStageTimer); closeStageTimer = null; }
-      if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; state.search.isWriting = false; }
+      stopPenWritingSequence();
 
       const prevId = state.openBookId;
       const wasOpen = !!prevId;
@@ -2429,7 +2561,7 @@
 
     function closeStage() {
       if (!state.openBookId) return;
-      if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; state.search.isWriting = false; }
+      stopPenWritingSequence();
       const finishClose = () => {
         state.openBookId = null;
         document.body.classList.remove("is-stage");

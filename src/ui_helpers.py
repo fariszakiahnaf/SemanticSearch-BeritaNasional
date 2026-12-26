@@ -68,7 +68,7 @@ def render_table(df: pd.DataFrame, hide_index: bool = True, height: int | None =
 def section_header(title: str, icon: str = "layers", subtitle: str | None = None) -> None:
     st.markdown(
         f'<div class="tki-section-head">'
-        f'{svg_icon(icon, 19, "#C2A25E")}'
+        f'{svg_icon(icon, 20, "#6e3d1e")}'
         f'<h2>{html.escape(title)}</h2>'
         f'</div>',
         unsafe_allow_html=True,
@@ -79,11 +79,11 @@ def section_header(title: str, icon: str = "layers", subtitle: str | None = None
 
 def callout(message_html: str, kind: str = "info", icon: str | None = None) -> None:
     icon_map = {
-        "info": ("info", "#6DA3FF"),
-        "warn": ("alert-triangle", "#F09A49"),
-        "success": ("check-circle", "#86EFAC"),
+        "info": ("info", "#295480"),
+        "warn": ("alert-triangle", "#8c4a14"),
+        "success": ("check-circle", "#1e5929"),
     }
-    default_icon, color = icon_map.get(kind, ("info", "#6DA3FF"))
+    default_icon, color = icon_map.get(kind, ("info", "#295480"))
     chosen_icon = icon or default_icon
     st.markdown(
         f'<div class="tki-callout tki-callout-{kind}">'
@@ -95,10 +95,10 @@ def callout(message_html: str, kind: str = "info", icon: str | None = None) -> N
 
 
 def render_glass_hint(text_html: str, icon: str = "sparkles") -> None:
-    """Pil petunjuk kaca buram (terinspirasi .in-hint di library.jjangik.kr)."""
+    """Pil catatan buku untuk petunjuk kontekstual."""
     st.markdown(
-        f'<div style="margin:0.45rem 0 0.9rem 0;">'
-        f'<span class="tki-glass-pill">{svg_icon(icon, 15, "#FFC994")} <span>{text_html}</span></span>'
+        f'<div style="margin:0.4rem 0 0.85rem 0;">'
+        f'<span class="tki-glass-pill">{svg_icon(icon, 15, "#8c4a14")} <span>{text_html}</span></span>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -126,7 +126,7 @@ def render_search_hit_card(hit: SearchHit, method: str) -> None:
         b_txt = f"BM25 #{hit.bm25_rank}" if hit.bm25_rank else "BM25 —"
         s_txt = f"Semantic #{hit.semantic_rank}" if hit.semantic_rank else "Semantic —"
         rank_breakdown = (
-            f'<span style="font-family:var(--mono);font-size:0.74rem;color:rgba(241,236,226,0.72);">'
+            f'<span style="font-family:var(--mono);font-size:0.74rem;color:#5c4d40;">'
             f'Sumber fusi: {b_txt} · {s_txt}</span>'
         )
 
@@ -134,7 +134,7 @@ def render_search_hit_card(hit: SearchHit, method: str) -> None:
     safe_url = html.escape(hit.url)
     title_html = (
         f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_title} '
-        f'{svg_icon("external-link", 14, "#C2A25E")}</a>'
+        f'{svg_icon("external-link", 14, "#6e3d1e")}</a>'
         if hit.url
         else safe_title
     )

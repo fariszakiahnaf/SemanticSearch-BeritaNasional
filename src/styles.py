@@ -53,32 +53,37 @@ def svg_icon(name: str, size: int = 18, color: str = "currentColor", aria_label:
 
 
 def method_badge(method: str) -> str:
-    """Pil metode pencarian dengan warna terkalibrasi Dark Study (>= 4.5:1)."""
-    color = METHOD_COLORS.get(method, "#A8B3BE")
-    ink = METHOD_INK_COLORS.get(method, "#F1ECE2")
+    """Pil metode pencarian bergaya cat air / tinta buku dengan kontras >= 7:1 di kertas krem."""
+    palette = {
+        "TF-IDF": ("#5c6b7a", "#e4ebf0", "#1e2d3b"),
+        "BM25": ("#9c5d26", "#f2dfc9", "#4a280d"),
+        "Semantic": ("#3a6691", "#dce8f4", "#15324f"),
+        "Hybrid (RRF)": ("#b55d1c", "#f6deca", "#522508"),
+    }
+    dot, bg, ink = palette.get(method, ("#6e5f52", "#ede4d3", "#221b15"))
     return (
-        f'<span class="tki-badge" style="border-color:{color}66;color:{ink};'
-        f'background:{color}1c;">'
-        f'<span class="tki-dot" style="background:{color};"></span>'
+        f'<span class="tki-badge" style="border-color:{dot};color:{ink};'
+        f'background:{bg};">'
+        f'<span class="tki-dot" style="background:{dot};"></span>'
         f'{html.escape(method)}</span>'
     )
 
 
 def relevance_badge(is_rel: bool | None) -> str:
-    """Dual-encoded relevance pill (ikon + teks + warna kontras tinggi di dark mode)."""
+    """Dual-encoded relevance pill bergaya stempel tinta buku di atas kertas krem."""
     if is_rel is None:
         return (
             f'<span class="tki-rel-pill tki-rel-unknown">'
-            f'{svg_icon("info", 13, "#C6C1B7")} Query Bebas</span>'
+            f'{svg_icon("info", 13, "#4b3e33")} Query Bebas</span>'
         )
     if is_rel:
         return (
             f'<span class="tki-rel-pill tki-rel-yes">'
-            f'{svg_icon("check-circle", 13, "#86EFAC")} Relevan (GT)</span>'
+            f'{svg_icon("check-circle", 13, "#1a4722")} Relevan (GT)</span>'
         )
     return (
         f'<span class="tki-rel-pill tki-rel-no">'
-        f'{svg_icon("x-circle", 13, "#FCA5A5")} Di Luar GT</span>'
+        f'{svg_icon("x-circle", 13, "#7a1f16")} Di Luar GT</span>'
     )
 
 
@@ -947,6 +952,570 @@ def inject_design_system_css() -> None:
                 display: none !important;
             }
             .tki-spine.is-active, .tki-cover-card:hover {
+                transform: none !important;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def inject_notebook_search_css() -> None:
+    """Inject stylesheet Buku Jurnal Terbuka (kertas krem dot-grid di meja walnut) untuk Mode Live E5."""
+    st.markdown(
+        """
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Patrick+Hand&display=swap');
+
+        :root {
+            --paper: #f6efe0;
+            --paper-edge: #eae0cc;
+            --paper-note: #efe4cc;
+            --book-ink: #221b15;
+            --book-ink-2: #4b3e33;
+            --book-muted: #5c4d40;
+            --sketch-line: #3d3127;
+            --leather: #452e20;
+            --leather-trim: #72503a;
+            --accent-amber: #8c5222;
+            --accent-tab: #e3b378;
+
+            --hand: "Kalam", "Patrick Hand", cursive;
+            --hand-body: "Patrick Hand", "Kalam", cursive;
+            --book-serif: "Lora", Georgia, serif;
+            --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --out: cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        html, body, [class*="css"] {
+            font-family: var(--book-serif);
+            color: var(--book-ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sembunyikan chrome standar Streamlit */
+        header[data-testid="stHeader"],
+        footer,
+        #MainMenu,
+        section[data-testid="stSidebar"],
+        div[data-testid="stToolbar"],
+        div[data-testid="stDecoration"] {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        /* Latar Meja Kayu Walnut + Pendar Lampu Meja Kanan Atas */
+        .stApp {
+            background-color: #21150e !important;
+            background-image:
+                radial-gradient(52% 48% at 82% 8%, rgba(255, 206, 148, 0.34) 0%, rgba(210, 148, 86, 0.14) 36%, rgba(33, 21, 14, 0) 74%),
+                repeating-linear-gradient(180deg, rgba(255, 220, 180, 0.025) 0px, rgba(255, 220, 180, 0.025) 2px, rgba(0, 0, 0, 0.08) 2px, rgba(0, 0, 0, 0.08) 6px),
+                linear-gradient(155deg, #2b1c13 0%, #3d281b 48%, #20140d 100%) !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Kontainer Buku Catatan Bersampul Kulit dengan Kertas Krem Dot-Grid */
+        .block-container {
+            max-width: 1180px !important;
+            margin: 1.8rem auto 3rem auto !important;
+            padding: 2rem 2.35rem 2.6rem 2.35rem !important;
+            background-color: var(--paper) !important;
+            background-image: radial-gradient(rgba(96, 76, 56, 0.24) 1px, transparent 1px) !important;
+            background-size: 18px 18px !important;
+            border: 10px solid var(--leather) !important;
+            border-radius: 14px !important;
+            box-shadow:
+                inset 0 0 0 2px var(--leather-trim),
+                inset 0 0 36px rgba(74, 48, 22, 0.14),
+                0 28px 65px rgba(0, 0, 0, 0.72),
+                0 8px 20px rgba(0, 0, 0, 0.5) !important;
+            color: var(--book-ink) !important;
+            position: relative;
+        }
+
+        /* Pita pembatas buku di sudut kiri atas kontainer buku */
+        .block-container::before {
+            content: "MEJA PENJAGA · LIVE E5";
+            position: absolute;
+            top: -28px;
+            left: 34px;
+            background: #e3b378;
+            color: #221b15;
+            font-family: var(--hand);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            padding: 4px 16px 5px 16px;
+            border: 1.5px solid #2c1d14;
+            border-bottom: none;
+            border-radius: 9px 9px 0 0;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 -4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Header Meja Penjaga di dalam halaman buku */
+        .nb-desk-head {
+            padding-bottom: 0.85rem;
+            margin-bottom: 0.4rem;
+            border-bottom: 2px dashed rgba(61, 49, 39, 0.35);
+        }
+        .nb-title {
+            font-family: var(--hand);
+            font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+            font-weight: 700;
+            color: var(--book-ink);
+            line-height: 1.12;
+        }
+        .nb-sub {
+            font-family: var(--hand-body);
+            font-size: 1.02rem;
+            color: var(--book-ink-2);
+            margin-top: 0.2rem;
+        }
+
+        /* Tipografi umum buku */
+        h1, h2, h3, h4 {
+            font-family: var(--hand) !important;
+            color: var(--book-ink) !important;
+            letter-spacing: -0.01em;
+        }
+        p, li, .stMarkdown, label, [data-testid="stWidgetLabel"] p {
+            color: var(--book-ink) !important;
+        }
+        [data-testid="stWidgetLabel"] p {
+            font-family: var(--hand) !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            color: var(--book-ink) !important;
+        }
+        .stCaption, [data-testid="stCaptionContainer"] p {
+            font-family: var(--hand-body) !important;
+            font-size: 0.94rem !important;
+            color: var(--book-muted) !important;
+        }
+
+        /* Fokus keyboard jelas (WCAG AA/AAA) */
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2.5px solid #6e3d1e !important;
+            outline-offset: 2px !important;
+        }
+
+        /* Tombol bergaya kertas & stempel tinta (target sentuh >= 44px) */
+        .stButton > button {
+            min-height: 44px !important;
+            border-radius: 9px !important;
+            font-family: var(--hand-body) !important;
+            font-size: 0.98rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.01em !important;
+            transition: background-color 180ms var(--out), transform 180ms var(--out), box-shadow 180ms var(--out) !important;
+            cursor: pointer !important;
+        }
+        .stButton > button[kind="primary"] {
+            background-color: #e3b378 !important;
+            color: #221b15 !important;
+            border: 1.8px solid #3d3127 !important;
+            box-shadow: 2px 3px 0 #3d3127 !important;
+        }
+        .stButton > button[kind="primary"]:hover {
+            background-color: #d99f5b !important;
+            color: #16100a !important;
+            transform: translateY(-1px) !important;
+        }
+        .stButton > button[kind="secondary"] {
+            background-color: #fffaf0 !important;
+            color: #221b15 !important;
+            border: 1.6px solid #3d3127 !important;
+            box-shadow: 1.5px 2px 0 rgba(61, 49, 39, 0.35) !important;
+        }
+        .stButton > button[kind="secondary"]:hover {
+            background-color: #f0e3ca !important;
+            border-color: #221b15 !important;
+            color: #16100a !important;
+            transform: translateY(-1px) !important;
+        }
+        .stButton > button p {
+            color: inherit !important;
+            font-family: var(--hand-body) !important;
+            font-size: 0.98rem !important;
+            font-weight: 600 !important;
+        }
+
+        /* Input, Selectbox, MultiSelect, Slider & Checkbox bergaya sketsa buku */
+        div[data-baseweb="input"] > div,
+        div[data-baseweb="select"] > div,
+        div[data-baseweb="base-input"] > textarea {
+            background-color: #fffcf5 !important;
+            border: 1.8px solid #3d3127 !important;
+            color: #221b15 !important;
+            border-radius: 8px !important;
+            box-shadow: 2px 2px 0 rgba(61, 49, 39, 0.16) !important;
+        }
+        div[data-baseweb="input"] input,
+        div[data-baseweb="base-input"] textarea {
+            color: #221b15 !important;
+            -webkit-text-fill-color: #221b15 !important;
+            font-family: var(--book-serif) !important;
+            font-size: 0.96rem !important;
+        }
+        div[data-baseweb="input"] input::placeholder {
+            color: #6e5f52 !important;
+            -webkit-text-fill-color: #6e5f52 !important;
+        }
+        div[data-baseweb="select"] span,
+        div[data-baseweb="select"] div,
+        div[data-baseweb="select"] svg {
+            color: #221b15 !important;
+            fill: #221b15 !important;
+        }
+        /* Dropdown popover / menu (penting karena config.toml base=dark) */
+        div[data-baseweb="popover"],
+        ul[data-baseweb="menu"],
+        ul[role="listbox"] {
+            background-color: #fffaf0 !important;
+            color: #221b15 !important;
+            border: 1.5px solid #3d3127 !important;
+            border-radius: 8px !important;
+        }
+        ul[role="listbox"] li,
+        ul[data-baseweb="menu"] li {
+            color: #221b15 !important;
+            background-color: transparent !important;
+            font-family: var(--book-serif) !important;
+        }
+        ul[role="listbox"] li:hover,
+        ul[role="listbox"] li[aria-selected="true"] {
+            background-color: #ecdab9 !important;
+            color: #221b15 !important;
+        }
+        /* MultiSelect tag chips */
+        span[data-baseweb="tag"] {
+            background-color: #e8d5b3 !important;
+            color: #221b15 !important;
+            border: 1px solid #3d3127 !important;
+            border-radius: 6px !important;
+        }
+        span[data-baseweb="tag"] span,
+        span[data-baseweb="tag"] svg {
+            color: #221b15 !important;
+            fill: #221b15 !important;
+        }
+        /* Slider ticks & values */
+        div[data-testid="stSlider"] [data-testid="stTickBarMin"],
+        div[data-testid="stSlider"] [data-testid="stTickBarMax"],
+        div[data-testid="stThumbValue"] {
+            color: #3d3127 !important;
+            font-family: var(--mono) !important;
+        }
+        /* Expander bergaya kotak catatan lipat */
+        div[data-testid="stExpander"] {
+            background-color: #efe4cc !important;
+            border: 1.6px solid #3d3127 !important;
+            border-radius: 10px !important;
+            box-shadow: 2px 3px 0 rgba(61, 49, 39, 0.2) !important;
+        }
+        div[data-testid="stExpander"] summary,
+        div[data-testid="stExpander"] summary p,
+        div[data-testid="stExpander"] summary svg {
+            color: #221b15 !important;
+            fill: #221b15 !important;
+            font-family: var(--hand) !important;
+            font-size: 1.02rem !important;
+            font-weight: 700 !important;
+        }
+
+        /* Section Header, Glass Hint Pill & Callouts versi Kertas Buku */
+        .tki-section-head {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.75rem 0 0.55rem 0;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid #3d3127;
+        }
+        .tki-section-head h2 {
+            margin: 0 !important;
+            font-family: var(--hand) !important;
+            font-size: 1.45rem !important;
+            font-weight: 700 !important;
+            color: var(--book-ink) !important;
+        }
+
+        .tki-glass-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #efe4cc;
+            border: 1.5px dashed #6e3d1e;
+            border-radius: 8px;
+            padding: 0.55rem 0.95rem;
+            font-family: var(--hand-body);
+            font-size: 0.98rem;
+            color: #221b15;
+            box-shadow: 2px 3px 0 rgba(61, 49, 39, 0.16);
+            line-height: 1.45;
+        }
+
+        .tki-callout {
+            display: flex;
+            gap: 0.72rem;
+            align-items: flex-start;
+            border-radius: 8px;
+            padding: 0.85rem 1.05rem;
+            margin: 0.7rem 0 0.95rem 0;
+            font-family: var(--book-serif);
+            font-size: 0.89rem;
+            line-height: 1.58;
+            color: #221b15;
+            box-shadow: 2px 3px 0 rgba(61, 49, 39, 0.16);
+        }
+        .tki-callout-info {
+            background: #e5eef5;
+            border: 1.5px solid #3d6387;
+            border-left: 4px solid #295480;
+        }
+        .tki-callout-warn {
+            background: #f5e5cf;
+            border: 1.5px solid #9c5b22;
+            border-left: 4px solid #8c4a14;
+        }
+        .tki-callout-success {
+            background: #e2eedf;
+            border: 1.5px solid #3c7344;
+            border-left: 4px solid #1e5929;
+        }
+
+        /* Kartu Catatan & Kartu Hasil Pencarian di atas Kertas Dot-Grid */
+        .tki-card {
+            background: #fbf6ea;
+            border: 1.6px solid #3d3127;
+            border-radius: 9px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.9rem;
+            box-shadow: 2px 3px 0 rgba(61, 49, 39, 0.18);
+            color: #221b15;
+        }
+
+        .tki-result {
+            background: #fffcf5;
+            border: 1.6px solid #3d3127;
+            border-left: 5px solid var(--accent-color, #8c5222);
+            border-radius: 9px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.85rem;
+            box-shadow: 2.5px 3.5px 0 rgba(61, 49, 39, 0.2);
+            transition: transform 180ms var(--out), box-shadow 180ms var(--out);
+        }
+        .tki-result:hover {
+            transform: translateY(-1px);
+            box-shadow: 3px 5px 0 rgba(61, 49, 39, 0.28);
+        }
+        .tki-result-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.45rem;
+        }
+        .tki-rank-chip {
+            font-family: var(--mono);
+            font-weight: 600;
+            font-size: 0.78rem;
+            background: #3d3127;
+            color: #f6efe0;
+            padding: 0.16rem 0.54rem;
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+        .tki-doc-chip {
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #3d3127;
+            background: #efe4cc;
+            border: 1.3px solid #6e5f52;
+            padding: 0.14rem 0.5rem;
+            border-radius: 5px;
+        }
+        .tki-cat-chip {
+            font-family: var(--mono);
+            font-size: 0.71rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4a280d;
+            background: #f0dbb8;
+            border: 1.2px solid #9c5d26;
+            padding: 0.12rem 0.52rem;
+            border-radius: 999px;
+        }
+        .tki-score-box {
+            font-family: var(--mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: #221b15;
+            background: #f3e8d2;
+            border: 1.3px solid #3d3127;
+            padding: 0.16rem 0.6rem;
+            border-radius: 6px;
+        }
+        .tki-result-title {
+            font-family: var(--hand);
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: #221b15;
+            line-height: 1.32;
+            margin: 0.22rem 0 0.48rem 0;
+        }
+        .tki-result-title a {
+            color: #221b15;
+            text-decoration: none;
+        }
+        .tki-result-title a:hover {
+            color: #6e3d1e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .tki-snippet {
+            font-family: var(--book-serif);
+            font-size: 0.9rem;
+            line-height: 1.62;
+            color: #2c241d;
+            background: #f6efe0;
+            border-left: 3px solid #8c5222;
+            padding: 0.6rem 0.9rem;
+            border-radius: 0 7px 7px 0;
+            margin: 0.42rem 0 0.55rem 0;
+            max-width: 76ch;
+        }
+        .tki-snippet-label {
+            font-family: var(--mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #5c4d40;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        .tki-result-foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: var(--hand-body);
+            font-size: 0.88rem;
+            color: #5c4d40;
+        }
+
+        /* Kartu Adu Metode Side-by-Side */
+        .tki-cmp-item {
+            background: #fffcf5;
+            border: 1.5px solid #3d3127;
+            border-radius: 8px;
+            padding: 0.75rem 0.85rem;
+            margin-bottom: 0.65rem;
+            font-family: var(--book-serif);
+            font-size: 0.84rem;
+            line-height: 1.48;
+            color: #221b15;
+            box-shadow: 2px 2.5px 0 rgba(61, 49, 39, 0.16);
+        }
+
+        /* Badges, Pills & Tokens (WCAG AA/AAA di atas #f6efe0) */
+        .tki-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            font-family: var(--hand-body);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.14rem 0.65rem;
+            border-radius: 999px;
+            border: 1.5px solid;
+            white-space: nowrap;
+        }
+        .tki-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .tki-rel-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.14rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .tki-rel-yes {
+            color: #1a4722;
+            background: #cfe3c8;
+            border: 1.3px solid #2e6b38;
+        }
+        .tki-rel-no {
+            color: #7a1f16;
+            background: #f2d0c9;
+            border: 1.3px solid #a83c32;
+        }
+        .tki-rel-unknown {
+            color: #3d3127;
+            background: #e8dec9;
+            border: 1.3px solid #7a6a58;
+        }
+        .tki-token-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.36rem;
+            margin-top: 0.38rem;
+        }
+        .tki-token {
+            font-family: var(--mono);
+            font-size: 0.77rem;
+            font-weight: 500;
+            background: #efe4cc;
+            color: #221b15;
+            border: 1.3px solid #6e5f52;
+            padding: 0.14rem 0.52rem;
+            border-radius: 5px;
+        }
+
+        /* Inline code pada kertas krem */
+        code {
+            font-family: var(--mono) !important;
+            background: #ece0c7 !important;
+            color: #5a2b0c !important;
+            border: 1px solid rgba(110, 61, 30, 0.25) !important;
+            padding: 0.1em 0.36em !important;
+            border-radius: 4px !important;
+            font-size: 0.85em !important;
+        }
+
+        @media (max-width: 760px) {
+            .block-container {
+                margin: 0.8rem 0.6rem 2rem 0.6rem !important;
+                padding: 1.35rem 1.1rem 1.8rem 1.1rem !important;
+                border-width: 6px !important;
+            }
+            .block-container::before {
+                left: 16px;
+                font-size: 0.78rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+            .tki-result:hover, .stButton > button:hover {
                 transform: none !important;
             }
         }

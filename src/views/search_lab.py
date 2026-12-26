@@ -79,7 +79,7 @@ def _render_query_transparency(
     tokens_html = (
         "".join(f'<span class="tki-token">{html.escape(t)}</span>' for t in final_terms)
         if final_terms
-        else '<span style="color:#FCA5A5;font-size:0.84rem;">Tidak ada term tersisa setelah stopword removal (TF-IDF/BM25 mengembalikan 0 dokumen).</span>'
+        else '<span style="color:#7a1f16;font-size:0.86rem;font-weight:600;">Tidak ada term tersisa setelah stopword removal (TF-IDF/BM25 mengembalikan 0 dokumen).</span>'
     )
     abbrev_note = (
         f" (ekspansi singkatan: <code>{' '.join(expanded)}</code>)"
@@ -88,7 +88,7 @@ def _render_query_transparency(
     )
     gt_badge = (
         f'<span class="tki-rel-pill tki-rel-yes">'
-        f'{svg_icon("check-circle", 12, "#86EFAC")} Query Uji {html.escape(matched_qid)}</span>'
+        f'{svg_icon("check-circle", 12, "#1a4722")} Query Uji {html.escape(matched_qid)}</span>'
         if matched_qid
         else '<span class="tki-rel-pill tki-rel-unknown">Query Bebas</span>'
     )
@@ -100,28 +100,28 @@ def _render_query_transparency(
 
     st.markdown(
         f"""
-        <div class="tki-card" style="padding:0.95rem 1.2rem;border-left:2px solid #C2A25E;">
+        <div class="tki-card" style="padding:0.95rem 1.2rem;border-left:4px solid #8c5222;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.55rem;">
-                <span style="font-weight:600;font-size:0.88rem;color:#F1ECE2;display:inline-flex;align-items:center;gap:0.45rem;">
-                    {svg_icon("sliders", 15, "#C2A25E")} Transparansi Pemrosesan Query (Di Balik Layar)
+                <span style="font-family:var(--hand);font-weight:700;font-size:1.08rem;color:#221b15;display:inline-flex;align-items:center;gap:0.45rem;">
+                    {svg_icon("sliders", 16, "#6e3d1e")} Catatan Pemrosesan Query (Di Balik Layar)
                 </span>
                 <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
                     {model_badge}
                     {gt_badge}
                 </div>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.9rem;padding-top:0.5rem;border-top:1px solid rgba(241,236,226,0.10);">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.9rem;padding-top:0.5rem;border-top:1px dashed rgba(61,49,39,0.32);">
                 <div>
-                    <div style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;color:rgba(241,236,226,0.56);text-transform:uppercase;">
+                    <div style="font-family:var(--hand-body);font-size:0.88rem;color:#5c4d40;">
                         Jalur Klasik (TF-IDF &amp; BM25){abbrev_note}
                     </div>
                     <div class="tki-token-wrap">{tokens_html}</div>
                 </div>
                 <div>
-                    <div style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.12em;color:rgba(241,236,226,0.56);text-transform:uppercase;">
+                    <div style="font-family:var(--hand-body);font-size:0.88rem;color:#5c4d40;">
                         Jalur Semantic Search (Input Asimetris E5)
                     </div>
-                    <div style="margin-top:0.4rem;font-family:var(--mono);font-size:0.8rem;background:rgba(109,163,255,0.10);border:1px solid rgba(109,163,255,0.30);color:#DCEBFF;padding:0.38rem 0.65rem;border-radius:6px;overflow-wrap:anywhere;">
+                    <div style="margin-top:0.35rem;font-family:var(--mono);font-size:0.8rem;background:#e3edf5;border:1.3px solid #47739e;color:#173352;padding:0.38rem 0.65rem;border-radius:6px;overflow-wrap:anywhere;">
                         query: {html.escape(query.strip())}
                     </div>
                 </div>
@@ -237,8 +237,8 @@ def render_search_lab(bundle: ResearchBundle) -> None:
 
     # Quick-pick preset chips
     st.markdown(
-        '<div style="font-family:var(--mono);font-size:0.71rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(241,236,226,0.56);margin:0.25rem 0 0.4rem 0;">'
-        'Contoh Query Cepat (Klik untuk Menguji):</div>',
+        '<div style="font-family:var(--hand);font-size:1rem;font-weight:700;color:#4b3e33;margin:0.3rem 0 0.4rem 0;">'
+        'Catatan Contoh Query Cepat (Klik untuk Menguji):</div>',
         unsafe_allow_html=True,
     )
     chip_cols = st.columns(4, gap="small")
@@ -467,11 +467,11 @@ def render_search_lab(bundle: ResearchBundle) -> None:
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
                     {method_badge(selected_method)}
                     {src_pill}
-                    <span style="font-size:0.86rem;color:rgba(241,236,226,0.78);">
-                        Menampilkan <strong style="color:#F1ECE2;">{len(hits)}</strong> dari <strong style="color:#F1ECE2;">{total_matched}</strong> kandidat ({elapsed_ms:.1f} ms)
+                    <span style="font-family:var(--hand-body);font-size:0.95rem;color:#3d3127;">
+                        Menampilkan <strong>{len(hits)}</strong> dari <strong>{total_matched}</strong> kandidat ({elapsed_ms:.1f} ms)
                     </span>
                 </div>
-                <span style="font-size:0.8rem;color:rgba(241,236,226,0.68);">{html.escape(desc["score_note"])}</span>
+                <span style="font-family:var(--hand-body);font-size:0.88rem;color:#5c4d40;">{html.escape(desc["score_note"])}</span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -518,12 +518,12 @@ def render_search_lab(bundle: ResearchBundle) -> None:
                 rel_summary = ""
                 if relevant_set is not None and hits:
                     n_rel = sum(1 for h in hits if h.is_relevant)
-                    rel_summary = f" · <strong style='color:#F1ECE2;'>{n_rel}/{len(hits)} relevan</strong>"
+                    rel_summary = f" · <strong style='color:#1a4722;'>{n_rel}/{len(hits)} relevan</strong>"
                 st.markdown(
                     f"""
-                    <div style="margin-bottom:0.7rem;padding-bottom:0.5rem;border-bottom:2px solid {METHOD_COLORS[m]};">
+                    <div style="margin-bottom:0.7rem;padding-bottom:0.45rem;border-bottom:2px solid #3d3127;">
                         {method_badge(m)}
-                        <div style="font-size:0.78rem;color:rgba(241,236,226,0.70);margin-top:0.35rem;">
+                        <div style="font-family:var(--hand-body);font-size:0.86rem;color:#5c4d40;margin-top:0.3rem;">
                             {total_m} kandidat &middot; {ms:.1f} ms{rel_summary}
                         </div>
                     </div>
@@ -536,19 +536,19 @@ def render_search_lab(bundle: ResearchBundle) -> None:
                     for h in hits:
                         title_link = (
                             f'<a href="{html.escape(h.url)}" target="_blank" rel="noopener noreferrer" '
-                            f'style="color:#F1ECE2;text-decoration:none;font-weight:600;">{html.escape(h.title)}</a>'
+                            f'style="color:#221b15;text-decoration:none;font-weight:700;font-family:var(--hand);font-size:1rem;">{html.escape(h.title)}</a>'
                             if h.url
-                            else f"<strong style='color:#F1ECE2;'>{html.escape(h.title)}</strong>"
+                            else f"<strong style='color:#221b15;'>{html.escape(h.title)}</strong>"
                         )
                         st.markdown(
                             f"""
-                            <div class="tki-cmp-item" style="border-left:3px solid {METHOD_COLORS[m]};">
-                                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;margin-bottom:0.28rem;">
-                                    <span style="font-family:var(--mono);font-weight:600;color:#C9B68F;">#{h.rank:02d} &middot; {html.escape(h.doc_id)}</span>
-                                    <span style="font-family:var(--mono);font-size:0.74rem;color:rgba(241,236,226,0.75);">{h.score:.4f}</span>
+                            <div class="tki-cmp-item" style="border-left:4px solid #8c5222;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.35rem;margin-bottom:0.25rem;">
+                                    <span style="font-family:var(--mono);font-weight:600;color:#6e3d1e;">#{h.rank:02d} &middot; {html.escape(h.doc_id)}</span>
+                                    <span style="font-family:var(--mono);font-size:0.74rem;color:#4b3e33;">{h.score:.4f}</span>
                                 </div>
-                                <div style="margin-bottom:0.38rem;line-height:1.4;">{title_link}</div>
-                                <div style="font-size:0.78rem;color:rgba(241,236,226,0.72);margin-bottom:0.42rem;">{html.escape(h.snippet[:145])}{'…' if len(h.snippet) > 145 else ''}</div>
+                                <div style="margin-bottom:0.35rem;line-height:1.35;">{title_link}</div>
+                                <div style="font-size:0.79rem;color:#4b3e33;margin-bottom:0.4rem;">{html.escape(h.snippet[:145])}{'…' if len(h.snippet) > 145 else ''}</div>
                                 <div style="display:flex;flex-wrap:wrap;gap:0.32rem;align-items:center;">
                                     <span class="tki-cat-chip">{html.escape(h.category)}</span>
                                     {relevance_badge(h.is_relevant)}

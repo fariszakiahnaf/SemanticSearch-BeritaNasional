@@ -1,215 +1,174 @@
-"""Semantic Library — Ruang Arsip Berita Nasional (Implementasi Web Tugas 3 TKI).
+"""Semantic Library — Ruang Baca 3D Interaktif untuk Tugas 3 Temu Kembali Informasi.
 
 Kelompok 16 · Faris Zaki Ahnaf (202310370311174) · Paulus Leo Martin (202310370311189)
-Mengadaptasi estetika Quiet Editorial Study (design.md) pada sistem Temu Kembali Informasi
-300 Berita ANTARA News: TF-IDF, BM25, Semantic Search (multilingual-e5-small), & Hybrid RRF.
+Mengadaptasi pengalaman spasial 3D Three.js dari `https://library.jjangik.kr/` secara utuh
+di dalam Streamlit (mode default 100vw × 100vh), dilengkapi tombol khusus untuk masuk ke
+panggung Live E5 Python (encoder `intfloat/multilingual-e5-small` × `embeddings_dokumen.npy`)
+bagi pencarian query bebas berbahasa Indonesia.
 """
 
 from __future__ import annotations
 
-import html
 import streamlit as st
+import streamlit.components.v1 as components
 
-from src.config import METHOD_COLORS, PROJECT_META
 from src.data_loader import load_research_bundle
-from src.styles import inject_design_system_css, svg_icon
+from src.room_builder import render_study_room_html
+from src.styles import inject_design_system_css
 from src.ui_helpers import render_button
-from src.views.deep_analysis import render_deep_analysis
-from src.views.evaluation import render_evaluation
-from src.views.methodology import render_methodology
-from src.views.overview import render_overview
 from src.views.search_lab import render_search_lab
 
-PAGES = [
-    ("Ruang Baca", "01", "home", "Ringkasan penelitian & rak 4 metode"),
-    ("Mesin Pencari", "02", "search", "Cari 300 berita & adu metode side-by-side"),
-    ("Evaluasi", "03", "bar-chart", "Benchmark Set A vs Set B & AP@10"),
-    ("Analisis", "04", "microscope", "Studi kasus Q13/P3/P7, skor E5 & sensitivitas"),
-    ("Arsip & Info", "05", "database", "Korpus 300 berita, metodologi, tim & ZIP"),
-]
-PAGE_NAMES = [p[0] for p in PAGES]
 
-
-def _navigate_to(page_name: str) -> None:
-    if page_name in PAGE_NAMES:
-        st.session_state["_nav_target"] = page_name
-        st.rerun()
+def _inject_fullscreen_room_chrome() -> None:
+    """Sembunyikan seluruh chrome standar Streamlit agar kanvas 3D memenuhi 100vw × 100vh."""
+    st.markdown(
+        """
+        <style>
+        html, body, .stApp {
+            background-color: #0b0a09 !important;
+            overflow: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        header[data-testid="stHeader"],
+        footer,
+        #MainMenu,
+        section[data-testid="stSidebar"],
+        div[data-testid="stToolbar"],
+        div[data-testid="stDecoration"],
+        div[data-testid="stStatusWidget"] {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        .block-container {
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: 100vw !important;
+        }
+        div[data-testid="stHtml"],
+        iframe[title="st.iframe"],
+        iframe {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 1 !important;
+        }
+        /* Tombol kaca buram mengambang di pojok kanan bawah untuk masuk Live E5 Python */
+        div[data-testid="stButton"]:has(button[kind="secondary"]) {
+            position: fixed !important;
+            right: 22px !important;
+            bottom: 20px !important;
+            z-index: 99999 !important;
+            width: auto !important;
+        }
+        div[data-testid="stButton"]:has(button[kind="secondary"]) button {
+            min-height: 40px !important;
+            padding: 0 16px !important;
+            border-radius: 999px !important;
+            background: rgba(12, 12, 14, 0.78) !important;
+            backdrop-filter: blur(10px) !important;
+            border: 1px solid rgba(201, 182, 143, 0.45) !important;
+            color: #f1ece2 !important;
+            font-size: 12.5px !important;
+            font-weight: 500 !important;
+            letter-spacing: -0.01em !important;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55) !important;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
+        }
+        div[data-testid="stButton"]:has(button[kind="secondary"]) button:hover {
+            background: #f1ece2 !important;
+            color: #161412 !important;
+            border-color: #f1ece2 !important;
+            transform: translateY(-1px) !important;
+        }
+        @media (max-width: 760px) {
+            div[data-testid="stButton"]:has(button[kind="secondary"]) {
+                right: 14px !important;
+                bottom: 66px !important;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def main() -> None:
     st.set_page_config(
-        page_title="Semantic Library · Arsip Berita Nasional — TKI Kelompok 16",
+        page_title="Semantic Library · Ruang Arsip Berita Nasional — Kelompok 16",
         page_icon="S",
         layout="wide",
         initial_sidebar_state="collapsed",
     )
 
-    inject_design_system_css()
+    if "view_surface" not in st.session_state:
+        st.session_state["view_surface"] = "3d_room"  # "3d_room" | "live_e5"
+
     bundle = load_research_bundle()
 
-    # Sinkronkan perpindahan halaman sebelum widget dirender
-    if "_nav_target" in st.session_state:
-        target = st.session_state.pop("_nav_target")
-        if target in PAGE_NAMES:
-            st.session_state["current_page"] = target
-            st.session_state["sidebar_nav_radio"] = target
+    # =========================================================================
+    # MODE 1 (DEFAULT): RUANG BACA 3D THREE.JS FULLSCREEN (library.jjangik.kr)
+    # =========================================================================
+    if st.session_state["view_surface"] == "3d_room":
+        _inject_fullscreen_room_chrome()
 
-    if "current_page" not in st.session_state:
-        st.session_state["current_page"] = PAGE_NAMES[0]
-    if "sidebar_nav_radio" not in st.session_state:
-        st.session_state["sidebar_nav_radio"] = st.session_state["current_page"]
+        sig = f"{bundle.source_mode}_{len(bundle.docs_df) if bundle.docs_df is not None else 0}_{bundle.has_embeddings}"
+        room_html = render_study_room_html(sig)
+        components.html(room_html, height=900, scrolling=False)
 
-    # Sidebar Utility Drawer (opsional, collapsed secara default agar kanvas editorial lapang)
-    with st.sidebar:
+        # Tombol kaca buram discreet di pojok kanan bawah -> pindah ke Live E5 Python
+        if st.button(
+            "Live E5 Python →",
+            key="open_live_e5_btn",
+            type="secondary",
+            help="Buka pencarian query bebas real-time memakai encoder intfloat/multilingual-e5-small × embeddings_dokumen.npy",
+        ):
+            st.session_state["view_surface"] = "live_e5"
+            st.rerun()
+        return
+
+    # =========================================================================
+    # MODE 2: PANGGUNG LIVE E5 PYTHON (QUERY BEBAS TRANSFORMER + SAWrapper)
+    # =========================================================================
+    inject_design_system_css()
+
+    top_l, top_r = st.columns([3.4, 1.1], gap="medium")
+    with top_l:
         st.markdown(
-            f"""
-            <div style="padding:0.2rem 0 0.85rem 0;border-bottom:1px solid rgba(241,236,226,0.14);margin-bottom:0.85rem;">
-                <div class="tki-wordmark" style="font-size:1.2rem;">
-                    <strong>{html.escape(PROJECT_META["brand_strong"])}</strong>
-                    <span>{html.escape(PROJECT_META["brand_light"])}</span>
+            """
+            <div class="tki-topbar" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+                <div>
+                    <div class="tki-wordmark">
+                        <strong>Semantic</strong>
+                        <span>Library</span>
+                    </div>
+                    <div class="tki-wordmark-sub">Panggung Live Encoder Python &middot; intfloat/multilingual-e5-small &times; embeddings_dokumen.npy (300&times;384)</div>
                 </div>
-                <div class="tki-wordmark-sub">Tugas 3 &middot; Kelompok 16</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-
-        sidebar_choice = st.radio(
-            "Navigasi Cepat",
-            PAGE_NAMES,
-            label_visibility="collapsed",
-            key="sidebar_nav_radio",
-        )
-        if sidebar_choice != st.session_state["current_page"]:
-            st.session_state["current_page"] = sidebar_choice
-
-        # Status bobot penelitian di drawer
-        if bundle.source_mode == "live":
-            emb_shape = (
-                f"{bundle.embeddings.shape[0]}×{bundle.embeddings.shape[1]}"
-                if bundle.embeddings is not None
-                else "300×384"
-            )
-            st.markdown(
-                f"""
-                <div class="tki-status-box tki-status-live">
-                    <strong>{svg_icon("check-circle", 14, "#86EFAC")} Bobot Penelitian Aktif</strong><br/>
-                    {len(bundle.docs_df)} berita ANTARA News &middot; <code>embeddings_dokumen.npy</code> ({emb_shape} float32).
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                f"""
-                <div class="tki-status-box tki-status-snapshot">
-                    <strong>{svg_icon("info", 14, "#F09A49")} Mode Snapshot</strong><br/>
-                    Unggah <code>hasil_tugas3.zip</code> di menu Arsip &amp; Info untuk mengaktifkan 300 berita live.
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-        legend_items = "".join(
-            f'<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.32rem;">'
-            f'<span style="width:9px;height:9px;border-radius:50%;background:{METHOD_COLORS[m]};display:inline-block;"></span>'
-            f'<span>{html.escape(m)}</span></div>'
-            for m in ("TF-IDF", "BM25", "Semantic", "Hybrid (RRF)")
-        )
-        st.markdown(
-            f"""
-            <div style="margin-top:1rem;padding-top:0.8rem;border-top:1px solid rgba(241,236,226,0.14);font-size:0.8rem;color:rgba(241,236,226,0.78);">
-                <div style="font-family:var(--mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(241,236,226,0.52);margin-bottom:0.5rem;">
-                    Legenda Metode (Dark Calibrated)
-                </div>
-                {legend_items}
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    # =========================================================================
-    # TOP EDITORIAL HUD (Dual-Weight Wordmark + Status Pill + Indexed Nav Bar)
-    # =========================================================================
-    if bundle.source_mode == "live":
-        emb_lbl = (
-            f"{bundle.embeddings.shape[0]}×{bundle.embeddings.shape[1]}"
-            if bundle.embeddings is not None
-            else "300×384"
-        )
-        hud_pill = (
-            f'<span class="tki-hud-pill">'
-            f'<span style="width:7px;height:7px;border-radius:50%;background:#86EFAC;display:inline-block;"></span>'
-            f'Bobot Penelitian Aktif &middot; {len(bundle.docs_df)} Berita &middot; E5 {emb_lbl}'
-            f'</span>'
-        )
-    else:
-        hud_pill = (
-            f'<span class="tki-hud-pill">'
-            f'<span style="width:7px;height:7px;border-radius:50%;background:#F09A49;display:inline-block;"></span>'
-            f'Mode Snapshot Penelitian'
-            f'</span>'
-        )
+    with top_r:
+        st.markdown('<div style="height:6px;"></div>', unsafe_allow_html=True)
+        if render_button(
+            "× Kembali ke Ruang 3D",
+            key="back_to_3d_room_btn",
+            type="primary",
+            help="Tutup panggung Python dan kembali ke rak buku 3D Semantic Library",
+        ):
+            st.session_state["view_surface"] = "3d_room"
+            st.rerun()
 
     st.markdown(
-        f"""
-        <div class="tki-topbar">
-            <div>
-                <div class="tki-wordmark">
-                    <strong>{html.escape(PROJECT_META["brand_strong"])}</strong>
-                    <span>{html.escape(PROJECT_META["brand_light"])}</span>
-                </div>
-                <div class="tki-wordmark-sub">Arsip Berita Nasional &middot; {html.escape(PROJECT_META["course"])} &middot; {html.escape(PROJECT_META["group"])}</div>
-            </div>
-            {hud_pill}
-        </div>
-        """,
+        '<div style="border-bottom:1px solid rgba(241,236,226,0.14);margin:0.5rem 0 1rem 0;"></div>',
         unsafe_allow_html=True,
     )
 
-    # Bar navigasi horizontal 5 halaman (min-height 44px, active = high-contrast ivory)
-    nav_cols = st.columns(len(PAGES), gap="small")
-    current_page = st.session_state["current_page"]
-    for col, (name, num, _icon, desc) in zip(nav_cols, PAGES):
-        with col:
-            is_active = current_page == name
-            if render_button(
-                f"{num} · {name}",
-                key=f"top_nav_{num}",
-                help=desc,
-                type="primary" if is_active else "secondary",
-            ):
-                if not is_active:
-                    _navigate_to(name)
-
-    # Render halaman aktif
-    if current_page == "Ruang Baca":
-        render_overview(bundle, _navigate_to)
-    elif current_page == "Mesin Pencari":
-        render_search_lab(bundle)
-    elif current_page == "Evaluasi":
-        render_evaluation(bundle)
-    elif current_page == "Analisis":
-        render_deep_analysis(bundle)
-    elif current_page == "Arsip & Info":
-        render_methodology(bundle)
-
-    # Footer editorial tipis
-    st.markdown(
-        f"""
-        <div style="margin-top:3rem;padding-top:1rem;border-top:1px solid rgba(241,236,226,0.12);font-size:0.78rem;color:rgba(241,236,226,0.56);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.6rem;">
-            <span>
-                <strong style="color:#f1ece2;font-weight:600;">Semantic</strong>
-                <span style="font-weight:300;color:rgba(241,236,226,0.78);"> Library</span>
-                &middot; {html.escape(PROJECT_META["course"])} &middot; Faris Zaki Ahnaf &amp; Paulus Leo Martin
-            </span>
-            <span style="font-family:var(--mono);font-size:0.73rem;">
-                300 Berita ANTARA News &middot; <code>{html.escape(PROJECT_META["model_primary"])}</code>
-            </span>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    render_search_lab(bundle)
 
 
 if __name__ == "__main__":

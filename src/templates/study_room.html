@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0d0b0a" />
+<title>Semantic Library · Arsip Berita Nasional — Kelompok 16</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" />
+<style>
+  :root {
+    --fg: #f1ece2;
+    --ink: 241, 236, 226;
+    --bg: #0b0a09;
+    --stage-bg: #0d0b0a;
+    --surface: #141210;
+    --surface-2: #1c1916;
+    --brass: #c2a25e;
+    --parchment: #c9b68f;
+    --lamp: #ffc994;
+    --tfidf: #A8B3BE;
+    --bm25: #C9B68F;
+    --semantic: #6DA3FF;
+    --hybrid: #F09A49;
+    --sans: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --out: cubic-bezier(0.33, 1, 0.68, 1);
+    --in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  button, input, select { font-family: inherit; color: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  /* 3D WebGL Canvas & Atmospheric Overlays (matching library.jjangik.kr) */
+  #room {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; z-index: 1; cursor: default;
+  }
+  #room.is-pointer { cursor: pointer; }
+
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background:
+      radial-gradient(120% 90% at 45% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.52)),
+      linear-gradient(180deg, rgba(0,0,0,0) 72%, rgba(8,6,5,0.74));
+    transition: opacity 0.6s var(--out);
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    opacity: 0.055; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .room-dim {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: rgba(11, 10, 9, 0.88);
+    opacity: 0; transition: opacity 0.55s var(--out);
+  }
+  body.is-list .room-dim { opacity: 1; }
+
+  /* Opening Curtain */
+  .curtain {
+    position: fixed; inset: 0; z-index: 50;
+    background: #0b0a09;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    transition: opacity 0.65s var(--in-out), visibility 0.65s;
+  }
+  .curtain.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .curtain p { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: rgba(var(--ink), 0.88); }
+  .curtain p span { font-weight: 300; color: rgba(var(--ink), 0.72); }
+  .curtain i { font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.26em; color: rgba(var(--ink), 0.48); font-variant-numeric: tabular-nums; }
+
+  /* 4-Corner Minimalist HUD (exact library.jjangik.kr chrome) */
+  nav.menu {
+    position: fixed; left: 32px; top: 24px; z-index: 12;
+    display: flex; align-items: center; gap: 24px;
+  }
+  nav.menu button {
+    background: none; border: none; padding: 8px 0; min-height: 44px;
+    font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+    color: rgba(var(--ink), 0.72);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
+    cursor: pointer; position: relative;
+    transition: color 0.2s var(--out);
+  }
+  nav.menu button::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+    background: var(--fg); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.24s var(--out);
+  }
+  nav.menu button:hover, nav.menu button.is-active { color: var(--fg); }
+  nav.menu button:hover::after, nav.menu button.is-active::after { transform: scaleX(1); }
+
+  #views {
+    position: fixed; right: 28px; top: 20px; z-index: 12;
+    display: flex; align-items: center; gap: 6px;
+  }
+  #views button {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: none; border: none; color: var(--fg);
+    display: grid; place-items: center; cursor: pointer;
+    opacity: 0.42; transition: opacity 0.2s var(--out), background-color 0.2s var(--out);
+    filter: drop-shadow(0 1px 10px rgba(0,0,0,0.7));
+  }
+  #views button:hover { opacity: 0.85; background: rgba(241,236,226,0.06); }
+  #views button.is-active { opacity: 1; }
+
+  a#mark {
+    position: fixed; left: 32px; bottom: 26px; z-index: 12;
+    text-decoration: none; color: rgba(var(--ink), 0.86);
+    display: grid; line-height: 1.04; letter-spacing: -0.03em; font-size: 18px;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
+    cursor: pointer; transition: opacity 0.35s var(--out), color 0.2s var(--out);
+  }
+  a#mark b { font-weight: 600; }
+  a#mark span { font-weight: 300; color: rgba(var(--ink), 0.76); }
+  a#mark:hover { color: #ffffff; }
+  body.is-list a#mark, body.is-stage a#mark { opacity: 0; pointer-events: none; }
+
+  /* Bottom-Center Step Hint Pill */
+  .step-hint {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    z-index: 10; pointer-events: none;
+    max-width: calc(100vw - 260px);
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(12, 12, 14, 0.64); backdrop-filter: blur(8px);
+    border: 1px solid rgba(var(--ink), 0.14);
+    font-size: 12.5px; font-weight: 500; color: rgba(var(--ink), 0.86);
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.85);
+    transition: opacity 0.35s var(--out);
+  }
+  body.is-stage .step-hint { opacity: 0; }
+
+  /* Architectural 1px Tether & Label Callout for Selected 3D Book */
+  #calloutLayer {
+    position: fixed; inset: 0; z-index: 9; pointer-events: none;
+    opacity: 0; transition: opacity 0.28s var(--out);
+  }
+  #calloutLayer.is-visible { opacity: 1; }
+
+  .tether-up {
+    position: fixed; width: 1px; background: rgba(var(--ink), 0.78);
+    transform-origin: bottom;
+  }
+  .preview-plaque {
+    position: fixed; transform: translate(-50%, -100%);
+    background: rgba(14, 12, 10, 0.88); backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--ink), 0.18);
+    border-radius: 10px; padding: 12px 16px; width: 228px;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.58);
+    pointer-events: auto; cursor: pointer;
+    transition: border-color 0.2s var(--out), transform 0.2s var(--out);
+  }
+  .preview-plaque:hover { border-color: var(--brass); }
+  .plaque-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
+    color: var(--parchment); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .plaque-metric {
+    font-family: var(--mono); font-size: 19px; font-weight: 600;
+    color: var(--fg); letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .plaque-sub { font-size: 11.5px; color: rgba(var(--ink), 0.74); line-height: 1.4; }
+
+  .label-down {
+    position: fixed; width: min(390px, 76vw); pointer-events: auto;
+  }
+  .label-line {
+    width: 1px; height: 42px; background: rgba(var(--ink), 0.78); margin-bottom: 8px;
+  }
+  .label-words {
+    background: rgba(14, 12, 10, 0.74); backdrop-filter: blur(8px);
+    border: 1px solid rgba(var(--ink), 0.12);
+    border-radius: 8px; padding: 11px 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .label-words h2 {
+    font-size: 18px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg);
+    margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .label-words p {
+    font-size: 13.5px; line-height: 1.52; color: rgba(var(--ink), 0.84); text-wrap: pretty;
+  }
+  .label-cta {
+    margin-top: 9px; display: inline-flex; align-items: center; gap: 6px;
+    background: #ffffff; color: #161412; border: none; border-radius: 999px;
+    padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background-color 0.2s var(--out);
+  }
+  .label-cta:hover { background: #ecebe7; }
+
+  /* Room View Back Pill for About / Contact */
+  .room-back-pill {
+    position: fixed; right: 28px; top: 76px; z-index: 12;
+    background: #ffffff; color: #161412; border: none; border-radius: 999px;
+    padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    opacity: 0; pointer-events: none; transform: translateY(-6px);
+    transition: opacity 0.25s var(--out), transform 0.25s var(--out), background-color 0.2s;
+  }
+  .room-back-pill.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .room-back-pill:hover { background: #ecebe7; }
+
+  /* Mode A List: Horizontal Speckled Cotton-Paper Book Covers */
+  #listOverlay {
+    position: fixed; inset: 0; z-index: 8;
+    display: flex; align-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.45s var(--out);
+  }
+  body.is-list #listOverlay { opacity: 1; pointer-events: auto; }
+  body.is-stage #listOverlay { opacity: 0; pointer-events: none; }
+
+  .cover-track {
+    display: flex; align-items: flex-end; gap: 38px;
+    padding: 90px 10vw 76px 10vw;
+    width: 100%; height: 100%;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: rgba(241,236,226,0.22) transparent;
+  }
+  .cover-book {
+    flex: 0 0 285px;
+    border-radius: 6px; padding: 26px 24px 22px 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 24px 54px rgba(0,0,0,0.62), inset 6px 0 14px rgba(255,255,255,0.14), inset -4px 0 12px rgba(0,0,0,0.22);
+    position: relative; overflow: hidden;
+    transition: transform 0.3s var(--out), box-shadow 0.3s var(--out);
+  }
+  .cover-book::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.14;
+    background-image: radial-gradient(rgba(74,52,24,0.45) 0.7px, transparent 0.7px);
+    background-size: 9px 9px;
+  }
+  .cover-book:hover { transform: translateY(-14px); box-shadow: 0 32px 68px rgba(0,0,0,0.75); }
+  .cover-book-title { font-size: 27px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; position: relative; }
+  .cover-book-sub { font-size: 13.5px; line-height: 1.45; margin-top: 8px; opacity: 0.84; position: relative; }
+  .cover-book-rule { width: 32px; height: 1px; background: currentColor; opacity: 0.5; margin: 16px 0; position: relative; }
+  .cover-book-desc { font-size: 12.5px; line-height: 1.55; opacity: 0.8; position: relative; }
+  .cover-book-foot {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; opacity: 0.85;
+    padding-top: 14px; border-top: 1px solid currentColor; border-top-color: rgba(128,128,128,0.28);
+    position: relative;
+  }
+
+  /* Fullscreen Dark Research Stage (when any book is opened) */
+  #stage {
+    position: fixed; inset: 0; z-index: 25;
+    background: var(--stage-bg);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.4s var(--out), visibility 0.4s;
+    overflow-y: auto; overflow-x: hidden;
+    user-select: text;
+  }
+  body.is-stage #stage { opacity: 1; visibility: visible; pointer-events: auto; }
+
+  #closeStage {
+    position: fixed; top: 22px; right: 28px; z-index: 32;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #ffffff; color: #161412; border: none;
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.45);
+    opacity: 0; pointer-events: none; transform: scale(0.85);
+    transition: opacity 0.25s var(--out), transform 0.25s var(--out), background-color 0.2s;
+  }
+  body.is-stage #closeStage { opacity: 1; pointer-events: auto; transform: scale(1); }
+  #closeStage:hover { background: #ecebe7; }
+  #closeStage svg { transition: transform 0.48s cubic-bezier(.34,1.56,.64,1); }
+  #closeStage:hover svg { transform: rotate(90deg); }
+
+  .stage-hint {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 30; pointer-events: none;
+    max-width: calc(100vw - 220px);
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(12, 12, 14, 0.78); backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--ink), 0.16);
+    font-size: 12.5px; font-weight: 500; color: rgba(var(--ink), 0.9);
+    opacity: 0; transition: opacity 0.35s var(--out);
+  }
+  body.is-stage .stage-hint { opacity: 1; }
+
+  .stage-inner {
+    max-width: 1140px; margin: 0 auto;
+    padding: 28px 32px 92px 32px;
+  }
+  .stage-header {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 14px; padding-right: 64px; padding-bottom: 18px;
+    border-bottom: 1px solid rgba(var(--ink), 0.14);
+    margin-bottom: 22px;
+  }
+  .stage-kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--parchment); margin-bottom: 6px;
+  }
+  .stage-title { font-size: clamp(22px, 3vw, 30px); font-weight: 600; letter-spacing: -0.025em; color: var(--fg); }
+  .stage-title span { font-weight: 300; color: rgba(var(--ink), 0.72); }
+  .stage-nav-mini { display: flex; gap: 8px; }
+  .stage-nav-mini button {
+    min-height: 38px; padding: 0 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.16);
+    color: rgba(var(--ink), 0.86); font-size: 12.5px; font-weight: 500; cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .stage-nav-mini button:hover { border-color: var(--brass); background: var(--surface-2); color: #fff; }
+
+  /* Reusable Research Stage Components */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+  }
+  .kpi-box {
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.13);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(var(--ink), 0.56); margin-bottom: 6px; }
+  .kpi-val { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: rgba(var(--ink), 0.72); margin-top: 4px; line-height: 1.45; }
+
+  .card {
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.13);
+    border-radius: 10px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 15px; font-weight: 600; color: var(--fg); margin-bottom: 10px; }
+  .card p { font-size: 13.8px; line-height: 1.62; color: rgba(var(--ink), 0.86); max-width: 74ch; }
+
+  .callout {
+    border-radius: 10px; padding: 13px 16px; margin-bottom: 16px;
+    font-size: 13.3px; line-height: 1.58; color: rgba(var(--ink), 0.9);
+  }
+  .callout-warn { background: rgba(240,154,73,0.12); border: 1px solid rgba(240,154,73,0.34); }
+  .callout-info { background: rgba(109,163,255,0.11); border: 1px solid rgba(109,163,255,0.32); }
+  .callout-ok { background: rgba(61,74,71,0.45); border: 1px solid rgba(134,239,172,0.32); }
+
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+  }
+  .ctrl-input, .ctrl-select {
+    min-height: 44px; padding: 0 14px; border-radius: 9px;
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.18);
+    color: var(--fg); font-size: 14px;
+  }
+  .ctrl-input { flex: 1 1 280px; }
+  .ctrl-select { cursor: pointer; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .chip {
+    min-height: 36px; padding: 5px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.16);
+    color: rgba(var(--ink), 0.84); font-size: 12.2px; cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  }
+  .chip:hover, .chip.is-active { background: #f1ece2; color: #161412; border-color: #f1ece2; font-weight: 600; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid; white-space: nowrap;
+  }
+  .rel-yes { color: #86EFAC; background: rgba(21,128,61,0.22); border-color: rgba(134,239,172,0.42); }
+  .rel-no { color: #FCA5A5; background: rgba(185,28,28,0.22); border-color: rgba(252,165,165,0.4); }
+  .rel-unk { color: #D6D1C7; background: rgba(241,236,226,0.08); border-color: rgba(241,236,226,0.2); }
+
+  .result-card {
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.13);
+    border-left: 3px solid var(--brass); border-radius: 10px;
+    padding: 14px 17px; margin-bottom: 11px;
+  }
+  .result-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 7px; }
+  .result-title { font-size: 15.5px; font-weight: 600; color: var(--fg); line-height: 1.38; margin-bottom: 7px; }
+  .result-title a { color: var(--fg); text-decoration: none; }
+  .result-title a:hover { color: var(--lamp); text-decoration: underline; }
+  .result-snip {
+    font-size: 13.3px; line-height: 1.6; color: rgba(var(--ink), 0.84);
+    background: rgba(11,10,9,0.55); border-left: 1.5px solid rgba(var(--ink), 0.45);
+    padding: 8px 12px; border-radius: 0 7px 7px 0; max-width: 74ch;
+  }
+  .mono-chip {
+    font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 5px;
+    background: rgba(241,236,226,0.08); border: 1px solid rgba(var(--ink), 0.15);
+    color: rgba(var(--ink), 0.9); font-variant-numeric: tabular-nums;
+  }
+  .rank-pill {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    background: var(--fg); color: #161412; padding: 2px 7px; border-radius: 5px;
+  }
+  .token-chip {
+    font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 5px;
+    background: rgba(201,182,143,0.14); border: 1px solid rgba(201,182,143,0.34); color: var(--fg);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid rgba(var(--ink), 0.13); border-radius: 10px; background: var(--surface); margin-bottom: 16px; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data-tbl th {
+    text-align: left; padding: 10px 12px; font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--parchment);
+    background: rgba(241,236,226,0.04); border-bottom: 1px solid rgba(var(--ink), 0.14);
+    white-space: nowrap;
+  }
+  table.data-tbl td {
+    padding: 9px 12px; border-bottom: 1px solid rgba(var(--ink), 0.08);
+    color: rgba(var(--ink), 0.88); vertical-align: top; line-height: 1.45;
+  }
+  table.data-tbl tr:hover td { background: rgba(241,236,226,0.03); }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+  /* SVG Chart Tooltip */
+  .chart-box {
+    background: var(--surface); border: 1px solid rgba(var(--ink), 0.13);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; overflow-x: auto;
+  }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 12px; color: rgba(var(--ink), 0.84); }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  /* Keyboard Accessible Plain Directory (#plain — zero overlap with #mark) */
+  section#plain {
+    position: fixed; left: 32px; top: 72px; z-index: 40;
+    width: min(440px, calc(100vw - 64px)); max-height: calc(100vh - 165px);
+    overflow-y: auto; padding: 18px 20px; border-radius: 8px;
+    background: rgba(18, 15, 12, 0.96); border: 1px solid rgba(var(--ink), 0.22);
+    color: rgba(var(--ink), 0.88); font-size: 14px; line-height: 1.55;
+  }
+  section#plain:not(:focus-within) {
+    width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0;
+  }
+  section#plain h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(var(--ink), 0.52); margin: 12px 0 6px 0; }
+  section#plain a { color: var(--fg); text-underline-offset: 0.18em; margin-right: 10px; display: inline-block; }
+
+  /* Responsive mobile adjustments */
+  @media (max-width: 760px) {
+    nav.menu { left: 18px; top: 14px; gap: 16px; }
+    #views { right: 14px; top: 12px; }
+    a#mark { left: 18px; bottom: 18px; font-size: 16px; }
+    .step-hint { bottom: 18px; max-width: calc(100vw - 32px); font-size: 11.5px; }
+    .stage-inner { padding: 20px 16px 86px 16px; }
+    #closeStage { top: 14px; right: 16px; }
+    .cover-book { flex: 0 0 245px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    .grain { display: none; }
+  }
+</style>
+</head>
+<body>
+  <!-- Opening Curtain -->
+  <div class="curtain" id="curtain">
+    <p>Semantic <span>Library</span></p>
+    <i id="curtainPct">MEMUAT RUANG ARSIP · 300 BERITA</i>
+  </div>
+
+  <!-- 3D Three.js Study Room Canvas -->
+  <canvas id="room" role="img" aria-label="Ruang baca 3D interaktif Semantic Library berisi 10 buku penelitian Temu Kembali Informasi Kelompok 16, karpet lantai About, dan jam kuningan Contact"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <div class="room-dim"></div>
+
+  <!-- Top-Left Navigation (About & Contact) -->
+  <nav class="menu" aria-label="Navigasi ruang baca">
+    <button type="button" id="btnAbout">About</button>
+    <button type="button" id="btnContact">Contact</button>
+  </nav>
+
+  <!-- Top-Right View Switcher (The Shelf / A List — exact library.jjangik.kr SVG motifs) -->
+  <div id="views" role="group" aria-label="Mode tampilan">
+    <button type="button" id="btnShelf" class="is-active" aria-label="Tampilan rak 3D" aria-pressed="true" title="Rak 3D (The shelf)">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <rect x="3" y="4.5" width="3.4" height="12.3" rx="0.9"></rect>
+        <rect x="8.3" y="2.6" width="3.4" height="14.2" rx="0.9"></rect>
+        <rect x="13.6" y="5.8" width="3.4" height="11.0" rx="0.9"></rect>
+      </svg>
+    </button>
+    <button type="button" id="btnList" aria-label="Tampilan sampul daftar" aria-pressed="false" title="Daftar sampul (A list)">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <rect x="3" y="4" width="14" height="3" rx="0.9"></rect>
+        <rect x="3" y="8.5" width="14" height="3" rx="0.9"></rect>
+        <rect x="3" y="13" width="14" height="3" rx="0.9"></rect>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Back pill when viewing About rug or Contact clock -->
+  <button type="button" class="room-back-pill" id="btnRoomBack">Kembali ke Rak</button>
+
+  <!-- Bottom-Left Dual-Weight Wordmark -->
+  <a id="mark" href="#shelf" aria-label="Semantic Library — kembali ke rak utama">
+    <b>Semantic</b>
+    <span>Library</span>
+  </a>
+
+  <!-- Bottom-Center Step Hint -->
+  <div class="step-hint" id="stepHint">Arahkan kursor atau klik buku di rak · gunakan tombol ← → atau ikon kanan atas untuk A list</div>
+
+  <!-- Architectural 1px Tether & Editorial Callout for Selected 3D Book -->
+  <div id="calloutLayer" aria-live="polite">
+    <div class="tether-up" id="tetherUp"></div>
+    <div class="preview-plaque" id="previewPlaque">
+      <div class="plaque-top"><span id="plaqueNum">01</span><span id="plaqueTag">TUGAS 3 · TKI</span></div>
+      <div class="plaque-metric" id="plaqueMetric">300 Berita</div>
+      <div class="plaque-sub" id="plaqueSub">Pencarian 300 Berita ANTARA News</div>
+    </div>
+    <div class="label-down" id="labelDown">
+      <div class="label-line"></div>
+      <div class="label-words">
+        <h2><span id="labelTitle">Search</span><span class="mono-chip" id="labelNum">01</span></h2>
+        <p id="labelDesc"></p>
+        <button type="button" class="label-cta" id="labelOpenBtn">Buka Buku →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode A List: Horizontal Cotton-Paper Cover Gallery -->
+  <div id="listOverlay" aria-hidden="true">
+    <div class="cover-track" id="coverTrack"></div>
+  </div>
+
+  <!-- Fullscreen Dark Research Stage -->
+  <section id="stage" aria-label="Panggung penelitian interaktif">
+    <div class="stage-inner" id="stageInner"></div>
+  </section>
+  <button type="button" id="closeStage" aria-label="Tutup dan kembali ke rak">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <div class="stage-hint" id="stageHint"></div>
+
+  <!-- Keyboard-Accessible Plain-Words Directory (focus-within reveal, zero overlap with #mark) -->
+  <section id="plain" aria-label="Direktori teks aksesibel">
+    <h1 style="font-size:17px;font-weight:600;margin-bottom:6px;">Semantic Library — Tugas 3 Temu Kembali Informasi</h1>
+    <p>Perbandingan TF-IDF, BM25, Semantic Search (intfloat/multilingual-e5-small), dan Hybrid Search (RRF) pada 300 berita ANTARA News oleh Kelompok 16.</p>
+    <h2>10 Buku Penelitian</h2>
+    <div id="plainLinks"></div>
+    <h2>Ruang &amp; Peneliti</h2>
+    <div>
+      <a href="#about" id="plainAbout">About (Karpet Manifesto)</a>
+      <a href="#contact" id="plainContact">Contact (Jam Kelompok 16)</a>
+    </div>
+  </section>
+
+  <!-- Embedded Research Payload from output/*.csv, info.json, metadata_dokumen.csv -->
+  <script id="research-data" type="application/json">__RESEARCH_DATA_JSON__</script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+  (() => {
+    "use strict";
+
+    const DATA = JSON.parse(document.getElementById("research-data").textContent);
+    const BOOKS = DATA.books;
+    const METHOD_COLORS = {
+      "TF-IDF": "#A8B3BE",
+      "BM25": "#C9B68F",
+      "Semantic": "#6DA3FF",
+      "Hybrid (RRF)": "#F09A49"
+    };
+    const METHODS = ["TF-IDF", "BM25", "Semantic", "Hybrid (RRF)"];
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    // =========================================================================
+    // STATE MACHINE (shelf | list | about | contact | stage)
+    // =========================================================================
+    const state = {
+      mode: "shelf",          // "shelf" | "list" | "about" | "contact"
+      openBookId: null,       // null or book.id
+      selectedIdx: -1,        // -1 none, 0..9 book index
+      hoveredIdx: -1,
+      lampOn: true,
+      clockSpinTarget: 0,
+      clockSpinCurrent: 0,
+      mouseX: 0,
+      mouseY: 0,
+      webglReady: false,
+      corpusFilter: { cat: "Semua", q: "", mode: "covers", page: 1, openDocId: null },
+      searchState: { q: "penjara terlalu penuh melebihi daya tampung", method: "Hybrid (RRF)", cat: "Semua" },
+      compareQ: "P3",
+      setAMetric: "MAP@10",
+      setBMetric: "MAP@10",
+      activeCase: "P3",
+      sensMetric: "MAP@10",
+      biasFilter: { method: "Semantic", onlyOutside: true, q: "Semua" }
+    };
+
+    const $curtain = document.getElementById("curtain");
+    const $room = document.getElementById("room");
+    const $btnAbout = document.getElementById("btnAbout");
+    const $btnContact = document.getElementById("btnContact");
+    const $btnShelf = document.getElementById("btnShelf");
+    const $btnList = document.getElementById("btnList");
+    const $btnRoomBack = document.getElementById("btnRoomBack");
+    const $mark = document.getElementById("mark");
+    const $stepHint = document.getElementById("stepHint");
+    const $callout = document.getElementById("calloutLayer");
+    const $tetherUp = document.getElementById("tetherUp");
+    const $plaque = document.getElementById("previewPlaque");
+    const $labelDown = document.getElementById("labelDown");
+    const $coverTrack = document.getElementById("coverTrack");
+    const $listOverlay = document.getElementById("listOverlay");
+    const $stage = document.getElementById("stage");
+    const $stageInner = document.getElementById("stageInner");
+    const $stageHint = document.getElementById("stageHint");
+    const $closeStage = document.getElementById("closeStage");
+
+    // Populate accessible plain-words links
+    const $plainLinks = document.getElementById("plainLinks");
+    BOOKS.forEach((b) => {
+      const a = document.createElement("a");
+      a.href = "#" + b.id;
+      a.textContent = `${b.num} ${b.title}`;
+      a.addEventListener("click", (e) => { e.preventDefault(); openStage(b.id); });
+      $plainLinks.appendChild(a);
+    });
+    document.getElementById("plainAbout").addEventListener("click", (e) => { e.preventDefault(); setMode("about"); });
+    document.getElementById("plainContact").addEventListener("click", (e) => { e.preventDefault(); setMode("contact"); });
+
+    // Populate A List horizontal cotton-paper covers
+    function buildCoverList() {
+      $coverTrack.innerHTML = BOOKS.map((b) => {
+        const hPx = Math.round(355 + (b.height - 0.9) * 320);
+        return `
+          <article class="cover-book" data-id="${b.id}" tabindex="0" role="button" aria-label="Buka buku ${b.num} ${esc(b.title)}"
+            style="background:${b.color};color:${b.ink};height:${hPx}px;">
+            <div>
+              <div class="cover-book-title">${esc(b.title)}</div>
+              <div class="cover-book-sub">${esc(b.subtitle)}</div>
+              <div class="cover-book-rule"></div>
+              <div class="cover-book-desc">${esc(b.desc)}</div>
+            </div>
+            <div class="cover-book-foot">
+              <span style="font-size:13px;font-weight:600;">${b.num}</span>
+              <span>${esc(b.metric)} · SEMANTIC LIBRARY</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $coverTrack.querySelectorAll(".cover-book").forEach((el) => {
+        el.addEventListener("click", () => openStage(el.dataset.id));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStage(el.dataset.id); }
+        });
+      });
+
+      // Horizontal mouse-wheel scroll on cover track
+      $coverTrack.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          $coverTrack.scrollLeft += e.deltaY * 1.1;
+          e.preventDefault();
+        }
+      }, { passive: false });
+    }
+    buildCoverList();
+
+    // =========================================================================
+    // INSTANT CLIENT-SIDE 300-DOCUMENT TF-IDF & BM25 ENGINE (ZERO COLD START!)
+    // =========================================================================
+    const STOP_ID = new Set((
+      "yang untuk pada ke para namun menurut antara di dalam dan dari dengan atau sebagai oleh tidak ini itu " +
+      "adalah juga sudah saya kami kita mereka dia ia ada telah akan bisa dapat harus agar karena tetapi " +
+      "sedangkan jika bila bahwa seperti hingga sampai saat waktu setelah sebelum selama atas bawah tentang " +
+      "terhadap melalui secara masih hanya belum pun serta kata ujar ucap tutur jelas mengatakan menyatakan " +
+      "menjelaskan katanya ujarnya sebut menyebutkan senin selasa rabu kamis jumat sabtu minggu pihak pihaknya " +
+      "tersebut nya lebih satu tahun hari kali bahkan salah sejumlah banyak baik terus yakin sangat beliau pak bapak ibu bu rp"
+    ).split(" "));
+
+    function clientPreprocess(text) {
+      let t = String(text || "").toLowerCase()
+        .replace(/(\d)[.,](\d)/g, "$1$2")
+        .replace(/[-–—]/g, " ");
+      const raw = t.match(/[a-z0-9]+/g) || [];
+      const expanded = [];
+      for (const w of raw) {
+        const exp = DATA.abbrev[w];
+        if (exp) expanded.push(...exp.split(" "));
+        else expanded.push(w);
+      }
+      return expanded.filter((w) => w.length > 1 && !STOP_ID.has(w));
+    }
+
+    const LEX_INDEX = { built: false, inv: Object.create(null), docLen: {}, avgdl: 1, idfT: {}, normT: {}, idfB: {}, docsById: {} };
+    function ensureLexicalIndex() {
+      if (LEX_INDEX.built) return;
+      const docs = DATA.docs || [];
+      const N = docs.length || 1;
+      let totalLen = 0;
+      for (const d of docs) {
+        LEX_INDEX.docsById[d.id] = d;
+        const toks = clientPreprocess(d.title + " " + d.body);
+        LEX_INDEX.docLen[d.id] = toks.length;
+        totalLen += toks.length;
+        const tfMap = Object.create(null);
+        for (const t of toks) tfMap[t] = (tfMap[t] || 0) + 1;
+        for (const t in tfMap) {
+          if (!LEX_INDEX.inv[t]) LEX_INDEX.inv[t] = Object.create(null);
+          LEX_INDEX.inv[t][d.id] = tfMap[t];
+        }
+      }
+      LEX_INDEX.avgdl = totalLen / N;
+      const normSq = Object.create(null);
+      for (const t in LEX_INDEX.inv) {
+        const postings = LEX_INDEX.inv[t];
+        const df = Object.keys(postings).length;
+        const idfT = Math.log10(N / df);
+        LEX_INDEX.idfT[t] = idfT;
+        LEX_INDEX.idfB[t] = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+        for (const dId in postings) {
+          const w = (1 + Math.log10(postings[dId])) * idfT;
+          normSq[dId] = (normSq[dId] || 0) + w * w;
+        }
+      }
+      for (const dId in normSq) LEX_INDEX.normT[dId] = Math.sqrt(normSq[dId]);
+      LEX_INDEX.built = true;
+    }
+
+    function clientSearchBM25(q, k1 = 1.2, b = 0.75) {
+      ensureLexicalIndex();
+      const terms = [...new Set(clientPreprocess(q))];
+      const scores = Object.create(null);
+      for (const t of terms) {
+        const p = LEX_INDEX.inv[t];
+        if (!p) continue;
+        const idf = LEX_INDEX.idfB[t];
+        for (const dId in p) {
+          const tf = p[dId];
+          const dl = LEX_INDEX.docLen[dId] || 1;
+          scores[dId] = (scores[dId] || 0) + idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / LEX_INDEX.avgdl));
+        }
+      }
+      return Object.entries(scores).sort((a, b) => b[1] - a[1] || parseInt(a[0].slice(1)) - parseInt(b[0].slice(1)));
+    }
+
+    function clientSearchTFIDF(q) {
+      ensureLexicalIndex();
+      const toks = clientPreprocess(q).filter((t) => LEX_INDEX.inv[t]);
+      if (!toks.length) return [];
+      const qtf = Object.create(null);
+      for (const t of toks) qtf[t] = (qtf[t] || 0) + 1;
+      const qv = {}; let qnSq = 0;
+      for (const t in qtf) {
+        const w = (1 + Math.log10(qtf[t])) * LEX_INDEX.idfT[t];
+        qv[t] = w; qnSq += w * w;
+      }
+      const qn = Math.sqrt(qnSq);
+      if (!qn) return [];
+      const dot = Object.create(null);
+      for (const t in qv) {
+        const idf = LEX_INDEX.idfT[t];
+        for (const dId in LEX_INDEX.inv[t]) {
+          dot[dId] = (dot[dId] || 0) + qv[t] * (1 + Math.log10(LEX_INDEX.inv[t][dId])) * idf;
+        }
+      }
+      const out = [];
+      for (const dId in dot) {
+        if (dot[dId] > 0 && LEX_INDEX.normT[dId]) out.push([dId, dot[dId] / (qn * LEX_INDEX.normT[dId])]);
+      }
+      return out.sort((a, b) => b[1] - a[1] || parseInt(a[0].slice(1)) - parseInt(b[0].slice(1)));
+    }
+
+    const ALL_BENCH_QUERIES = [
+      ...DATA.queriesA.map((x) => ({ q: x.q, text: x.text, set: "A", label: `${x.q} · Asli` })),
+      ...DATA.queriesB.map((x) => ({ q: x.q, text: x.text, set: "B", label: `${x.q} · Parafrase` }))
+    ];
+
+    function matchBenchmarkQuery(raw) {
+      const norm = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const hit = ALL_BENCH_QUERIES.find((x) => x.text.trim().toLowerCase().replace(/\s+/g, " ") === norm);
+      return hit ? hit.q : null;
+    }
+
+    // =========================================================================
+    // PURE SVG ACCESSIBLE CHARTS (Dark Study Calibrated, Zero External Chart Lib)
+    // =========================================================================
+    function svgGroupedEvalChart(setCode) {
+      const metrics = ["P@5", "R@5", "P@10", "R@10", "MRR@10", "MAP@10"];
+      const rows = DATA.evalAvg.filter((r) => r.set === setCode);
+      const byM = Object.fromEntries(rows.map((r) => [r.metode, r]));
+      const tmax = DATA.tmax.find((t) => t.set === setCode) || {};
+
+      const W = 920, H = 300, padL = 48, padR = 20, padT = 26, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const groupW = plotW / metrics.length;
+      const barW = Math.min(26, (groupW - 22) / 4);
+
+      let grid = "";
+      for (let v = 0; v <= 1.01; v += 0.2) {
+        const y = padT + plotH * (1 - v);
+        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(241,236,226,0.09)" />`;
+        grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="rgba(241,236,226,0.62)" font-family="Fira Code,monospace" font-size="10.5">${v.toFixed(1)}</text>`;
+      }
+
+      let bars = "";
+      metrics.forEach((m, gi) => {
+        const gx = padL + gi * groupW + (groupW - barW * 4 - 9) / 2;
+        METHODS.forEach((met, mi) => {
+          const val = (byM[met] && byM[met][m]) || 0;
+          const bh = plotH * val;
+          const x = gx + mi * (barW + 3);
+          const y = padT + plotH - bh;
+          bars += `<g><title>${met} (${m}): ${val.toFixed(3)}</title>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${METHOD_COLORS[met]}" />
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#f1ece2" font-family="Fira Code,monospace" font-size="9">${val.toFixed(2)}</text>
+          </g>`;
+        });
+        if (tmax[m] != null) {
+          const ty = padT + plotH * (1 - tmax[m]);
+          const cx = padL + (gi + 0.5) * groupW;
+          bars += `<g><title>Batas atas teoretis ${m}: ${tmax[m].toFixed(3)}</title>
+            <polygon points="${cx},${ty - 5} ${cx + 7},${ty} ${cx},${ty + 5} ${cx - 7},${ty}" fill="#f1ece2" stroke="#0b0a09" stroke-width="1.2" />
+          </g>`;
+        }
+        bars += `<text x="${(padL + (gi + 0.5) * groupW).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#f1ece2" font-family="Fira Code,monospace" font-size="11.5" font-weight="500">${m}</text>`;
+      });
+
+      const legend = METHODS.map((m) => `<span><i style="background:${METHOD_COLORS[m]}"></i>${m}</span>`).join("")
+        + `<span><i style="background:#f1ece2;transform:rotate(45deg);width:8px;height:8px;"></i>Batas Atas Teoretis</span>`;
+
+      return `<div class="chart-box">
+        <div class="chart-legend">${legend}</div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-height:310px;">${grid}${bars}</svg>
+      </div>`;
+    }
+
+    function svgDivergingDeltaChart(setCode, metric, cmpM = "Semantic", baseM = "BM25") {
+      const pq = DATA.evalPerQuery || [];
+      const qList = (setCode === "A" ? DATA.queriesA : DATA.queriesB);
+      const rows = qList.map((qo) => {
+        const aRec = pq.find((r) => r.q === qo.q && r.m === cmpM);
+        const bRec = pq.find((r) => r.q === qo.q && r.m === baseM);
+        const apFallback = DATA.ap.find((r) => r.q === qo.q);
+        const va = aRec ? aRec[metric] : (apFallback ? apFallback[cmpM] : 0);
+        const vb = bRec ? bRec[metric] : (apFallback ? apFallback[baseM] : 0);
+        return { q: qo.q, text: qo.text, va, vb, delta: +(va - vb).toFixed(3) };
+      }).sort((a, b) => b.delta - a.delta);
+
+      const rowH = 29, padL = 290, padR = 68, padT = 20, padB = 22;
+      const W = 900, H = padT + rows.length * rowH + padB;
+      const plotW = W - padL - padR;
+      const zeroX = padL + plotW / 2;
+
+      let out = `<line x1="${zeroX}" y1="${padT - 6}" x2="${zeroX}" y2="${H - padB}" stroke="#c2a25e" stroke-width="1.4" />`;
+      rows.forEach((r, i) => {
+        const y = padT + i * rowH;
+        const barW = Math.min(Math.abs(r.delta), 1) * (plotW / 2 - 12);
+        const x = r.delta >= 0 ? zeroX : zeroX - barW;
+        const col = r.delta > 0.0005 ? "#6DA3FF" : (r.delta < -0.0005 ? "#F87171" : "#6E6A63");
+        const lbl = `${r.q} · ${r.text.length > 34 ? r.text.slice(0, 34) + "…" : r.text}`;
+        const dTxt = r.delta > 0.0005 ? `+${r.delta.toFixed(3)}` : (r.delta < -0.0005 ? r.delta.toFixed(3) : "0.000");
+        const tx = r.delta >= 0 ? zeroX + barW + 6 : x - 6;
+        const anchor = r.delta >= 0 ? "start" : "end";
+        out += `<g><title>${r.q}: ${r.text}\n${cmpM}: ${r.va.toFixed(3)} | ${baseM}: ${r.vb.toFixed(3)} | Δ: ${dTxt}</title>
+          <text x="${padL - 10}" y="${y + 16}" text-anchor="end" fill="#f1ece2" font-size="11.5">${esc(lbl)}</text>
+          <rect x="${x.toFixed(1)}" y="${y + 4}" width="${Math.max(barW, 2).toFixed(1)}" height="17" rx="3" fill="${col}" />
+          <text x="${tx.toFixed(1)}" y="${y + 16}" text-anchor="${anchor}" fill="rgba(241,236,226,0.9)" font-family="Fira Code,monospace" font-size="10.5">${dTxt}</text>
+        </g>`;
+      });
+
+      return `<div class="chart-box">
+        <div class="chart-legend">
+          <span><i style="background:#6DA3FF"></i>${cmpM} lebih tinggi dari ${baseM}</span>
+          <span><i style="background:#F87171"></i>${baseM} lebih tinggi</span>
+          <span><i style="background:#6E6A63"></i>Seri (0.000)</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">${out}</svg>
+      </div>`;
+    }
+
+    function svgDumbbellE5Chart() {
+      const rows = DATA.overlap;
+      const rowH = 22, padL = 78, padR = 32, padT = 24, padB = 34;
+      const W = 900, H = padT + rows.length * rowH + padB;
+      const plotW = W - padL - padR;
+      const minV = 0.68, maxV = 0.93;
+      const sx = (v) => padL + ((v - minV) / (maxV - minV)) * plotW;
+
+      let out = "";
+      for (let v = 0.70; v <= 0.921; v += 0.05) {
+        const x = sx(v);
+        out += `<line x1="${x.toFixed(1)}" y1="${padT - 6}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="rgba(241,236,226,0.09)" />`;
+        out += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="rgba(241,236,226,0.68)" font-family="Fira Code,monospace" font-size="10.5">${v.toFixed(2)}</text>`;
+      }
+      rows.forEach((r, i) => {
+        const y = padT + i * rowH + 10;
+        const xMin = sx(r.smin), x10 = sx(r.s10), x1 = sx(r.s1);
+        out += `<g><title>${r.q} (Set ${r.set}) · #1: ${r.s1.toFixed(3)} · #10: ${r.s10.toFixed(3)} · #300: ${r.smin.toFixed(3)}</title>
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="${r.set === "A" ? "#9EC2FF" : "#FFC38B"}" font-family="Fira Code,monospace" font-size="10.5">${r.q} (${r.set})</text>
+          <line x1="${xMin.toFixed(1)}" y1="${y}" x2="${x1.toFixed(1)}" y2="${y}" stroke="rgba(241,236,226,0.3)" stroke-width="2.6" />
+          <circle cx="${xMin.toFixed(1)}" cy="${y}" r="4" fill="#A8B3BE" />
+          <polygon points="${x10},${y - 4.5} ${x10 + 4.5},${y} ${x10},${y + 4.5} ${x10 - 4.5},${y}" fill="#F09A49" />
+          <circle cx="${x1.toFixed(1)}" cy="${y}" r="4.5" fill="#6DA3FF" />
+        </g>`;
+      });
+
+      return `<div class="chart-box">
+        <div class="chart-legend">
+          <span><i style="background:#6DA3FF;border-radius:50%;"></i>Rank #1 (Tertinggi)</span>
+          <span><i style="background:#F09A49;transform:rotate(45deg);width:8px;height:8px;"></i>Rank #10 (Batas Top-10)</span>
+          <span><i style="background:#A8B3BE;border-radius:50%;"></i>Rank #300 (Terendah)</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">${out}</svg>
+      </div>`;
+    }
+
+    function svgSensitivityChart(metric) {
+      const cfgs = DATA.sens.filter((r) => r.set === "A").map((r) => r.cfg);
+      const mapA = Object.fromEntries(DATA.sens.filter((r) => r.set === "A").map((r) => [r.cfg, r[metric]]));
+      const mapB = Object.fromEntries(DATA.sens.filter((r) => r.set === "B").map((r) => [r.cfg, r[metric]]));
+      const rowH = 44, padL = 250, padR = 54, padT = 18, padB = 26;
+      const W = 900, H = padT + cfgs.length * rowH + padB;
+      const plotW = W - padL - padR;
+
+      let out = "";
+      for (let v = 0; v <= 1.01; v += 0.25) {
+        const x = padL + v * plotW;
+        out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="rgba(241,236,226,0.09)" />`;
+        out += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="rgba(241,236,226,0.62)" font-family="Fira Code,monospace" font-size="10">${v.toFixed(2)}</text>`;
+      }
+      cfgs.forEach((c, i) => {
+        const y = padT + i * rowH;
+        const va = mapA[c] || 0, vb = mapB[c] || 0;
+        out += `<g><title>${c}\nSet A ${metric}: ${va.toFixed(3)} | Set B ${metric}: ${vb.toFixed(3)}</title>
+          <text x="${padL - 10}" y="${y + 22}" text-anchor="end" fill="#f1ece2" font-size="12">${esc(c)}</text>
+          <rect x="${padL}" y="${y + 4}" width="${(va * plotW).toFixed(1)}" height="14" rx="2.5" fill="#6DA3FF" />
+          <text x="${(padL + va * plotW + 6).toFixed(1)}" y="${y + 15}" fill="#9EC2FF" font-family="Fira Code,monospace" font-size="10">${va.toFixed(3)}</text>
+          <rect x="${padL}" y="${y + 21}" width="${(vb * plotW).toFixed(1)}" height="14" rx="2.5" fill="#F09A49" />
+          <text x="${(padL + vb * plotW + 6).toFixed(1)}" y="${y + 32}" fill="#FFC38B" font-family="Fira Code,monospace" font-size="10">${vb.toFixed(3)}</text>
+        </g>`;
+      });
+      return `<div class="chart-box">
+        <div class="chart-legend">
+          <span><i style="background:#6DA3FF"></i>Set A — Query Asli (${metric})</span>
+          <span><i style="background:#F09A49"></i>Set B — Query Parafrase (${metric})</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">${out}</svg>
+      </div>`;
+    }
+
+    // =========================================================================
+    // RENDERERS FOR ALL 10 FULLSCREEN RESEARCH STAGES
+    // =========================================================================
+    function renderStageHeader(book) {
+      const idx = BOOKS.findIndex((b) => b.id === book.id);
+      const prev = BOOKS[(idx - 1 + BOOKS.length) % BOOKS.length];
+      const next = BOOKS[(idx + 1) % BOOKS.length];
+      return `
+        <div class="stage-header">
+          <div>
+            <div class="stage-kicker">BUKU ${book.num} / 10 &middot; ${esc(book.metric)}</div>
+            <h1 class="stage-title">${esc(book.title)} <span>— ${esc(book.subtitle)}</span></h1>
+          </div>
+          <div class="stage-nav-mini">
+            <button type="button" data-jump="${prev.id}">← ${prev.num} ${esc(prev.title)}</button>
+            <button type="button" data-jump="${next.id}">${next.num} ${esc(next.title)} →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBook01Search(book) {
+      ensureLexicalIndex();
+      const s = state.searchState;
+      const qid = matchBenchmarkQuery(s.q);
+      const tokens = clientPreprocess(s.q);
+      const presets = [
+        ["P4 · Parafrase", "penjara terlalu penuh melebihi daya tampung"],
+        ["P3 · Parafrase", "wartawan berhak atas imbalan ketika tulisannya dipakai pihak lain"],
+        ["Q1 · Asli", "penanganan kebakaran hutan dan lahan"],
+        ["Q4 · Asli", "over kapasitas lapas"],
+        ["Q13 · 1 Kata", "sabu"],
+        ["P7 · Parafrase", "baku tembak tentara melawan kelompok separatis di wilayah timur Indonesia"],
+        ["P2 · Parafrase", "lawatan pemimpin Kairo ke Jakarta"],
+        ["Q6 · Asli", "KPK periksa saksi kasus korupsi"]
+      ];
+
+      let results = [];
+      let sourceBadge = "";
+      if (qid && DATA.top10[qid] && DATA.top10[qid][s.method] && s.cat === "Semua") {
+        results = DATA.top10[qid][s.method].map((x) => {
+          const doc = LEX_INDEX.docsById[x.id] || {};
+          return { rank: x.r, id: x.id, score: x.s, rel: x.rel, title: x.t, cat: doc.cat || "", date: doc.date || "", url: doc.url || "", snippet: doc.lead || "" };
+        });
+        sourceBadge = `Bobot Resmi Notebook (${qid} · top10_semua_metode.csv)`;
+      } else if (s.method === "BM25" || s.method === "TF-IDF") {
+        const raw = s.method === "BM25" ? clientSearchBM25(s.q) : clientSearchTFIDF(s.q);
+        for (const [dId, sc] of raw) {
+          const doc = LEX_INDEX.docsById[dId];
+          if (!doc) continue;
+          if (s.cat !== "Semua" && doc.cat.toLowerCase() !== s.cat.toLowerCase()) continue;
+          results.push({ rank: results.length + 1, id: dId, score: sc, rel: null, title: doc.title, cat: doc.cat, date: doc.date, url: doc.url, snippet: doc.lead });
+          if (results.length >= 10) break;
+        }
+        sourceBadge = `Indeks Instan 300 Berita (${s.method})`;
+      } else {
+        sourceBadge = "Perlu Encoder Live E5 untuk query bebas non-benchmark";
+      }
+
+      const chipsHtml = presets.map(([lbl, qt]) =>
+        `<button type="button" class="chip ${s.q === qt ? "is-active" : ""}" data-preset="${esc(qt)}">${esc(lbl)}</button>`
+      ).join("");
+
+      const tokensHtml = tokens.length
+        ? tokens.map((t) => `<span class="token-chip">${esc(t)}</span>`).join(" ")
+        : `<span style="color:#FCA5A5;font-size:12px;">Tidak ada term tersisa</span>`;
+
+      let listHtml = "";
+      if (results.length) {
+        listHtml = results.map((h) => {
+          const relHtml = h.rel === true
+            ? `<span class="badge rel-yes">✓ Relevan (GT)</span>`
+            : (h.rel === false ? `<span class="badge rel-no">✕ Di Luar GT</span>` : `<span class="badge rel-unk">Query Bebas</span>`);
+          const scoreTxt = s.method === "BM25" ? `BM25 · ${h.score.toFixed(3)}` : `${s.method} · ${h.score.toFixed(4)}`;
+          return `
+            <div class="result-card" style="border-left-color:${METHOD_COLORS[s.method]};">
+              <div class="result-top">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <span class="rank-pill">#${String(h.rank).padStart(2, "0")}</span>
+                  <span class="mono-chip">${esc(h.id)}</span>
+                  ${h.cat ? `<span class="mono-chip" style="color:var(--parchment);text-transform:uppercase;">${esc(h.cat)}</span>` : ""}
+                  ${relHtml}
+                </div>
+                <span class="mono-chip">${scoreTxt}</span>
+              </div>
+              <div class="result-title"><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)} ↗</a></div>
+              <div class="result-snip">${esc(h.snippet)}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        listHtml = `<div class="callout callout-warn">
+          <strong>Query bebas pada metode ${esc(s.method)}:</strong> Untuk meng-encode kalimat baru secara langsung terhadap matriks
+          <code>embeddings_dokumen.npy</code> (300×384) dengan Transformer <code>intfloat/multilingual-e5-small</code>, klik tombol
+          <strong>Live E5 Python</strong> di pojok kanan bawah layar — atau ganti metode ke <strong>BM25 / TF-IDF</strong> untuk pencarian instan langsung di sini,
+          atau pilih salah satu dari 26 query penelitian.
+        </div>`;
+      }
+
+      return renderStageHeader(book) + `
+        <div class="controls-bar">
+          <input id="sInput" class="ctrl-input" type="text" value="${esc(s.q)}" placeholder="Ketik kata kunci atau pilih contoh query penelitian..." />
+          <select id="sMethod" class="ctrl-select">
+            ${METHODS.map((m) => `<option value="${m}" ${s.method === m ? "selected" : ""}>${m}</option>`).join("")}
+          </select>
+          <select id="sCat" class="ctrl-select">
+            ${["Semua", "Politik", "Hukum"].map((c) => `<option value="${c}" ${s.cat === c ? "selected" : ""}>Kategori: ${c}</option>`).join("")}
+          </select>
+        </div>
+        <div class="chip-row">${chipsHtml}</div>
+        <div class="card" style="border-left:2.5px solid var(--brass);padding:13px 16px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px;">
+            <strong style="color:var(--parchment);font-family:var(--mono);letter-spacing:0.1em;text-transform:uppercase;">Transparansi Query</strong>
+            <span class="mono-chip">${esc(sourceBadge)}</span>
+          </div>
+          <div class="grid-2">
+            <div><div style="font-size:11px;color:rgba(var(--ink),0.56);margin-bottom:4px;">Token Klasik (BM25 / TF-IDF):</div><div style="display:flex;flex-wrap:wrap;gap:5px;">${tokensHtml}</div></div>
+            <div><div style="font-size:11px;color:rgba(var(--ink),0.56);margin-bottom:4px;">Input Asimetris E5:</div><div class="mono-chip" style="display:block;color:#DCEBFF;border-color:rgba(109,163,255,0.35);">query: ${esc(s.q)}</div></div>
+          </div>
+        </div>
+        ${listHtml}
+      `;
+    }
+
+    function renderBook02Compare(book) {
+      ensureLexicalIndex();
+      const qid = state.compareQ;
+      const qObj = ALL_BENCH_QUERIES.find((x) => x.q === qid) || ALL_BENCH_QUERIES[0];
+      const byM = DATA.top10[qid] || {};
+      const ovRow = DATA.overlap.find((r) => r.q === qid);
+      const apRow = DATA.ap.find((r) => r.q === qid);
+
+      const colsHtml = ["BM25", "Semantic", "Hybrid (RRF)"].map((m) => {
+        const list = (byM[m] || []).slice(0, 8);
+        const relCount = list.filter((x) => x.rel).length;
+        const apVal = apRow ? apRow[m].toFixed(3) : "-";
+        return `
+          <div class="card" style="border-top:3px solid ${METHOD_COLORS[m]};padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="color:${METHOD_COLORS[m]};">${m}</strong>
+              <span class="mono-chip">AP@10: ${apVal} · ${relCount}/${list.length} rel</span>
+            </div>
+            ${list.map((h) => `
+              <div style="padding:9px 10px;border-radius:7px;background:rgba(11,10,9,0.52);border-left:2.5px solid ${METHOD_COLORS[m]};margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:4px;">
+                  <span style="color:var(--parchment);">#${String(h.r).padStart(2, "0")} · ${h.id}</span>
+                  <span>${h.s.toFixed(3)}</span>
+                </div>
+                <div style="font-size:12.6px;line-height:1.38;margin-bottom:5px;color:var(--fg);">${esc(h.t)}</div>
+                ${h.rel ? `<span class="badge rel-yes">✓ Relevan</span>` : `<span class="badge rel-no">✕ Di Luar GT</span>`}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+
+      return renderStageHeader(book) + `
+        <div class="controls-bar">
+          <select id="cmpSelect" class="ctrl-select" style="flex:1 1 360px;">
+            ${ALL_BENCH_QUERIES.map((x) => `<option value="${x.q}" ${x.q === qid ? "selected" : ""}>[${x.set}] ${x.q} — ${esc(x.text)}</option>`).join("")}
+          </select>
+          ${ovRow ? `<span class="mono-chip">Irisan Top-10 BM25 ∩ Semantic: ${ovRow.ov} / 10</span>` : ""}
+        </div>
+        <div class="callout callout-info">
+          <strong>${qObj.q} (Set ${qObj.set}):</strong> "${esc(qObj.text)}" — bandingkan bagaimana kandidat dokumen BM25 dan Semantic beririsan lalu digabungkan oleh Hybrid RRF (k=60).
+        </div>
+        <div class="grid-3">${colsHtml}</div>
+      `;
+    }
+
+    function renderBook03SetA(book) {
+      const avgA = DATA.evalAvg.filter((r) => r.set === "A");
+      const mPick = state.setAMetric;
+      return renderStageHeader(book) + `
+        <div class="callout callout-ok">
+          <strong>Verifikasi Reproduktibilitas Tugas 2 Lolos:</strong> MAP@10 <strong>BM25 = 0,973</strong> dan <strong>TF-IDF = 0,962</strong> pada 15 query asli Set A — identik dengan laporan Tugas 2. Menariknya, <strong>MRR@10 Semantic mencapai 1,000</strong> (peringkat #1 selalu relevan di seluruh 15 query).
+        </div>
+        ${svgGroupedEvalChart("A")}
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Metode</th><th class="num">P@5</th><th class="num">R@5</th><th class="num">P@10</th><th class="num">R@10</th><th class="num">MRR@10</th><th class="num">MAP@10</th></tr></thead>
+          <tbody>${avgA.map((r) => `<tr><td style="color:${METHOD_COLORS[r.metode]};font-weight:600;">${r.metode}</td><td class="num">${r["P@5"].toFixed(3)}</td><td class="num">${r["R@5"].toFixed(3)}</td><td class="num">${r["P@10"].toFixed(3)}</td><td class="num">${r["R@10"].toFixed(3)}</td><td class="num">${r["MRR@10"].toFixed(3)}</td><td class="num"><strong>${r["MAP@10"].toFixed(3)}</strong></td></tr>`).join("")}</tbody>
+        </table></div>
+        <div class="controls-bar">
+          <strong style="font-size:14px;">Selisih Semantic − BM25 per Query Set A:</strong>
+          <select id="setAMetricSel" class="ctrl-select">
+            ${["MAP@10", "MRR@10", "P@5", "R@5", "P@10", "R@10"].map((m) => `<option value="${m}" ${m === mPick ? "selected" : ""}>Metrik: ${m}</option>`).join("")}
+          </select>
+        </div>
+        ${svgDivergingDeltaChart("A", mPick, "Semantic", "BM25")}
+      `;
+    }
+
+    function renderBook04SetB(book) {
+      const avgB = DATA.evalAvg.filter((r) => r.set === "B");
+      const mPick = state.setBMetric;
+      return renderStageHeader(book) + `
+        <div class="callout callout-info">
+          <strong>Pengujian Lexical Gap (11 Query Parafrase P1–P11):</strong> Ditetapkan sebelum Semantic Search dijalankan dengan kata kunci berbeda namun ground truth sama. <strong>Hybrid (RRF k=60)</strong> keluar sebagai pemenang paling tangguh (<strong>MAP@10 = 0,639</strong>, <strong>MRR@10 = 0,920</strong>, <strong>R@10 = 0,649</strong>).
+        </div>
+        ${svgGroupedEvalChart("B")}
+        <div class="grid-2">
+          <div class="tbl-wrap"><table class="data-tbl">
+            <thead><tr><th>Metode (Set B)</th><th class="num">P@5</th><th class="num">P@10</th><th class="num">R@10</th><th class="num">MRR@10</th><th class="num">MAP@10</th></tr></thead>
+            <tbody>${avgB.map((r) => `<tr><td style="color:${METHOD_COLORS[r.metode]};font-weight:600;">${r.metode}</td><td class="num">${r["P@5"].toFixed(3)}</td><td class="num">${r["P@10"].toFixed(3)}</td><td class="num">${r["R@10"].toFixed(3)}</td><td class="num">${r["MRR@10"].toFixed(3)}</td><td class="num"><strong>${r["MAP@10"].toFixed(3)}</strong></td></tr>`).join("")}</tbody>
+          </table></div>
+          <div class="tbl-wrap"><table class="data-tbl">
+            <thead><tr><th>Set · Head-to-Head AP@10</th><th class="num">Menang</th><th class="num">Seri</th><th class="num">Kalah</th></tr></thead>
+            <tbody>${DATA.winLoss.map((r) => `<tr><td>Set ${r.set} · ${esc(r.pair)}</td><td class="num" style="color:#86EFAC;">${r.w}</td><td class="num">${r.t}</td><td class="num" style="color:#FCA5A5;">${r.l}</td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="controls-bar">
+          <strong style="font-size:14px;">Selisih Semantic − BM25 pada 11 Query Parafrase:</strong>
+          <select id="setBMetricSel" class="ctrl-select">
+            ${["MAP@10", "MRR@10", "P@5", "R@5", "P@10", "R@10"].map((m) => `<option value="${m}" ${m === mPick ? "selected" : ""}>Metrik: ${m}</option>`).join("")}
+          </select>
+        </div>
+        ${svgDivergingDeltaChart("B", mPick, "Semantic", "BM25")}
+      `;
+    }
+
+    function renderBook05Cases(book) {
+      const qid = state.activeCase;
+      const c = DATA.cases[qid];
+      const byM = (DATA.top10[qid] && DATA.top10[qid]["BM25"])
+        ? Object.fromEntries(["BM25", "Semantic", "Hybrid (RRF)"].map((m) => [m, DATA.top10[qid][m].slice(0, 5)]))
+        : Object.fromEntries(["BM25", "Semantic", "Hybrid (RRF)"].map((m) => [m, c.rows[m].map((r) => ({ r: r.peringkat, id: r.doc_id, s: r.skor, rel: r.relevan, t: r.judul }))]));
+
+      return renderStageHeader(book) + `
+        <div class="chip-row">
+          ${["P3", "Q13", "P7"].map((k) => `<button type="button" class="chip ${k === qid ? "is-active" : ""}" data-case="${k}">${k} (Set ${DATA.cases[k].set}) · ${esc(DATA.cases[k].query.slice(0, 42))}${DATA.cases[k].query.length > 42 ? "…" : ""}</button>`).join("")}
+        </div>
+        <div class="card" style="border-left:3px solid var(--brass);">
+          <h3>${qid}: "${esc(c.query)}"</h3>
+          <p style="margin-bottom:8px;"><strong>${esc(c.headline)}</strong></p>
+          <p style="margin-bottom:10px;">${esc(c.insight)}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <span class="mono-chip" style="color:#C9B68F;">BM25 AP@10: ${c.ap_bm25.toFixed(3)}</span>
+            <span class="mono-chip" style="color:#6DA3FF;">Semantic AP@10: ${c.ap_semantic.toFixed(3)}</span>
+            <span class="mono-chip" style="color:#F09A49;">Hybrid AP@10: ${c.ap_hybrid.toFixed(3)}</span>
+            <span class="mono-chip">Term BM25: ${c.bm25_terms.join(", ")}</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          ${["BM25", "Semantic", "Hybrid (RRF)"].map((m) => `
+            <div class="card" style="border-top:3px solid ${METHOD_COLORS[m]};padding:14px;">
+              <div style="font-weight:600;color:${METHOD_COLORS[m]};margin-bottom:10px;">${m} — Top 5</div>
+              ${byM[m].map((h) => `
+                <div style="padding:8px 10px;border-radius:7px;background:rgba(11,10,9,0.52);border-left:2px solid ${METHOD_COLORS[m]};margin-bottom:8px;">
+                  <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:3px;">
+                    <span style="color:var(--parchment);">#${h.r} · ${h.id}</span><span>${h.s.toFixed(3)}</span>
+                  </div>
+                  <div style="font-size:12.5px;line-height:1.38;margin-bottom:5px;">${esc(h.t)}</div>
+                  ${h.rel ? `<span class="badge rel-yes">✓ Relevan</span>` : `<span class="badge rel-no">✕ Di Luar GT</span>`}
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderBook06Scores(book) {
+      const ovA = (DATA.overlap.filter((r) => r.set === "A").reduce((a, b) => a + b.ov, 0) / 15).toFixed(2);
+      const ovB = (DATA.overlap.filter((r) => r.set === "B").reduce((a, b) => a + b.ov, 0) / 11).toFixed(2);
+      const minS = Math.min(...DATA.overlap.map((r) => r.smin)).toFixed(3);
+      const maxS = Math.max(...DATA.overlap.map((r) => r.s1)).toFixed(3);
+
+      return renderStageHeader(book) + `
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-label">Irisan Top-10 Set A</div><div class="kpi-val">${ovA} / 10</div><div class="kpi-sub">Dokumen sama di Top-10 BM25 dan Semantic</div></div>
+          <div class="kpi-box"><div class="kpi-label">Irisan Top-10 Set B</div><div class="kpi-val">${ovB} / 10</div><div class="kpi-sub">Lebih rendah pada parafrase → saling melengkapi</div></div>
+          <div class="kpi-box"><div class="kpi-label">Rentang Skor Cosine E5</div><div class="kpi-val">${minS} – ${maxS}</div><div class="kpi-sub">Bahkan dokumen terburuk (#300) tetap ≥ ${minS}</div></div>
+        </div>
+        <div class="callout callout-warn">
+          <strong>Peringatan Membaca Skor E5:</strong> Menurut pembuat <code>intfloat/multilingual-e5-small</code>, skor cosine secara alami mengumpul di <strong>0,70–0,91</strong>. Skor 0,80 tidak otomatis berarti relevan — yang bermakna adalah <strong>urutan peringkatnya</strong>.
+        </div>
+        ${svgDumbbellE5Chart()}
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Query</th><th>Set</th><th class="num">Irisan Top-10</th><th class="num">Rank #1</th><th class="num">Rank #10</th><th class="num">Rank #300</th></tr></thead>
+          <tbody>${DATA.overlap.map((r) => `<tr><td class="num" style="text-align:left;">${r.q}</td><td>Set ${r.set}</td><td class="num">${r.ov} / 10</td><td class="num" style="color:#6DA3FF;">${r.s1.toFixed(3)}</td><td class="num" style="color:#F09A49;">${r.s10.toFixed(3)}</td><td class="num">${r.smin.toFixed(3)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      `;
+    }
+
+    function renderBook07Tuning(book) {
+      const m = state.sensMetric;
+      return renderStageHeader(book) + `
+        <div class="callout callout-warn">
+          <strong>Disiplin Metodologis (Bagian 8):</strong> Uji sensitivitas ini <em>hanya menguji ketahanan kesimpulan</em> bila teks input, model, atau parameter k RRF diubah — <strong>bukan</strong> untuk melakukan tuning pada data uji.
+        </div>
+        <div class="controls-bar">
+          <strong style="font-size:14px;">Pilih Metrik Uji Sensitivitas (8 Konfigurasi):</strong>
+          <select id="sensMetricSel" class="ctrl-select">
+            ${["MAP@10", "MRR@10", "P@5", "R@5", "P@10", "R@10"].map((x) => `<option value="${x}" ${x === m ? "selected" : ""}>${x}</option>`).join("")}
+          </select>
+        </div>
+        ${svgSensitivityChart(m)}
+        <div class="grid-2">
+          <div class="card">
+            <h3>4 Temuan Kunci Uji Sensitivitas</h3>
+            <p>
+              <strong>1. Judul saja anjlok:</strong> MAP@10 jatuh ke <strong>0,558</strong> (Set A) &amp; <strong>0,292</strong> (Set B). Isi berita sangat krusial.<br/><br/>
+              <strong>2. Per paragraf (4.206 chunk) efektif:</strong> Mengatasi pemotongan 512 token pada 170 berita → MAP@10 naik ke <strong>0,875</strong> (Set A) &amp; <strong>0,646</strong> (Set B, MRR@10 = <strong>1,000</strong>).<br/><br/>
+              <strong>3. MiniLM (128 token) tertinggal:</strong> Hanya 0,518 (Set A) &amp; 0,525 (Set B).<br/><br/>
+              <strong>4. Hybrid RRF sangat stabil:</strong> Variasi k ∈ {10, 30, 60, 100} hanya menggeser MAP@10 ±0,010.
+            </p>
+          </div>
+          <div class="tbl-wrap"><table class="data-tbl">
+            <thead><tr><th>Set</th><th>Konfigurasi</th><th class="num">MRR@10</th><th class="num">MAP@10</th></tr></thead>
+            <tbody>${DATA.sens.map((r) => `<tr><td>${r.set}</td><td>${esc(r.cfg)}</td><td class="num">${r["MRR@10"].toFixed(3)}</td><td class="num"><strong>${r["MAP@10"].toFixed(3)}</strong></td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      `;
+    }
+
+    function renderBook08Bias(book) {
+      const f = state.biasFilter;
+      let rows = DATA.unjudged;
+      if (f.method !== "Semua") rows = rows.filter((r) => r.m === f.method);
+      if (f.onlyOutside) rows = rows.filter((r) => r.c15 === "tidak");
+      if (f.q !== "Semua") rows = rows.filter((r) => r.q === f.q);
+      const allQs = [...new Set(DATA.unjudged.map((r) => r.q))].sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+
+      return renderStageHeader(book) + `
+        <div class="callout callout-info">
+          <strong>Pooling Bias (Bagian 6):</strong> Ground truth Tugas 2 dibentuk lewat pooling TF-IDF, BM25, dan kata kunci. Dokumen baru yang hanya ditemukan Semantic otomatis dihitung <strong>tidak relevan</strong> meskipun mungkin relevan. Terdapat <strong>57 pasangan</strong> Top-10 Semantic di luar ground truth (<strong>34 di antaranya</strong> juga tidak muncul di Top-15 klasik).
+        </div>
+        <div class="controls-bar">
+          <select id="biasMethod" class="ctrl-select">
+            ${["Semantic", "Hybrid (RRF)", "Semua"].map((x) => `<option value="${x}" ${x === f.method ? "selected" : ""}>Metode: ${x}</option>`).join("")}
+          </select>
+          <select id="biasQ" class="ctrl-select">
+            <option value="Semua" ${f.q === "Semua" ? "selected" : ""}>Semua Query Set A</option>
+            ${allQs.map((q) => `<option value="${q}" ${q === f.q ? "selected" : ""}>${q}</option>`).join("")}
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="biasOutside" ${f.onlyOutside ? "checked" : ""} /> Hanya di luar Top-15 klasik (34 kasus Semantic)
+          </label>
+          <span class="mono-chip">${rows.length} baris</span>
+        </div>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Query</th><th>Metode</th><th class="num">Rank</th><th>Doc ID</th><th>Judul Berita</th><th>Di Top-15 Klasik</th></tr></thead>
+          <tbody>${rows.map((r) => `<tr><td class="num" style="text-align:left;">${r.q}</td><td style="color:${METHOD_COLORS[r.m] || "#f1ece2"};">${r.m}</td><td class="num">#${r.r}</td><td class="num" style="text-align:left;">${r.id}</td><td>${esc(r.t)}</td><td>${r.c15}</td></tr>`).join("")}</tbody>
+        </table></div>
+      `;
+    }
+
+    function renderBook09Corpus(book) {
+      const f = state.corpusFilter;
+      let docs = DATA.docs || [];
+      if (f.cat !== "Semua") docs = docs.filter((d) => d.cat.toLowerCase() === f.cat.toLowerCase());
+      if (f.q.trim()) {
+        const kw = f.q.trim().toLowerCase();
+        docs = docs.filter((d) => d.title.toLowerCase().includes(kw) || d.id.toLowerCase().includes(kw));
+      }
+      const perPage = 12;
+      const totalPages = Math.max(1, Math.ceil(docs.length / perPage));
+      const pg = Math.min(Math.max(1, f.page), totalPages);
+      const slice = docs.slice((pg - 1) * perPage, pg * perPage);
+      const openDoc = f.openDocId ? (DATA.docs || []).find((d) => d.id === f.openDocId) : null;
+
+      let readerHtml = "";
+      if (openDoc) {
+        readerHtml = `
+          <div class="card" style="border-left:3px solid var(--brass);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="display:flex;gap:7px;align-items:center;">
+                <span class="rank-pill">${openDoc.id}</span>
+                <span class="mono-chip" style="color:var(--parchment);text-transform:uppercase;">${esc(openDoc.cat)}</span>
+                <span class="mono-chip">${esc(openDoc.date)}</span>
+              </div>
+              <button type="button" class="chip" id="closeDocReader">Tutup Pembaca</button>
+            </div>
+            <h3><a href="${esc(openDoc.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--fg);">${esc(openDoc.title)} ↗</a></h3>
+            <div class="mono-chip" style="display:block;margin:10px 0;padding:8px 10px;color:#FFC994;overflow-x:auto;">
+              Vektor E5 (embeddings_dokumen.npy) · 384d · L2-norm=${openDoc.norm.toFixed(6)} · 8 dim pertama: [${openDoc.vec8.join(", ")}, ...]
+            </div>
+            <p style="white-space:pre-line;max-height:260px;overflow-y:auto;padding-right:6px;">${esc(openDoc.body)}</p>
+          </div>
+        `;
+      }
+
+      const itemsHtml = slice.map((d) => `
+        <div class="card" data-opendoc="${d.id}" style="cursor:pointer;border-top:3px solid ${d.cat === "politik" ? "#6DA3FF" : "#C9B68F"};padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:185px;margin-bottom:0;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(var(--ink),0.6);margin-bottom:6px;">
+              <span style="color:var(--parchment);text-transform:uppercase;">${esc(d.cat)}</span><span>${esc(d.date)}</span>
+            </div>
+            <div style="font-size:14px;font-weight:600;line-height:1.38;margin-bottom:8px;color:var(--fg);">${esc(d.title)}</div>
+            <div style="font-size:12px;color:rgba(var(--ink),0.72);line-height:1.5;">${esc(d.lead.slice(0, 115))}…</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;padding-top:10px;margin-top:10px;border-top:1px solid rgba(var(--ink),0.1);color:rgba(var(--ink),0.58);">
+            <strong style="color:var(--fg);">${d.id}</strong><span>ANTARA · klik baca</span>
+          </div>
+        </div>
+      `).join("");
+
+      return renderStageHeader(book) + `
+        <div class="controls-bar">
+          <input id="corpSearch" class="ctrl-input" type="text" value="${esc(f.q)}" placeholder="Cari judul atau Doc ID (mis. D100, karhutla, lapas)..." />
+          <select id="corpCat" class="ctrl-select">
+            ${["Semua", "Politik", "Hukum"].map((c) => `<option value="${c}" ${c === f.cat ? "selected" : ""}>Kategori: ${c}</option>`).join("")}
+          </select>
+          <span class="mono-chip">${docs.length} berita · Hal ${pg}/${totalPages}</span>
+          <button type="button" class="chip" id="corpPrev" ${pg <= 1 ? "disabled" : ""}>← Prev</button>
+          <button type="button" class="chip" id="corpNext" ${pg >= totalPages ? "disabled" : ""}>Next →</button>
+        </div>
+        ${readerHtml}
+        <div class="grid-3">${itemsHtml}</div>
+      `;
+    }
+
+    function renderBook10Method(book) {
+      const mInfo = (DATA.info && DATA.info.model) || {};
+      return renderStageHeader(book) + `
+        <div class="grid-2">
+          <div class="card" style="border-top:3px solid #C9B68F;">
+            <h3>Jalur Prapemrosesan Klasik (TF-IDF &amp; BM25 — Tugas 2)</h3>
+            <p>
+              1. Hapus dateline <code>Kota (ANTARA) -</code> dan URL.<br/>
+              2. Case folding, hapus tanda kutip, satukan angka (<code>1.000 → 1000</code>), ganti tanda hubung.<br/>
+              3. Ekspansi <strong>10 singkatan berita</strong> (<code>ABBREV</code>: karhutla, judol, ojol, napi, wbp, ri, pn, ma, mk, daring).<br/>
+              4. Stopword Sastrawi + <code>NEWS_STOP</code> (kecuali <code>tanpa</code>) + stemming Sastrawi.<br/>
+              5. Kosakata: <strong>${(DATA.info.kosakata || 6389).toLocaleString("id-ID")} term unik</strong> · avgdl = <strong>${Number(DATA.info.avgdl || 268.7).toFixed(1)}</strong>.
+            </p>
+          </div>
+          <div class="card" style="border-top:3px solid #6DA3FF;">
+            <h3>Jalur Semantic Search &amp; Hybrid RRF (Tugas 3)</h3>
+            <p>
+              1. Pembersihan ringan: hanya membuang dateline ANTARA &amp; URL (stopword &amp; imbuhan dipertahankan utuh).<br/>
+              2. Model: <code>${esc(mInfo.model || "intfloat/multilingual-e5-small")}</code> (<strong>${mInfo.dimensi || 384} dimensi</strong>, <strong>${mInfo.parameter_juta || 117.7} jt param</strong>, batas <strong>${mInfo.batas_token || 512} token</strong>).<br/>
+              3. Awalan wajib: <code>passage: </code> (dokumen) &amp; <code>query: </code> (query), normalisasi L2.<br/>
+              4. Rata-rata panjang dokumen <strong>${mInfo.rata2_token_dokumen || 570.8} token</strong> → <strong>${mInfo.dokumen_terpotong || 170}/300 dokumen terpotong</strong>.<br/>
+              5. Hybrid: <code>RRF(d) = Σ 1 / (60 + rank_i(d))</code> menggabungkan BM25 &amp; Semantic tanpa menyamakan skala skor.
+            </p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Rumus Inti 4 Metode</h3>
+            <p style="font-family:var(--mono);font-size:12px;line-height:1.9;color:#FFC994;">
+              TF-IDF (ltc.ltc): w = (1 + log10 tf) · log10(N / df), cosine L2<br/>
+              BM25 (k1=1.2, b=0.75): Σ ln(1 + (N - df + 0.5)/(df + 0.5)) · tf(k1+1)/(tf + k1(1-b+b·dl/avgdl))<br/>
+              Semantic E5: cos(q, d) = e("query: " + q) · e("passage: " + d)<br/>
+              Hybrid RRF (k=60): 1/(60 + rank_BM25) + 1/(60 + rank_Semantic)
+            </p>
+          </div>
+          <div class="tbl-wrap"><table class="data-tbl">
+            <thead><tr><th>Singkatan (ABBREV)</th><th>Ekspansi Tugas 2</th></tr></thead>
+            <tbody>${Object.entries(DATA.abbrev).map(([k, v]) => `<tr><td class="num" style="text-align:left;color:#FFC994;">${k}</td><td>${esc(v)}</td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="tbl-wrap"><table class="data-tbl">
+          <thead><tr><th>Set A (Q1–Q15)</th><th>Jenis</th><th class="num">Rel</th><th>Kriteria Relevansi</th></tr></thead>
+          <tbody>${DATA.queriesA.map((r) => `<tr><td><strong>${r.q}</strong> · ${esc(r.text)}</td><td>${r.jenis}</td><td class="num">${r.n_rel}</td><td>${esc(r.kriteria)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      `;
+    }
+
+    function renderStageContent(bookId) {
+      const book = BOOKS.find((b) => b.id === bookId);
+      if (!book) return;
+      $stageHint.textContent = book.hint;
+
+      let html = "";
+      if (bookId === "search") html = renderBook01Search(book);
+      else if (bookId === "compare") html = renderBook02Compare(book);
+      else if (bookId === "seta") html = renderBook03SetA(book);
+      else if (bookId === "setb") html = renderBook04SetB(book);
+      else if (bookId === "cases") html = renderBook05Cases(book);
+      else if (bookId === "scores") html = renderBook06Scores(book);
+      else if (bookId === "tuning") html = renderBook07Tuning(book);
+      else if (bookId === "bias") html = renderBook08Bias(book);
+      else if (bookId === "corpus") html = renderBook09Corpus(book);
+      else html = renderBook10Method(book);
+
+      $stageInner.innerHTML = html;
+      $stage.scrollTop = 0;
+      bindStageEvents(bookId);
+    }
+
+    function bindStageEvents(bookId) {
+      $stageInner.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => openStage(btn.dataset.jump));
+      });
+      if (bookId === "search") {
+        const inp = document.getElementById("sInput");
+        const met = document.getElementById("sMethod");
+        const cat = document.getElementById("sCat");
+        inp.addEventListener("input", () => { state.searchState.q = inp.value; renderStageContent("search"); document.getElementById("sInput").focus(); document.getElementById("sInput").setSelectionRange(inp.value.length, inp.value.length); });
+        met.addEventListener("change", () => { state.searchState.method = met.value; renderStageContent("search"); });
+        cat.addEventListener("change", () => { state.searchState.cat = cat.value; renderStageContent("search"); });
+        $stageInner.querySelectorAll("[data-preset]").forEach((el) => {
+          el.addEventListener("click", () => { state.searchState.q = el.dataset.preset; renderStageContent("search"); });
+        });
+      } else if (bookId === "compare") {
+        document.getElementById("cmpSelect").addEventListener("change", (e) => { state.compareQ = e.target.value; renderStageContent("compare"); });
+      } else if (bookId === "seta") {
+        document.getElementById("setAMetricSel").addEventListener("change", (e) => { state.setAMetric = e.target.value; renderStageContent("seta"); });
+      } else if (bookId === "setb") {
+        document.getElementById("setBMetricSel").addEventListener("change", (e) => { state.setBMetric = e.target.value; renderStageContent("setb"); });
+      } else if (bookId === "cases") {
+        $stageInner.querySelectorAll("[data-case]").forEach((el) => {
+          el.addEventListener("click", () => { state.activeCase = el.dataset.case; renderStageContent("cases"); });
+        });
+      } else if (bookId === "tuning") {
+        document.getElementById("sensMetricSel").addEventListener("change", (e) => { state.sensMetric = e.target.value; renderStageContent("tuning"); });
+      } else if (bookId === "bias") {
+        document.getElementById("biasMethod").addEventListener("change", (e) => { state.biasFilter.method = e.target.value; renderStageContent("bias"); });
+        document.getElementById("biasQ").addEventListener("change", (e) => { state.biasFilter.q = e.target.value; renderStageContent("bias"); });
+        document.getElementById("biasOutside").addEventListener("change", (e) => { state.biasFilter.onlyOutside = e.target.checked; renderStageContent("bias"); });
+      } else if (bookId === "corpus") {
+        const s = document.getElementById("corpSearch");
+        const c = document.getElementById("corpCat");
+        s.addEventListener("input", () => { state.corpusFilter.q = s.value; state.corpusFilter.page = 1; renderStageContent("corpus"); const el = document.getElementById("corpSearch"); el.focus(); el.setSelectionRange(s.value.length, s.value.length); });
+        c.addEventListener("change", () => { state.corpusFilter.cat = c.value; state.corpusFilter.page = 1; renderStageContent("corpus"); });
+        const prev = document.getElementById("corpPrev"), next = document.getElementById("corpNext");
+        if (prev) prev.addEventListener("click", () => { state.corpusFilter.page--; renderStageContent("corpus"); });
+        if (next) next.addEventListener("click", () => { state.corpusFilter.page++; renderStageContent("corpus"); });
+        const closeR = document.getElementById("closeDocReader");
+        if (closeR) closeR.addEventListener("click", () => { state.corpusFilter.openDocId = null; renderStageContent("corpus"); });
+        $stageInner.querySelectorAll("[data-opendoc]").forEach((el) => {
+          el.addEventListener("click", () => { state.corpusFilter.openDocId = el.dataset.opendoc; renderStageContent("corpus"); });
+        });
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & MODE SWITCHING
+    // =========================================================================
+    function setMode(nextMode) {
+      state.mode = nextMode;
+      if (nextMode !== "shelf") state.selectedIdx = -1;
+      document.body.classList.toggle("is-list", nextMode === "list");
+      $listOverlay.setAttribute("aria-hidden", nextMode === "list" ? "false" : "true");
+
+      $btnAbout.classList.toggle("is-active", nextMode === "about");
+      $btnContact.classList.toggle("is-active", nextMode === "contact");
+      $btnShelf.classList.toggle("is-active", nextMode === "shelf");
+      $btnShelf.setAttribute("aria-pressed", nextMode === "shelf" ? "true" : "false");
+      $btnList.classList.toggle("is-active", nextMode === "list");
+      $btnList.setAttribute("aria-pressed", nextMode === "list" ? "true" : "false");
+      $btnRoomBack.classList.toggle("is-visible", nextMode === "about" || nextMode === "contact");
+
+      if (nextMode === "contact") {
+        state.clockSpinTarget = Math.PI * 5; // 2.5 putaran -> memperlihatkan pelat belakang kuningan 180°
+        $stepHint.textContent = "Contact · Pelat kuningan Kelompok 16 (klik Kembali ke Rak atau tekan Esc)";
+      } else {
+        state.clockSpinTarget = 0;
+        if (nextMode === "about") {
+          $stepHint.textContent = "About · Manifesto penelitian ditenun pada karpet ruang baca (tekan Esc untuk kembali)";
+        } else if (nextMode === "list") {
+          $stepHint.textContent = "A list · Geser horizontal dan klik sampul kertas untuk membuka buku penelitian";
+        } else {
+          $stepHint.textContent = "Arahkan kursor atau klik buku di rak · gunakan tombol ← → atau ikon kanan atas untuk A list";
+        }
+      }
+      updateCalloutDOM();
+    }
+
+    function openStage(bookId) {
+      state.openBookId = bookId;
+      document.body.classList.add("is-stage");
+      renderStageContent(bookId);
+      updateCalloutDOM();
+    }
+
+    function closeStage() {
+      state.openBookId = null;
+      document.body.classList.remove("is-stage");
+      updateCalloutDOM();
+    }
+
+    $btnAbout.addEventListener("click", () => { if (state.openBookId) closeStage(); setMode(state.mode === "about" ? "shelf" : "about"); });
+    $btnContact.addEventListener("click", () => { if (state.openBookId) closeStage(); setMode(state.mode === "contact" ? "shelf" : "contact"); });
+    $btnShelf.addEventListener("click", () => { if (state.openBookId) closeStage(); setMode("shelf"); });
+    $btnList.addEventListener("click", () => { if (state.openBookId) closeStage(); setMode("list"); });
+    $btnRoomBack.addEventListener("click", () => setMode("shelf"));
+    $mark.addEventListener("click", (e) => { e.preventDefault(); if (state.openBookId) closeStage(); setMode("shelf"); });
+    $closeStage.addEventListener("click", closeStage);
+    document.getElementById("labelOpenBtn").addEventListener("click", () => {
+      const idx = state.selectedIdx >= 0 ? state.selectedIdx : state.hoveredIdx;
+      if (idx >= 0) openStage(BOOKS[idx].id);
+    });
+    $plaque.addEventListener("click", () => {
+      const idx = state.selectedIdx >= 0 ? state.selectedIdx : state.hoveredIdx;
+      if (idx >= 0) openStage(BOOKS[idx].id);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (state.openBookId) closeStage();
+        else if (state.mode !== "shelf") setMode("shelf");
+        else { state.selectedIdx = -1; updateCalloutDOM(); }
+        return;
+      }
+      if (state.openBookId || state.mode !== "shelf") return;
+      if (e.key === "ArrowRight") {
+        state.selectedIdx = (state.selectedIdx + 1) % BOOKS.length;
+        updateCalloutDOM();
+      } else if (e.key === "ArrowLeft") {
+        state.selectedIdx = state.selectedIdx <= 0 ? BOOKS.length - 1 : state.selectedIdx - 1;
+        updateCalloutDOM();
+      } else if (e.key === "Enter" && state.selectedIdx >= 0) {
+        openStage(BOOKS[state.selectedIdx].id);
+      }
+    });
+
+    // =========================================================================
+    // THREE.JS 3D ARCHITECTURAL STUDY ROOM (library.jjangik.kr aesthetic)
+    // =========================================================================
+    let scene, camera, renderer, raycaster;
+    let bookMeshes = [], clockPivot = null, mobileGroup = null, dustPoints = null;
+    let lampSpot = null, lampGlow = null, cordHitMesh = null;
+    let clockHands = { h: null, m: null, s: null };
+
+    const camPresets = {
+      shelf:   { pos: [0.25, 1.85, 5.25], look: [0.05, 1.55, -0.5] },
+      list:    { pos: [0.25, 1.85, 5.8],  look: [0.05, 1.55, -0.5] },
+      about:   { pos: [-0.05, 3.15, 2.35], look: [-0.05, 0.02, 1.85] },
+      contact: { pos: [2.35, 1.50, 1.38], look: [2.35, 1.24, -0.55] }
+    };
+    const camPos = { x: 0.25, y: 1.85, z: 5.25 };
+    const camLook = { x: 0.05, y: 1.55, z: -0.5 };
+
+    function makePlasterTexture() {
+      const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#74736b"; ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 4500; i++) {
+        const x = Math.random() * 512, y = Math.random() * 512, r = 1 + Math.random() * 6;
+        ctx.fillStyle = Math.random() > 0.5 ? "rgba(139,138,130,0.09)" : "rgba(92,91,84,0.1)";
+        ctx.fillRect(x, y, r, r);
+      }
+      // Architectural projected wall title on right wall (echoing library.jjangik.kr)
+      ctx.fillStyle = "rgba(214,205,185,0.22)";
+      ctx.font = "600 42px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Semantic", 275, 168);
+      ctx.font = "300 42px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Library", 275, 214);
+      ctx.font = "500 11px 'Fira Code', monospace";
+      ctx.fillStyle = "rgba(214,205,185,0.26)";
+      ctx.fillText("TUGAS 3 · TKI · KELOMPOK 16", 275, 240);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeWoodTexture(base, dark, light) {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = base; ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        ctx.fillStyle = Math.random() > 0.5 ? dark : light;
+        ctx.globalAlpha = 0.08 + Math.random() * 0.1;
+        ctx.fillRect(0, y, 256, 1 + Math.random() * 2);
+      }
+      ctx.globalAlpha = 1;
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeSpineTexture(book) {
+      const c = document.createElement("canvas"); c.width = 128; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = book.color; ctx.fillRect(0, 0, 128, 512);
+      // Cotton paper speckling
+      for (let i = 0; i < 650; i++) {
+        ctx.fillStyle = Math.random() > 0.4 ? "rgba(74,52,24,0.14)" : "rgba(255,255,255,0.12)";
+        ctx.fillRect(Math.random() * 128, Math.random() * 512, 1.5, 1.5);
+      }
+      // Subtle edge shading
+      const g = ctx.createLinearGradient(0, 0, 128, 0);
+      g.addColorStop(0, "rgba(255,255,255,0.16)");
+      g.addColorStop(0.18, "rgba(255,255,255,0)");
+      g.addColorStop(0.85, "rgba(0,0,0,0)");
+      g.addColorStop(1, "rgba(0,0,0,0.22)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 512);
+
+      // Book index at top
+      ctx.fillStyle = book.ink;
+      ctx.font = "600 28px 'Fira Code', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(book.num, 64, 58);
+
+      // Hairline divider
+      ctx.fillRect(36, 74, 56, 2);
+
+      // Vertical book title along spine
+      ctx.save();
+      ctx.translate(64, 290);
+      ctx.rotate(-Math.PI / 2);
+      ctx.font = "600 34px 'Pretendard Variable', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(book.title, 0, 0);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeRugTexture() {
+      const c = document.createElement("canvas"); c.width = 1024; c.height = 768;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#343338"; ctx.fillRect(0, 0, 1024, 768);
+      // Woven charcoal texture
+      for (let y = 0; y < 768; y += 4) {
+        ctx.fillStyle = y % 8 === 0 ? "rgba(70,69,74,0.55)" : "rgba(38,37,41,0.55)";
+        ctx.fillRect(0, y, 1024, 2);
+      }
+      for (let x = 0; x < 1024; x += 6) {
+        ctx.fillStyle = "rgba(255,255,255,0.025)";
+        ctx.fillRect(x, 0, 2, 768);
+      }
+      // Antique gold double trim (#c9b68f)
+      ctx.strokeStyle = "#c9b68f"; ctx.lineWidth = 5;
+      ctx.strokeRect(38, 38, 948, 692);
+      ctx.lineWidth = 2; ctx.strokeStyle = "rgba(201,182,143,0.55)";
+      ctx.strokeRect(54, 54, 916, 660);
+
+      // Woven Manifesto Typography
+      ctx.fillStyle = "#e8e0cf";
+      ctx.font = "600 54px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Semantic", 110, 175);
+      ctx.font = "300 54px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Library", 358, 175);
+
+      ctx.fillStyle = "#c9b68f";
+      ctx.font = "500 20px 'Fira Code', monospace";
+      ctx.fillText("TUGAS 3 · TEMU KEMBALI INFORMASI · KELOMPOK 16", 110, 224);
+
+      const lines = [
+        "Sebuah ruang studi eksperimen yang membandingkan pencarian klasik",
+        "(TF-IDF ltc.ltc dan BM25) dengan Semantic Search (multilingual-e5-small)",
+        "serta Hybrid Search (Reciprocal Rank Fusion k=60) pada 300 berita",
+        "nasional ANTARA News (150 Politik & 150 Hukum).",
+        "",
+        "Temuan inti: BM25 tetap terkuat pada 15 query kata kunci Set A (MAP@10",
+        "0,973), sementara Hybrid RRF paling tangguh menghadapi 11 query parafrase",
+        "Set B (MAP@10 0,639, MRR@10 0,920). Skor cosine E5 mengumpul di 0,70–0,91,",
+        "sehingga urutan peringkat selalu lebih bermakna daripada nilai skor mentah."
+      ];
+      ctx.fillStyle = "rgba(241,236,226,0.88)";
+      ctx.font = "400 24px 'Pretendard Variable', sans-serif";
+      lines.forEach((ln, idx) => ctx.fillText(ln, 110, 292 + idx * 38));
+
+      ctx.fillStyle = "rgba(201,182,143,0.78)";
+      ctx.font = "500 18px 'Fira Code', monospace";
+      ctx.fillText("© 2026 Faris Zaki Ahnaf · Paulus Leo Martin — ANTARA News Corpus", 110, 668);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeClockFrontTexture() {
+      const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#eee8dc"; ctx.fillRect(0, 0, 512, 512);
+      ctx.translate(256, 256);
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2;
+        const major = i % 5 === 0;
+        ctx.save(); ctx.rotate(a);
+        ctx.fillStyle = major ? "#1e1a16" : "rgba(30,26,22,0.35)";
+        ctx.fillRect(-1.5, major ? -215 : -210, major ? 3.5 : 1.8, major ? 26 : 12);
+        ctx.restore();
+      }
+      ctx.fillStyle = "#5c554c";
+      ctx.font = "600 18px 'Fira Code', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("TKI · 16", 0, 96);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeClockBackTexture() {
+      const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      const g = ctx.createRadialGradient(220, 190, 20, 256, 256, 260);
+      g.addColorStop(0, "#dfbe78"); g.addColorStop(0.55, "#b8964e"); g.addColorStop(1, "#7c6230");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+      // Concentric brushed brass rings
+      ctx.strokeStyle = "rgba(42,30,12,0.14)";
+      for (let r = 24; r < 250; r += 6) {
+        ctx.beginPath(); ctx.arc(256, 256, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = "#1c150c";
+      ctx.textAlign = "center";
+      ctx.font = "600 38px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Kelompok 16.", 256, 168);
+
+      ctx.font = "500 22px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Faris Zaki Ahnaf", 256, 232);
+      ctx.font = "500 17px 'Fira Code', monospace";
+      ctx.fillText("202310370311174", 256, 258);
+
+      ctx.font = "500 22px 'Pretendard Variable', sans-serif";
+      ctx.fillText("Paulus Leo Martin", 256, 308);
+      ctx.font = "500 17px 'Fira Code', monospace";
+      ctx.fillText("202310370311189", 256, 334);
+
+      ctx.font = "500 14px 'Fira Code', monospace";
+      ctx.fillText("Temu Kembali Informasi · Tugas 3", 256, 392);
+      ctx.fillText("github.com/fariszakiahnaf", 256, 416);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeWallPrintTexture() {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 320;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ece6d8"; ctx.fillRect(0, 0, 256, 320);
+      ctx.fillStyle = "#1f2428"; ctx.fillRect(28, 28, 200, 215);
+      // Abstract warm window & metric bars motif
+      ctx.fillStyle = "#ffc994"; ctx.globalAlpha = 0.85;
+      ctx.beginPath(); ctx.arc(155, 92, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      const cols = ["#A8B3BE", "#C9B68F", "#6DA3FF", "#F09A49"];
+      const hs = [108, 114, 94, 104];
+      cols.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(48 + i * 42, 224 - hs[i], 24, hs[i]);
+      });
+      ctx.fillStyle = "#2b2622";
+      ctx.font = "600 14px 'Fira Code', monospace";
+      ctx.fillText("SET A · BM25 0.973", 40, 275);
+      ctx.font = "400 11px 'Fira Code', monospace";
+      ctx.fillStyle = "#6c645a";
+      ctx.fillText("ANTARA NEWS · 300 DOCS", 40, 295);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function init3DRoom() {
+      if (typeof THREE === "undefined") {
+        fallbackToList();
+        return;
+      }
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: $room, antialias: true, powerPreference: "high-performance" });
+      } catch (_err) {
+        fallbackToList();
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0d0b0a);
+      scene.fog = new THREE.FogExp2(0x0d0b0a, 0.048);
+
+      camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 40);
+      camera.position.set(camPos.x, camPos.y, camPos.z);
+      camera.lookAt(camLook.x, camLook.y, camLook.z);
+      raycaster = new THREE.Raycaster();
+
+      // Lighting (exact architectural lighting mood from design.md)
+      const hemi = new THREE.HemisphereLight(0x9fb0cf, 0x33261c, 0.65);
+      scene.add(hemi);
+
+      lampSpot = new THREE.SpotLight(0xffc994, 42, 16, Math.PI * 0.36, 0.62, 1.6);
+      lampSpot.position.set(-0.3, 4.15, 0.75);
+      lampSpot.target.position.set(-0.3, 1.4, -0.55);
+      lampSpot.castShadow = true;
+      lampSpot.shadow.mapSize.set(1024, 1024);
+      lampSpot.shadow.bias = -0.0005;
+      scene.add(lampSpot);
+      scene.add(lampSpot.target);
+
+      lampGlow = new THREE.PointLight(0xffb884, 5.5, 6.5, 1.8);
+      lampGlow.position.set(-0.3, 3.65, 0.65);
+      scene.add(lampGlow);
+
+      const bounce = new THREE.PointLight(0xd79a68, 3.2, 8, 1.8);
+      bounce.position.set(-0.2, 0.7, 2.2);
+      scene.add(bounce);
+
+      const coolFill = new THREE.DirectionalLight(0x7f9fd6, 0.78);
+      coolFill.position.set(5.5, 3.4, 3.5);
+      scene.add(coolFill);
+
+      // Room Shell: Upper Plaster Wall + Lower Dado Wainscoting + Wood Floor
+      const wallPlaster = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 7),
+        new THREE.MeshStandardMaterial({ map: makePlasterTexture(), roughness: 0.92 })
+      );
+      wallPlaster.position.set(0.4, 3.6, -1.25);
+      wallPlaster.receiveShadow = true;
+      scene.add(wallPlaster);
+
+      const dado = new THREE.Mesh(
+        new THREE.BoxGeometry(16, 1.38, 0.08),
+        new THREE.MeshStandardMaterial({ color: 0x3d4a47, roughness: 0.85 })
+      );
+      dado.position.set(0.4, 0.69, -1.22);
+      dado.receiveShadow = true;
+      scene.add(dado);
+
+      const rail = new THREE.Mesh(
+        new THREE.BoxGeometry(16, 0.07, 0.13),
+        new THREE.MeshStandardMaterial({ color: 0x313d3a, roughness: 0.72 })
+      );
+      rail.position.set(0.4, 1.40, -1.19);
+      scene.add(rail);
+
+      const floorTex = makeWoodTexture("#3a2c23", "#150e0a", "#57453a");
+      floorTex.repeat.set(4, 3);
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(16, 12),
+        new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.82 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // Woven Charcoal Floor Rug (About target)
+      const rug = new THREE.Mesh(
+        new THREE.BoxGeometry(2.75, 0.02, 2.05),
+        new THREE.MeshStandardMaterial({ map: makeRugTexture(), roughness: 0.96 })
+      );
+      rug.position.set(-0.05, 0.012, 1.85);
+      rug.receiveShadow = true;
+      scene.add(rug);
+
+      // Walnut Wooden Bookcase (#463829 / #2a2018)
+      const walnutTex = makeWoodTexture("#463829", "#1a120b", "#75614a");
+      const walnutMat = new THREE.MeshStandardMaterial({ map: walnutTex, roughness: 0.72 });
+      const backMat = new THREE.MeshStandardMaterial({ color: 0x261c14, roughness: 0.9 });
+      const shelfGroup = new THREE.Group();
+      shelfGroup.position.set(-0.45, 0, -0.78);
+      scene.add(shelfGroup);
+
+      const sw = 3.25, sh = 2.65, sd = 0.56;
+      const backPanel = new THREE.Mesh(new THREE.BoxGeometry(sw - 0.08, sh - 0.08, 0.04), backMat);
+      backPanel.position.set(0, sh / 2, -sd / 2 + 0.02);
+      backPanel.receiveShadow = true;
+      shelfGroup.add(backPanel);
+
+      [-sw / 2 + 0.04, sw / 2 - 0.04].forEach((x) => {
+        const side = new THREE.Mesh(new THREE.BoxGeometry(0.08, sh, sd), walnutMat);
+        side.position.set(x, sh / 2, 0); side.castShadow = true; side.receiveShadow = true;
+        shelfGroup.add(side);
+      });
+      // Cornice top + 3 horizontal planks
+      [0.12, 0.86, 1.54, sh].forEach((y, idx) => {
+        const plank = new THREE.Mesh(
+          new THREE.BoxGeometry(idx === 3 ? sw + 0.14 : sw - 0.08, idx === 3 ? 0.10 : 0.06, idx === 3 ? sd + 0.08 : sd - 0.02),
+          walnutMat
+        );
+        plank.position.set(0, y, idx === 3 ? 0.02 : 0);
+        plank.castShadow = true; plank.receiveShadow = true;
+        shelfGroup.add(plank);
+      });
+
+      // 10 Interactive 3D Books on the Upper Shelf (y = 1.57)
+      const pageMat = new THREE.MeshStandardMaterial({ color: 0xe9e1cf, roughness: 0.9 });
+      const startX = -1.26;
+      const stepX = 0.255;
+      BOOKS.forEach((b, i) => {
+        const bw = 0.195;
+        const bh = 0.72 * b.height;
+        const bd = 0.42;
+        const spineTex = makeSpineTexture(b);
+        const coverMat = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.84 });
+        const spineMat = new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.78 });
+        // BoxGeometry face order: +x, -x, +y, -y, +z (front spine!), -z
+        const mats = [coverMat, coverMat, pageMat, coverMat, spineMat, coverMat];
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), mats);
+        const baseX = startX + i * stepX;
+        const baseY = 1.57 + bh / 2;
+        const baseZ = 0.05;
+        mesh.position.set(baseX, baseY, baseZ);
+        mesh.castShadow = true; mesh.receiveShadow = true;
+        mesh.userData = { bookIndex: i, baseX, baseY, baseZ, bh };
+        shelfGroup.add(mesh);
+        bookMeshes.push(mesh);
+      });
+
+      // Decorative Dark Archival Reference Books on Lower Shelves (exact ee.books hues)
+      const archHues = [0x2f2620, 0x1f272c, 0x33201c, 0x262d23, 0x3f3524, 0x18181b, 0x3b332b, 0x272c3f, 0x45403a, 0x3d2a1f, 0x221e1b, 0x33291f, 0x2b2f28];
+      [0.15, 0.89].forEach((shelfY, sIdx) => {
+        let cx = -1.42;
+        for (let j = 0; j < 15; j++) {
+          const w = 0.09 + ((j * 17 + sIdx * 7) % 7) * 0.013;
+          const h = 0.42 + ((j * 13 + sIdx * 5) % 9) * 0.022;
+          if (cx + w > 1.35) break;
+          const bm = new THREE.Mesh(
+            new THREE.BoxGeometry(w, h, 0.36),
+            new THREE.MeshStandardMaterial({ color: archHues[(j + sIdx * 5) % archHues.length], roughness: 0.88 })
+          );
+          bm.position.set(cx + w / 2, shelfY + h / 2, 0.02);
+          if (j === 13 && sIdx === 1) { bm.rotation.z = -0.18; bm.position.x += 0.06; }
+          bm.castShadow = true; bm.receiveShadow = true;
+          shelfGroup.add(bm);
+          cx += w + 0.015;
+        }
+      });
+
+      // Top-of-Bookcase Study Props: Dark Green Ceramic Vase + Dried Stems + White Sphere + Archival Box
+      const vase = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.13, 0.36, 20),
+        new THREE.MeshStandardMaterial({ color: 0x26342d, roughness: 0.86 })
+      );
+      vase.position.set(-1.15, sh + 0.23, 0.02); vase.castShadow = true;
+      shelfGroup.add(vase);
+
+      const stemMat = new THREE.MeshStandardMaterial({ color: 0x7e6d57, roughness: 0.95 });
+      [[-0.08, 0.28, -0.18], [0.05, 0.34, 0.14], [0.01, 0.31, -0.05]].forEach(([dx, len, rz]) => {
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.012, len, 6), stemMat);
+        st.position.set(-1.15 + dx, sh + 0.48, 0.02); st.rotation.z = rz;
+        shelfGroup.add(st);
+      });
+
+      const sphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0xe6e0d4, roughness: 0.78 })
+      );
+      sphere.position.set(-0.52, sh + 0.19, 0.06); sphere.castShadow = true;
+      shelfGroup.add(sphere);
+
+      const archBox = new THREE.Mesh(
+        new THREE.BoxGeometry(0.62, 0.24, 0.38),
+        new THREE.MeshStandardMaterial({ color: 0x3e3a35, roughness: 0.9 })
+      );
+      archBox.position.set(0.92, sh + 0.17, 0.02); archBox.castShadow = true;
+      shelfGroup.add(archBox);
+
+      // Hanging Conical Pendant Lamp + Pull Cord
+      const lampGroup = new THREE.Group();
+      lampGroup.position.set(-0.3, 3.9, 0.55);
+      scene.add(lampGroup);
+
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0x161412 }));
+      wire.position.y = 1.25; lampGroup.add(wire);
+
+      const shade = new THREE.Mesh(
+        new THREE.ConeGeometry(0.46, 0.34, 28, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0x24201c, roughness: 0.55, metalness: 0.35, side: THREE.DoubleSide })
+      );
+      shade.castShadow = true; lampGroup.add(shade);
+
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xffd5a6 })
+      );
+      bulb.position.y = -0.07; lampGroup.add(bulb);
+
+      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.65, 6), new THREE.MeshStandardMaterial({ color: 0xc2a25e, metalness: 0.7, roughness: 0.3 }));
+      cord.position.set(0.12, -0.45, 0); lampGroup.add(cord);
+      cordHitMesh = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), new THREE.MeshStandardMaterial({ color: 0xc2a25e, metalness: 0.75, roughness: 0.25 }));
+      cordHitMesh.position.set(0.12, -0.78, 0);
+      cordHitMesh.userData = { isCord: true };
+      lampGroup.add(cordHitMesh);
+
+      // Brass Kinetic Mobile (right upper space)
+      mobileGroup = new THREE.Group();
+      mobileGroup.position.set(2.1, 3.05, -0.35);
+      scene.add(mobileGroup);
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xc2a25e, metalness: 0.78, roughness: 0.28 });
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.95, 8), brassMat);
+      rod.rotation.z = Math.PI / 2; mobileGroup.add(rod);
+      [[-0.45, -0.14, 0.095, 0xc9735b], [0.05, -0.22, 0.075, 0xe8e0cf], [0.45, -0.12, 0.085, 0x2a292d]].forEach(([x, y, r, col]) => {
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.012, 20), new THREE.MeshStandardMaterial({ color: col, roughness: 0.65 }));
+        disc.rotation.x = Math.PI / 2; disc.position.set(x, y, 0);
+        mobileGroup.add(disc);
+      });
+
+      // Framed Print on Plaster Wall
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.04, 0.05), walnutMat);
+      frame.position.set(2.2, 2.25, -1.19); frame.castShadow = true;
+      scene.add(frame);
+      const art = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.94), new THREE.MeshStandardMaterial({ map: makeWallPrintTexture(), roughness: 0.85 }));
+      art.position.set(2.2, 2.25, -1.16);
+      scene.add(art);
+
+      // Side Console Table + Live Real-Time Brass Desk Clock (Contact target!)
+      const sideTable = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.92, 0.56), walnutMat);
+      sideTable.position.set(2.35, 0.46, -0.62); sideTable.castShadow = true; sideTable.receiveShadow = true;
+      scene.add(sideTable);
+
+      clockPivot = new THREE.Group();
+      clockPivot.position.set(2.35, 1.24, -0.58);
+      scene.add(clockPivot);
+
+      const clockBody = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.14, 36), brassMat);
+      clockBody.rotation.x = Math.PI / 2; clockBody.castShadow = true;
+      clockPivot.add(clockBody);
+
+      const dialFront = new THREE.Mesh(new THREE.CircleGeometry(0.245, 36), new THREE.MeshStandardMaterial({ map: makeClockFrontTexture(), roughness: 0.6 }));
+      dialFront.position.z = 0.072; clockPivot.add(dialFront);
+
+      const dialBack = new THREE.Mesh(new THREE.CircleGeometry(0.255, 36), new THREE.MeshStandardMaterial({ map: makeClockBackTexture(), metalness: 0.6, roughness: 0.32 }));
+      dialBack.rotation.y = Math.PI; dialBack.position.z = -0.072;
+      clockPivot.add(dialBack);
+
+      // Real-time ticking hands
+      const mkHand = (len, w, col, z) => {
+        const g = new THREE.Group(); g.position.z = z;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, 0.005), new THREE.MeshBasicMaterial({ color: col }));
+        m.position.y = len / 2 - 0.02; g.add(m); clockPivot.add(g); return g;
+      };
+      clockHands.h = mkHand(0.12, 0.014, 0x161412, 0.078);
+      clockHands.m = mkHand(0.175, 0.010, 0x161412, 0.082);
+      clockHands.s = mkHand(0.195, 0.005, 0xb85332, 0.086);
+
+      // Drifting Golden Dust Motes in Pendant Light Cone
+      const pCount = 110;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = -0.3 + (Math.random() - 0.5) * 2.6;
+        pPos[i * 3 + 1] = 1.2 + Math.random() * 2.5;
+        pPos[i * 3 + 2] = -0.4 + Math.random() * 1.9;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      dustPoints = new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({ color: 0xffd7a8, size: 0.022, transparent: true, opacity: 0.42 })
+      );
+      scene.add(dustPoints);
+
+      // Pointer raycasting for books + lamp cord
+      const ndc = new THREE.Vector2();
+      $room.addEventListener("pointermove", (e) => {
+        const rect = $room.getBoundingClientRect();
+        state.mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        state.mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        if (state.mode !== "shelf" || state.openBookId) { $room.classList.remove("is-pointer"); return; }
+
+        ndc.x = state.mouseX; ndc.y = -state.mouseY;
+        raycaster.setFromCamera(ndc, camera);
+        const hits = raycaster.intersectObjects([...bookMeshes, cordHitMesh], false);
+        if (hits.length) {
+          $room.classList.add("is-pointer");
+          const ud = hits[0].object.userData;
+          if (ud.bookIndex != null && state.hoveredIdx !== ud.bookIndex) {
+            state.hoveredIdx = ud.bookIndex;
+            updateCalloutDOM();
+          }
+        } else {
+          $room.classList.remove("is-pointer");
+          if (state.hoveredIdx !== -1) {
+            state.hoveredIdx = -1;
+            updateCalloutDOM();
+          }
+        }
+      });
+
+      $room.addEventListener("click", (e) => {
+        if (state.mode !== "shelf" || state.openBookId) return;
+        const rect = $room.getBoundingClientRect();
+        ndc.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        ndc.y = -((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        raycaster.setFromCamera(ndc, camera);
+        const hits = raycaster.intersectObjects([...bookMeshes, cordHitMesh], false);
+        if (hits.length) {
+          const ud = hits[0].object.userData;
+          if (ud.isCord) {
+            state.lampOn = !state.lampOn;
+            lampSpot.intensity = state.lampOn ? 42 : 14;
+            lampGlow.intensity = state.lampOn ? 5.5 : 1.4;
+          } else if (ud.bookIndex != null) {
+            state.selectedIdx = ud.bookIndex;
+            openStage(BOOKS[ud.bookIndex].id);
+          }
+        } else {
+          state.selectedIdx = -1;
+          updateCalloutDOM();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (!renderer || !camera) return;
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      state.webglReady = true;
+      setTimeout(() => $curtain.classList.add("is-done"), 320);
+      animate();
+    }
+
+    function fallbackToList() {
+      $curtain.classList.add("is-done");
+      setMode("list");
+    }
+
+    function projectToScreen(v3) {
+      const p = v3.clone().project(camera);
+      return {
+        x: (p.x * 0.5 + 0.5) * window.innerWidth,
+        y: (-p.y * 0.5 + 0.5) * window.innerHeight
+      };
+    }
+
+    function updateCalloutDOM() {
+      const idx = state.selectedIdx >= 0 ? state.selectedIdx : state.hoveredIdx;
+      if (state.mode !== "shelf" || state.openBookId || idx < 0 || !state.webglReady) {
+        $callout.classList.remove("is-visible");
+        return;
+      }
+      const b = BOOKS[idx];
+      document.getElementById("plaqueNum").textContent = b.num;
+      document.getElementById("plaqueMetric").textContent = b.metric;
+      document.getElementById("plaqueSub").textContent = b.subtitle;
+      document.getElementById("labelTitle").textContent = b.title;
+      document.getElementById("labelNum").textContent = b.num;
+      document.getElementById("labelDesc").textContent = b.desc;
+      $callout.classList.add("is-visible");
+    }
+
+    function syncCalloutPosition() {
+      const idx = state.selectedIdx >= 0 ? state.selectedIdx : state.hoveredIdx;
+      if (idx < 0 || state.mode !== "shelf" || state.openBookId || !bookMeshes[idx]) return;
+      const mesh = bookMeshes[idx];
+      const worldTop = new THREE.Vector3();
+      mesh.getWorldPosition(worldTop);
+      const worldBot = worldTop.clone();
+      worldTop.y += mesh.userData.bh / 2;
+      worldBot.y -= mesh.userData.bh / 2;
+
+      const sTop = projectToScreen(worldTop);
+      const sBot = projectToScreen(worldBot);
+      const clampX = Math.max(145, Math.min(window.innerWidth - 145, sTop.x));
+
+      // Upward 1px tether + floating preview plaque
+      const plaqueBottomY = Math.max(122, sTop.y - 46);
+      const tetherH = Math.max(18, sTop.y - plaqueBottomY);
+      $tetherUp.style.left = `${clampX}px`;
+      $tetherUp.style.top = `${plaqueBottomY}px`;
+      $tetherUp.style.height = `${tetherH}px`;
+      $plaque.style.left = `${clampX}px`;
+      $plaque.style.top = `${plaqueBottomY}px`;
+
+      // Downward 1px callout — ALWAYS clamped inside viewport (fixes library.jjangik.kr bottom clip!)
+      const labelLeft = Math.max(20, Math.min(window.innerWidth - Math.min(410, window.innerWidth * 0.8), sBot.x - 16));
+      const labelTop = Math.min(window.innerHeight - 210, Math.max(sBot.y + 8, window.innerHeight * 0.56));
+      $labelDown.style.left = `${labelLeft}px`;
+      $labelDown.style.top = `${labelTop}px`;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.001;
+      const ease = REDUCED_MOTION ? 0.35 : 0.075;
+
+      // Mobile narrow aspect camera framing adjustment
+      const isNarrow = window.innerWidth < 760;
+      const target = camPresets[state.mode] || camPresets.shelf;
+      const px = target.pos[0] + (state.mode === "shelf" && !REDUCED_MOTION ? state.mouseX * 0.22 : 0);
+      const py = target.pos[1] + (state.mode === "shelf" && !REDUCED_MOTION ? -state.mouseY * 0.12 : 0);
+      const pz = target.pos[2] + (state.mode === "shelf" && isNarrow ? 1.85 : 0);
+
+      camPos.x += (px - camPos.x) * ease;
+      camPos.y += (py - camPos.y) * ease;
+      camPos.z += (pz - camPos.z) * ease;
+      camLook.x += (target.look[0] - camLook.x) * ease;
+      camLook.y += (target.look[1] - camLook.y) * ease;
+      camLook.z += (target.look[2] - camLook.z) * ease;
+
+      camera.position.set(camPos.x, camPos.y, camPos.z);
+      camera.lookAt(camLook.x, camLook.y, camLook.z);
+
+      // Spring book pull-out for hovered / selected book
+      const activeIdx = state.selectedIdx >= 0 ? state.selectedIdx : state.hoveredIdx;
+      bookMeshes.forEach((m, i) => {
+        const pull = (i === activeIdx && state.mode === "shelf" && !state.openBookId) ? 0.24 : 0;
+        const targetZ = m.userData.baseZ + pull;
+        const targetY = m.userData.baseY + (pull > 0 ? 0.035 : 0);
+        m.position.z += (targetZ - m.position.z) * 0.14;
+        m.position.y += (targetY - m.position.y) * 0.14;
+      });
+
+      // Brass clock real-time hands & 180° Contact flip
+      if (clockPivot) {
+        state.clockSpinCurrent += (state.clockSpinTarget - state.clockSpinCurrent) * 0.065;
+        clockPivot.rotation.y = state.clockSpinCurrent;
+        const now = new Date();
+        const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+        const min = now.getMinutes() + sec / 60;
+        const hr = (now.getHours() % 12) + min / 60;
+        clockHands.s.rotation.z = -(sec / 60) * Math.PI * 2;
+        clockHands.m.rotation.z = -(min / 60) * Math.PI * 2;
+        clockHands.h.rotation.z = -(hr / 12) * Math.PI * 2;
+      }
+
+      // Gentle kinetic mobile rotation & ambient dust drift
+      if (!REDUCED_MOTION) {
+        if (mobileGroup) mobileGroup.rotation.y = Math.sin(t * 0.45) * 0.55;
+        if (dustPoints) {
+          dustPoints.rotation.y = t * 0.025;
+          dustPoints.position.y = Math.sin(t * 0.5) * 0.04;
+        }
+      }
+
+      syncCalloutPosition();
+      renderer.render(scene, camera);
+    }
+
+    init3DRoom();
+  })();
+  </script>
+</body>
+</html>

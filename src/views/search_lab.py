@@ -185,12 +185,8 @@ def render_search_lab(bundle: ResearchBundle) -> None:
         _render_snapshot_preview_mode(bundle)
         return
 
+    # Fast-path: hanya bangun indeks leksikal Sastrawi saat diperlukan (query bebas / parameter non-standar)
     corpus_sig = f"{len(bundle.docs_df)}_{bundle.has_embeddings}_{bundle.file_status['data'].get('stem_cache.json', False)}"
-    engine = get_retrieval_engine(corpus_sig)
-    if engine is None:
-        _render_snapshot_preview_mode(bundle)
-        return
-
     research_k1 = float(bundle.info.get("k1", DEFAULT_PARAMS["k1"]))
     research_b = float(bundle.info.get("b", DEFAULT_PARAMS["b"]))
     research_k_rrf = int(bundle.info.get("k_rrf", DEFAULT_PARAMS["k_rrf"]))
@@ -291,8 +287,8 @@ def render_search_lab(bundle: ResearchBundle) -> None:
         with p4:
             use_sem_snippets = st.checkbox(
                 "Cuplikan paragraf E5 (Cell 31)",
-                value=True,
-                help="Menghitung cosine setiap paragraf pada dokumen Top-K untuk menyoroti paragraf paling relevan.",
+                value=False,
+                help="Aktifkan untuk menghitung cosine setiap paragraf Top-K memakai encoder E5 (lebih detail, sedikit lebih lambat di CPU).",
             )
         st.caption(
             f"Nilai resmi dari output/info.json: k1 = {research_k1} · b = {research_b} · k RRF = {research_k_rrf}."
@@ -313,17 +309,34 @@ def render_search_lab(bundle: ResearchBundle) -> None:
         and abs(b_val - research_b) < 1e-6
         and int(k_rrf) == research_k_rrf
     )
+    can_use_instant_precomputed = (
+        matched_qid is not None
+        and bundle.top10_all is not None
+        and is_default_params
+        and top_k <= 10
+        and category_filter == "Semua"
+        and not use_sem_snippets
+    )
 
-    _render_query_transparency(clean_q, engine.preprocessor, matched_qid, bundle.has_embeddings)
+    if can_use_instant_precomputed:
+        engine = None
+        preproc_for_view = ClassicPreprocessor()
+        _render_query_transparency(clean_q, preproc_for_view, matched_qid, bundle.has_embeddings)
+    else:
+        engine = get_retrieval_engine(corpus_sig)
+        if engine is None:
+            _render_snapshot_preview_mode(bundle)
+            return
+        _render_query_transparency(clean_q, engine.preprocessor, matched_qid, bundle.has_embeddings)
 
-    # Muat encoder Semantic E5 (pasangan resmi bobot embeddings_dokumen.npy)
+    # Muat encoder Semantic E5 hanya jika query bebas atau cuplikan paragraf E5 diaktifkan
     needs_semantic = any(m in ("Semantic", "Hybrid (RRF)") for m in compare_methods)
     query_vec = None
     encoder = None
     semantic_err = None
-    used_precomputed_fallback = False
+    used_precomputed_fallback = can_use_instant_precomputed
 
-    if needs_semantic or (use_sem_snippets and bundle.has_embeddings):
+    if not can_use_instant_precomputed and (needs_semantic or (use_sem_snippets and bundle.has_embeddings)):
         if not bundle.has_embeddings and needs_semantic:
             semantic_err = "Berkas `output/embeddings_dokumen.npy` belum tersedia."
         else:
@@ -355,11 +368,42 @@ def render_search_lab(bundle: ResearchBundle) -> None:
         st.warning("Pilih minimal satu metode pencarian untuk menampilkan hasil.")
         return
 
+    docs_lookup_fast = {
+        str(r["doc_id"]): r for r in bundle.docs_df.to_dict(orient="records")
+    }
+
     def run_single_method(method_name: str):
         t0 = time.perf_counter()
         bm25_ranks = None
         sem_ranks = None
         source_note = "live"
+
+        if can_use_instant_precomputed:
+            ranked = _lookup_precomputed_ranked(bundle, method_name, matched_qid)
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            hits: list[SearchHit] = []
+            for doc_id, score in ranked[:top_k]:
+                row = docs_lookup_fast.get(doc_id, {})
+                body = str(row.get("isi_bersih", "") or row.get("content", ""))
+                paras = [p.strip() for p in body.split("\n") if len(p.split()) >= 5]
+                snip = paras[0] if paras else body[:310]
+                if len(snip) > 310:
+                    snip = snip[:310].rsplit(" ", 1)[0] + " ..."
+                hits.append(
+                    SearchHit(
+                        rank=len(hits) + 1,
+                        doc_id=doc_id,
+                        score=float(score),
+                        title=str(row.get("title", "")),
+                        category=str(row.get("category", "")),
+                        publish_date=str(row.get("publish_date", ""))[:10],
+                        url=str(row.get("url", "")),
+                        snippet=snip,
+                        snippet_mode="lead_paragraph",
+                        is_relevant=(doc_id in relevant_set) if relevant_set is not None else None,
+                    )
+                )
+            return hits, len(ranked), elapsed_ms, "precomputed_top10"
 
         if method_name in ("Semantic", "Hybrid (RRF)") and query_vec is None:
             ranked = _lookup_precomputed_ranked(bundle, method_name, matched_qid)

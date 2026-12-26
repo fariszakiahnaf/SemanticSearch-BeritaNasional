@@ -1,0 +1,11 @@
+# CPU-only PyTorch wheel index for fast, lightweight Streamlit Community Cloud deploys
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.38.0,<2.0.0
+pandas>=2.2.0
+numpy>=1.26.0
+plotly>=5.22.0
+Sastrawi>=1.0.1
+torch>=2.2.0
+sentence-transformers>=3.0.0
+huggingface-hub>=0.24.0

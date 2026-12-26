@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large raw archives (extract into data/ and output/ instead)
+*.zip
+
+# Local Streamlit secrets
+.streamlit/secrets.toml

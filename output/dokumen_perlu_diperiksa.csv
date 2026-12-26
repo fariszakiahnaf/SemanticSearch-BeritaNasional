@@ -1,0 +1,106 @@
+query_id,query,doc_id,judul,metode,peringkat,di_top15_klasik
+Q4,over kapasitas lapas,D138,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan,Semantic,5,ya
+Q4,over kapasitas lapas,D174,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University",Semantic,6,ya
+Q4,over kapasitas lapas,D89,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024,Semantic,7,ya
+Q4,over kapasitas lapas,D201,DPR ingatkan bilik keluarga di lapas jangan jadi ladang pungli,Semantic,9,ya
+Q4,over kapasitas lapas,D138,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan,Hybrid (RRF),6,ya
+Q4,over kapasitas lapas,D89,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024,Hybrid (RRF),9,ya
+Q4,over kapasitas lapas,D279,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong,Hybrid (RRF),10,ya
+Q5,peredaran narkoba jenis sabu,D195,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan,Semantic,2,ya
+Q5,peredaran narkoba jenis sabu,D199,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih",Semantic,7,ya
+Q5,peredaran narkoba jenis sabu,D75,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah",Semantic,10,tidak
+Q5,peredaran narkoba jenis sabu,D195,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan,Hybrid (RRF),6,ya
+Q5,peredaran narkoba jenis sabu,D199,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih",Hybrid (RRF),10,ya
+Q6,KPK periksa saksi kasus korupsi,D140,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi",Semantic,7,ya
+Q6,KPK periksa saksi kasus korupsi,D140,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi",Hybrid (RRF),10,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D53,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah,Semantic,5,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D8,Kronologi sopir travel asal Toraja ditembak di Wamena,Semantic,6,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D12,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak,Semantic,7,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D52,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG,Semantic,8,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D271,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas",Semantic,9,tidak
+Q7,kontak senjata TNI dengan OPM di Papua,D207,"Politik kemarin, kasus Jeju hingga perlindungan ojol",Semantic,10,tidak
+Q7,kontak senjata TNI dengan OPM di Papua,D8,Kronologi sopir travel asal Toraja ditembak di Wamena,Hybrid (RRF),5,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D53,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah,Hybrid (RRF),6,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D52,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG,Hybrid (RRF),7,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D12,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak,Hybrid (RRF),8,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D88,"Dua warga diserang di Yahukimo, satu tewas dan seorang ASN terluka",Hybrid (RRF),9,ya
+Q7,kontak senjata TNI dengan OPM di Papua,D94,Wagub Papua Tengah serukan konflik di Mimika dihentikan,Hybrid (RRF),10,ya
+Q8,perlindungan pengemudi ojek online,D241,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol,Semantic,4,ya
+Q8,perlindungan pengemudi ojek online,D78,Bareskrim gerak cepat tangkap komplotan curanmor usai terima aduan,Semantic,5,tidak
+Q8,perlindungan pengemudi ojek online,D69,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo,Semantic,7,tidak
+Q8,perlindungan pengemudi ojek online,D271,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas",Semantic,8,ya
+Q8,perlindungan pengemudi ojek online,D297,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik,Semantic,9,tidak
+Q8,perlindungan pengemudi ojek online,D36,Profil Laras Faizati,Semantic,10,ya
+Q8,perlindungan pengemudi ojek online,D241,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol,Hybrid (RRF),5,ya
+Q8,perlindungan pengemudi ojek online,D36,Profil Laras Faizati,Hybrid (RRF),6,ya
+Q8,perlindungan pengemudi ojek online,D227,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak,Hybrid (RRF),8,ya
+Q8,perlindungan pengemudi ojek online,D271,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas",Hybrid (RRF),9,ya
+Q8,perlindungan pengemudi ojek online,D239,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring,Hybrid (RRF),10,ya
+Q9,insiden penyiraman juru bicara PN Pati,D271,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas",Semantic,5,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D195,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan,Semantic,6,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D55,Zulhas tunjuk Mendag Budi Santoso pimpin PAN NTB,Semantic,7,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D71,Hakim MNH disanksi nonpalu 1 tahun karena menikah siri tanpa izin,Semantic,8,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D175,Polda Sultra tahan dua oknum polisi penganiaya jurnalis di Baubau,Semantic,9,ya
+Q9,insiden penyiraman juru bicara PN Pati,D136,"Eks Bupati Bengkulu Utara dituntut 4,5 tahun terkait izin tambang",Semantic,10,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D271,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas",Hybrid (RRF),5,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D136,"Eks Bupati Bengkulu Utara dituntut 4,5 tahun terkait izin tambang",Hybrid (RRF),6,tidak
+Q9,insiden penyiraman juru bicara PN Pati,D175,Polda Sultra tahan dua oknum polisi penganiaya jurnalis di Baubau,Hybrid (RRF),7,ya
+Q9,insiden penyiraman juru bicara PN Pati,D147,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi,Hybrid (RRF),8,ya
+Q9,insiden penyiraman juru bicara PN Pati,D29,Kronologi perempuan ditendang saat antre makanan di Senayan City,Hybrid (RRF),9,ya
+Q9,insiden penyiraman juru bicara PN Pati,D255,PERADI Prof: Hukum kehilangan makna jika hanya dijangkau yang 'kuat',Hybrid (RRF),10,tidak
+Q10,rotasi dan mutasi pejabat Polri,D84,"Perkuat pelayanan, Polri resmikan posko Polisi Bersama Masyarakat",Semantic,6,ya
+Q10,rotasi dan mutasi pejabat Polri,D223,"Membaca transformasi Polri dalam visi ""Polisi Bersama Masyarakat""",Semantic,7,tidak
+Q10,rotasi dan mutasi pejabat Polri,D42,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?,Semantic,8,ya
+Q10,rotasi dan mutasi pejabat Polri,D252,Kejagung serahkan tersangka pengadaan motor listrik di BGN ke JPU,Semantic,9,tidak
+Q10,rotasi dan mutasi pejabat Polri,D85,Kapolda Jabar janji penegakan hukum adil dan transparan,Semantic,10,tidak
+Q10,rotasi dan mutasi pejabat Polri,D42,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?,Hybrid (RRF),6,ya
+Q10,rotasi dan mutasi pejabat Polri,D84,"Perkuat pelayanan, Polri resmikan posko Polisi Bersama Masyarakat",Hybrid (RRF),7,ya
+Q10,rotasi dan mutasi pejabat Polri,D109,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan,Hybrid (RRF),8,ya
+Q10,rotasi dan mutasi pejabat Polri,D223,"Membaca transformasi Polri dalam visi ""Polisi Bersama Masyarakat""",Hybrid (RRF),9,tidak
+Q10,rotasi dan mutasi pejabat Polri,D24,"SIM palsu marak beredar, kenali ciri-ciri dan cara mengeceknya",Hybrid (RRF),10,tidak
+Q11,prajurit TNI terlibat judi online,D41,436 prajurit TNI AU resmi jadi pasukan Korpasgat,Semantic,5,ya
+Q11,prajurit TNI terlibat judi online,D46,"Tempuh lintas medan 350 km, 752 prajurit sandang baret ungu",Semantic,6,ya
+Q11,prajurit TNI terlibat judi online,D126,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur,Semantic,7,ya
+Q11,prajurit TNI terlibat judi online,D45,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM,Semantic,8,ya
+Q11,prajurit TNI terlibat judi online,D224,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim,Semantic,9,tidak
+Q11,prajurit TNI terlibat judi online,D53,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah,Semantic,10,ya
+Q11,prajurit TNI terlibat judi online,D45,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM,Hybrid (RRF),5,ya
+Q11,prajurit TNI terlibat judi online,D41,436 prajurit TNI AU resmi jadi pasukan Korpasgat,Hybrid (RRF),6,ya
+Q11,prajurit TNI terlibat judi online,D46,"Tempuh lintas medan 350 km, 752 prajurit sandang baret ungu",Hybrid (RRF),7,ya
+Q11,prajurit TNI terlibat judi online,D53,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah,Hybrid (RRF),8,ya
+Q11,prajurit TNI terlibat judi online,D126,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur,Hybrid (RRF),9,ya
+Q11,prajurit TNI terlibat judi online,D227,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak,Hybrid (RRF),10,ya
+Q13,sabu,D195,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan,Semantic,2,ya
+Q13,sabu,D233,"Cegah kecurangan antrean haji, pemerintah perkuat verifikasi data",Semantic,3,tidak
+Q13,sabu,D91,"KSAU rombak jajaran pejabat, empat posisi asisten berganti",Semantic,5,tidak
+Q13,sabu,D42,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?,Semantic,6,tidak
+Q13,sabu,D18,"Mengenal Sayuti Melik, sosok di balik pengetik teks Proklamasi",Semantic,7,tidak
+Q13,sabu,D230,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik,Semantic,8,tidak
+Q13,sabu,D82,DPRD Situbondo pertimbangkan tes urine jadi kegiatan rutin,Semantic,9,tidak
+Q13,sabu,D265,Wamenlu Anis Matta perkuat kemitraan strategis Indonesia-Bangladesh,Semantic,10,tidak
+Q13,sabu,D195,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan,Hybrid (RRF),1,ya
+Q13,sabu,D174,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University",Hybrid (RRF),6,ya
+Q13,sabu,D22,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru,Hybrid (RRF),7,ya
+Q14,nusakambangan,D16,Formasi 17-8-45 Paskibraka: Sejarah dan makna di baliknya,Semantic,4,tidak
+Q14,nusakambangan,D218,"Hukum sepekan, MK soal ijazah Gibran hingga Satgas PKH serahkan uang",Semantic,6,tidak
+Q14,nusakambangan,D212,"Dari RS Haji hingga Nias, Bobby bawa lima prioritas ke Bappenas",Semantic,7,tidak
+Q14,nusakambangan,D76,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla,Semantic,8,tidak
+Q14,nusakambangan,D289,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel,Semantic,9,tidak
+Q14,nusakambangan,D260,Menhan tekankan kesiapan tempur prajurit di Perbatasan Kalbar,Semantic,10,tidak
+Q14,nusakambangan,D16,Formasi 17-8-45 Paskibraka: Sejarah dan makna di baliknya,Hybrid (RRF),6,tidak
+Q14,nusakambangan,D218,"Hukum sepekan, MK soal ijazah Gibran hingga Satgas PKH serahkan uang",Hybrid (RRF),7,tidak
+Q14,nusakambangan,D212,"Dari RS Haji hingga Nias, Bobby bawa lima prioritas ke Bappenas",Hybrid (RRF),8,tidak
+Q14,nusakambangan,D76,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla,Hybrid (RRF),9,tidak
+Q14,nusakambangan,D289,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel,Hybrid (RRF),10,tidak
+Q15,ganja,D172,GANNAS: Penguatan rehabilitasi SAE cegah pengulangan pidana narkoba,Semantic,4,tidak
+Q15,ganja,D146,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang,Semantic,5,tidak
+Q15,ganja,D246,Legislator dorong Polri tindak polisi gadungan catut nama polres-BNN,Semantic,7,tidak
+Q15,ganja,D199,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih",Semantic,8,tidak
+Q15,ganja,D190,"Polisi usut jaringan penyelundupan 3,6 kg kokain cair di Bali",Semantic,9,tidak
+Q15,ganja,D75,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah",Semantic,10,tidak
+Q15,ganja,D172,GANNAS: Penguatan rehabilitasi SAE cegah pengulangan pidana narkoba,Hybrid (RRF),5,tidak
+Q15,ganja,D146,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang,Hybrid (RRF),6,tidak
+Q15,ganja,D246,Legislator dorong Polri tindak polisi gadungan catut nama polres-BNN,Hybrid (RRF),7,tidak
+Q15,ganja,D199,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih",Hybrid (RRF),8,tidak
+Q15,ganja,D190,"Polisi usut jaringan penyelundupan 3,6 kg kokain cair di Bali",Hybrid (RRF),9,tidak
+Q15,ganja,D75,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah",Hybrid (RRF),10,tidak

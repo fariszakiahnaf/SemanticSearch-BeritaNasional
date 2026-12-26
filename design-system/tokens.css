@@ -1,0 +1,39 @@
+/* Design Tokens — Semantic Library (Quiet Editorial Study / Dark Mode Calibrated) */
+
+:root {
+  /* Obsidian Surfaces */
+  --bg-canvas: #0b0a09;
+  --bg-stage: #0d0b0a;
+  --bg-elevated: #141210;
+  --bg-elevated-2: #1c1916;
+  --bg-glass: rgba(12, 12, 14, 0.72);
+  --bg-rug: #242327;
+  --bg-walnut: #2e241b;
+
+  /* Warm Ivory Ink Scale */
+  --ink-rgb: 241, 236, 226;
+  --fg-primary: #f1ece2;
+  --fg-body: rgba(241, 236, 226, 0.88);
+  --fg-secondary: rgba(241, 236, 226, 0.74);
+  --fg-muted: rgba(241, 236, 226, 0.56);
+  --fg-on-light: #161412;
+
+  /* Architectural Accents */
+  --accent-brass: #c2a25e;
+  --accent-ochre: #a98a5a;
+  --accent-parchment: #c9b68f;
+  --accent-lamp: #ffc994;
+  --accent-dado: #3d4a47;
+
+  /* Research Method Dark-Calibrated Palette (WCAG AA >= 4.5:1 on #141210) */
+  --method-tfidf: #a8b3be;
+  --method-bm25: #c9b68f;
+  --method-semantic: #6da3ff;
+  --method-hybrid: #f09a49;
+
+  /* Borders & Motion */
+  --border-hairline: rgba(241, 236, 226, 0.14);
+  --border-tether: rgba(241, 236, 226, 0.58);
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

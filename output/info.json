@@ -1,0 +1,36 @@
+{
+  "versi": {
+    "python": "3.13.18",
+    "sentence-transformers": "5.7.0",
+    "transformers": "5.24.1",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "Sastrawi": "1.0.1",
+    "matplotlib": "3.10.0",
+    "perangkat": "cpu"
+  },
+  "model": {
+    "model": "intfloat/multilingual-e5-small",
+    "dimensi": 384,
+    "batas_token": 512,
+    "rata2_token_dokumen": 570.8,
+    "dokumen_terpotong": 170,
+    "parameter_juta": 117.7,
+    "waktu_embedding_dokumen_detik": 168.9,
+    "perangkat": "cpu"
+  },
+  "model_2": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "k1": 1.2,
+  "b": 0.75,
+  "k_rrf": 60,
+  "n_dokumen": 300,
+  "kosakata": 6389,
+  "avgdl": 268.6933333333333,
+  "n_paragraf": 4206,
+  "contoh": [
+    "Q13",
+    "P3",
+    "P7"
+  ]
+}

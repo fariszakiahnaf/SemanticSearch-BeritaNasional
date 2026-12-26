@@ -1,0 +1,7 @@
+set,pasangan,menang,seri,kalah
+A,Semantic vs BM25,0,8,7
+A,Hybrid (RRF) vs BM25,0,11,4
+A,Hybrid (RRF) vs Semantic,7,8,0
+B,Semantic vs BM25,5,1,5
+B,Hybrid (RRF) vs BM25,6,0,5
+B,Hybrid (RRF) vs Semantic,6,2,3

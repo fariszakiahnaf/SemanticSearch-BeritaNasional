@@ -1,0 +1,1019 @@
+metode,query_id,peringkat,doc_id,skor,relevan,judul
+TF-IDF,Q1,1,D122,0.26888371961517377,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+TF-IDF,Q1,2,D289,0.24952540545819157,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+TF-IDF,Q1,3,D59,0.24136561170796447,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+TF-IDF,Q1,4,D105,0.2371339251206872,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+TF-IDF,Q1,5,D108,0.22701346885487284,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+TF-IDF,Q1,6,D58,0.22354391210848237,True,Anggota DPR minta status karhutla bencana nasional sebab sudah 3 bulan
+TF-IDF,Q1,7,D44,0.22059905306345914,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+TF-IDF,Q1,8,D77,0.2192521346692126,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+TF-IDF,Q1,9,D106,0.21755497621282896,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+TF-IDF,Q1,10,D97,0.21124959737748533,True,Pemkab Kapuas kembali perpanjang status darurat karhutla
+TF-IDF,Q2,1,D152,0.3943956177595235,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+TF-IDF,Q2,2,D148,0.3199502346878277,True,"Prabowo antar kepulangan el-Sisi, tunjukkan persahabatan RI-Mesir"
+TF-IDF,Q2,3,D149,0.285107072397902,True,"El-Sisi apresiasi sambutan hangat RI, dorong kerja sama konkret"
+TF-IDF,Q2,4,D134,0.2757833315121125,True,"Politik kemarin, pertemuan Prabowo dengan el-Sisi hingga penanganan karhutla"
+TF-IDF,Q2,5,D176,0.2743005363872476,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+TF-IDF,Q2,6,D150,0.26182804150252836,True,Prabowo tegaskan Indonesia dukung Mesir amankan hak air di Sungai Nil
+TF-IDF,Q2,7,D160,0.25972259971510236,True,Prabowo nilai kunjungan el-Sisi tonggak penguatan kemitraan RI-Mesir
+TF-IDF,Q2,8,D157,0.24563248044867136,True,Prabowo-el-Sisi dorong EPA dan sambut pembentukan dana investasi
+TF-IDF,Q2,9,D159,0.2448076054491488,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+TF-IDF,Q2,10,D180,0.23527726954040085,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+TF-IDF,Q3,1,D251,0.2913520059846477,True,Kemkomdigi tekankan pentingnya pelindungan hak cipta karya jurnalistik
+TF-IDF,Q3,2,D245,0.2911363487846607,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+TF-IDF,Q3,3,D230,0.28228842432062334,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+TF-IDF,Q3,4,D247,0.2718295730639058,True,Menteri Hukum: Karya jurnalistik masuk hak cipta peroleh royalti
+TF-IDF,Q3,5,D250,0.2701464628787132,True,Menkum: Perkembangan teknologi harus seiring pelindungan karya pers
+TF-IDF,Q3,6,D221,0.25925145917685866,True,Forum jurnalis ASEAN serukan pelindungan karya jurnalistik era digital
+TF-IDF,Q3,7,D226,0.2573613170330601,True,ANTARA apresiasi pemerintah perjuangkan hak cipta karya jurnalistik
+TF-IDF,Q3,8,D256,0.2554285423862181,True,Kemenkum: Pelindungan karya jurnalistik butuh kolaborasi lintas negara
+TF-IDF,Q3,9,D254,0.2447895135247155,True,Forum ASEAN bahas pelindungan karya jurnalistik pada era digital
+TF-IDF,Q3,10,D248,0.2317872934200308,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+TF-IDF,Q4,1,D288,0.24417634199738117,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+TF-IDF,Q4,2,D274,0.22181775583526595,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+TF-IDF,Q4,3,D276,0.2053810618366122,True,Imipas asesmen 40 ribu napi ikuti program atasi over kapasitas
+TF-IDF,Q4,4,D293,0.20188466093934612,True,Pemerintah percepat revisi UU Narkotika atasi over kapasitas lapas
+TF-IDF,Q4,5,D296,0.1854800570032693,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+TF-IDF,Q4,6,D102,0.1220605308451,True,"Sempat terhenti, Lapas Wamena akan hidupkan lagi pendidikan kesetaraan"
+TF-IDF,Q4,7,D272,0.11602545064429684,True,Yusril manfaatkan pulau kosong untuk rehabilitasi penyalahguna narkoba
+TF-IDF,Q4,8,D273,0.10299564514038158,True,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+TF-IDF,Q4,9,D279,0.09553368898210673,False,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong
+TF-IDF,Q4,10,D202,0.09365696055352156,True,"Soroti kasus Cibinong-Depok, Rieke desak Perpres tata kelola lapas"
+TF-IDF,Q5,1,D297,0.19290547615212073,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+TF-IDF,Q5,2,D146,0.1800337264745253,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+TF-IDF,Q5,3,D70,0.1630159207770386,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+TF-IDF,Q5,4,D300,0.15151389364964216,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+TF-IDF,Q5,5,D281,0.14001303355594155,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+TF-IDF,Q5,6,D173,0.13900878558749677,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+TF-IDF,Q5,7,D135,0.1314699388044007,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+TF-IDF,Q5,8,D73,0.12922609282457567,True,Penggerebekan narkoba di Kayumalue diwarnai perlawanan warga
+TF-IDF,Q5,9,D195,0.12470949058461847,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+TF-IDF,Q5,10,D198,0.11821385925118763,True,Polrestabes Makassar perketat pintu masuk narkoba di Sulsel
+TF-IDF,Q6,1,D163,0.1936067003628643,True,KPK panggil eks Direktur Keuangan Bank BJB sebagai saksi kasus iklan
+TF-IDF,Q6,2,D147,0.19037485299151743,True,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+TF-IDF,Q6,3,D72,0.1830382458678224,True,KPK panggil ulang eks Direktur Keuangan BJB terkait kasus iklan
+TF-IDF,Q6,4,D142,0.1753475024858442,True,KPK dalami peran mantan Kepala KPP Madya Banjarmasin terkait restitusi
+TF-IDF,Q6,5,D166,0.16864796041581523,True,KPK panggil Sekda Sukoharjo pada kasus Etik Suryani
+TF-IDF,Q6,6,D168,0.16289062816158129,True,KPK panggil Wakil Ketua DPRD Pemalang pada kasus Anom Widiyantoro
+TF-IDF,Q6,7,D140,0.14611255530138934,False,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi"
+TF-IDF,Q6,8,D279,0.13101705489931836,False,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong
+TF-IDF,Q6,9,D75,0.13018342163091226,True,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+TF-IDF,Q6,10,D271,0.12853012501559286,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+TF-IDF,Q7,1,D257,0.3292087166267221,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+TF-IDF,Q7,2,D237,0.2640523720074954,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+TF-IDF,Q7,3,D45,0.25756248309489477,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+TF-IDF,Q7,4,D206,0.23279116186819496,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+TF-IDF,Q7,5,D8,0.12845482247359355,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+TF-IDF,Q7,6,D53,0.07070054480441278,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+TF-IDF,Q7,7,D12,0.060733709680303255,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+TF-IDF,Q7,8,D88,0.060065324507244035,False,"Dua warga diserang di Yahukimo, satu tewas dan seorang ASN terluka"
+TF-IDF,Q7,9,D52,0.05925224558061471,False,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+TF-IDF,Q7,10,D43,0.05495331123460352,False,Pangkormar dan KSAL bahas pembentukan Batalyon Sniper
+TF-IDF,Q8,1,D242,0.2896187771978884,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+TF-IDF,Q8,2,D267,0.21985112517611907,True,DPR pastikan harmonisasi aturan 3 kementerian usai Perpres Ojol terbit
+TF-IDF,Q8,3,D207,0.20011142517331706,True,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+TF-IDF,Q8,4,D181,0.17899480268537427,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+TF-IDF,Q8,5,D262,0.165026570581077,True,"Terpopuler, Perpres perlindungan ojol terbit hingga rapat RUU Pemilu"
+TF-IDF,Q8,6,D264,0.13024734401246846,True,"Politik kemarin, proyek hilirisasi hingga perpres perlindungan ojol"
+TF-IDF,Q8,7,D36,0.09634893532724578,False,Profil Laras Faizati
+TF-IDF,Q8,8,D34,0.08235121474665218,False,Cara membuat SIM digital resmi dengan mudah dan cepat
+TF-IDF,Q8,9,D239,0.08192686788214462,False,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+TF-IDF,Q8,10,D241,0.07860843643314092,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+TF-IDF,Q9,1,D165,0.39413861724167915,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+TF-IDF,Q9,2,D169,0.3621522671643838,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+TF-IDF,Q9,3,D224,0.3466456614885759,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+TF-IDF,Q9,4,D145,0.25734389301135707,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+TF-IDF,Q9,5,D29,0.06998422495592851,False,Kronologi perempuan ditendang saat antre makanan di Senayan City
+TF-IDF,Q9,6,D141,0.06215318913466085,False,Nyumarno: Luka terbukti tidak sama dengan pelaku terbukti
+TF-IDF,Q9,7,D147,0.05487451526796357,False,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+TF-IDF,Q9,8,D140,0.05080706906687583,False,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi"
+TF-IDF,Q9,9,D270,0.048571740625976356,False,Puan bicara tatanan global yang adil di sidang parlemen dunia
+TF-IDF,Q9,10,D133,0.04770684199713715,False,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+TF-IDF,Q10,1,D133,0.27792871349666504,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+TF-IDF,Q10,2,D125,0.19383676352479356,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+TF-IDF,Q10,3,D200,0.16483664076811477,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+TF-IDF,Q10,4,D174,0.12791574397748073,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+TF-IDF,Q10,5,D144,0.12672600721384528,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+TF-IDF,Q10,6,D42,0.12618972701421882,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+TF-IDF,Q10,7,D105,0.1072403603764662,False,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+TF-IDF,Q10,8,D109,0.09480402547579082,False,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+TF-IDF,Q10,9,D22,0.0776182088580083,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+TF-IDF,Q10,10,D106,0.06818878045972751,False,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+TF-IDF,Q11,1,D239,0.2937158832830288,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+TF-IDF,Q11,2,D241,0.27014181590079395,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+TF-IDF,Q11,3,D271,0.20988094664435078,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+TF-IDF,Q11,4,D181,0.17973212813010447,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+TF-IDF,Q11,5,D227,0.12317062195253571,False,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak
+TF-IDF,Q11,6,D126,0.09383350334090725,False,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur
+TF-IDF,Q11,7,D207,0.09322246346466119,False,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+TF-IDF,Q11,8,D105,0.09084727779385807,False,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+TF-IDF,Q11,9,D53,0.08702640956113714,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+TF-IDF,Q11,10,D41,0.08677248783468795,False,436 prajurit TNI AU resmi jadi pasukan Korpasgat
+TF-IDF,Q12,1,D122,0.26599158084327096,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+TF-IDF,Q12,2,D289,0.24651598103437405,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+TF-IDF,Q12,3,D59,0.23833000107057178,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+TF-IDF,Q12,4,D105,0.2290161545850128,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+TF-IDF,Q12,5,D58,0.22365127121026515,True,Anggota DPR minta status karhutla bencana nasional sebab sudah 3 bulan
+TF-IDF,Q12,6,D108,0.22280115518001667,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+TF-IDF,Q12,7,D77,0.21313055561284328,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+TF-IDF,Q12,8,D44,0.2129588427384551,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+TF-IDF,Q12,9,D106,0.21003456623156086,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+TF-IDF,Q12,10,D97,0.20650636670667363,True,Pemkab Kapuas kembali perpanjang status darurat karhutla
+TF-IDF,Q13,1,D195,0.14087835850601102,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+TF-IDF,Q13,2,D300,0.11858045143334596,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+TF-IDF,Q13,3,D135,0.1182272405824551,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+TF-IDF,Q13,4,D146,0.1146086356457939,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+TF-IDF,Q13,5,D117,0.10861537690687044,True,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+TF-IDF,Q13,6,D197,0.09991439569377382,True,"Satgas Pamtas gagalkan penyelundupan 5,2 kilogram sabu"
+TF-IDF,Q13,7,D297,0.09390375396467207,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+TF-IDF,Q13,8,D173,0.09251351912080766,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+TF-IDF,Q13,9,D70,0.086013461932489,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+TF-IDF,Q13,10,D281,0.08353686422878114,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+TF-IDF,Q14,1,D89,0.1976251492034885,True,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024
+TF-IDF,Q14,2,D138,0.18292966352705653,True,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan
+TF-IDF,Q14,3,D195,0.16363175006333225,True,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+TF-IDF,Q14,4,D174,0.12172837212040552,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+TF-IDF,Q14,5,D288,0.10796896584638586,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+TF-IDF,Q15,1,D299,0.17782861972165817,True,Polrestabes Bandung bongkar budidaya 27 batang ganja di atap rumah
+TF-IDF,Q15,2,D52,0.16313028381084108,True,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+TF-IDF,Q15,3,D135,0.1535658135442932,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+TF-IDF,Q15,4,D115,0.10207421714220699,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+TF-IDF,P1,1,D62,0.24356806400094433,True,"Malaysia angkat isu kabut asap ke ASEAN, akui upaya RI telah maksimal"
+TF-IDF,P1,2,D105,0.2105883457444284,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+TF-IDF,P1,3,D253,0.19309008611911677,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+TF-IDF,P1,4,D106,0.1802303985216487,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+TF-IDF,P1,5,D59,0.17490771082441298,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+TF-IDF,P1,6,D108,0.1542655222016903,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+TF-IDF,P1,7,D151,0.14756272953799804,True,Cairan asal Brasil jadi opsi baru pemadaman karhutla
+TF-IDF,P1,8,D289,0.14246025613822538,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+TF-IDF,P1,9,D109,0.13396565198207375,True,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+TF-IDF,P1,10,D112,0.12938612291866028,True,"Rapat karhutla, Prabowo perintahkan pemadaman fokus ke Tanjung Puting"
+TF-IDF,P2,1,D155,0.15537388895660165,True,"RI-Mesir perkuat kerja sama pendidikan, tambah beasiswa mahasiswa RI"
+TF-IDF,P2,2,D180,0.08976144358850294,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+TF-IDF,P2,3,D159,0.07465358524220476,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+TF-IDF,P2,4,D176,0.06885016829716663,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+TF-IDF,P2,5,D182,0.06635825759265125,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+TF-IDF,P2,6,D178,0.057647180331657,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+TF-IDF,P2,7,D184,0.05509642099153804,True,Presiden Mesir tiba di Jakarta untuk bertemu Prabowo Minggu
+TF-IDF,P2,8,D165,0.01918164182076736,False,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+TF-IDF,P2,9,D152,0.01800773546971002,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+TF-IDF,P2,10,D236,0.01526739804340876,False,Komisi III DPR ajak kader HMI mampu hadapi tantangan di masa depan
+TF-IDF,P3,1,D230,0.11069097910389188,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+TF-IDF,P3,2,D294,0.10749340449144011,False,Akademisi: Sertifikat elektronik perlu ditopang kepastian hukum
+TF-IDF,P3,3,D245,0.10094059055900372,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+TF-IDF,P3,4,D98,0.07855813023531151,False,Bupati Rejang Lebong dituntut 5 tahun dan pencabutan hak politik
+TF-IDF,P3,5,D248,0.07137935191839233,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+TF-IDF,P3,6,D258,0.07028486885190184,False,Anggota DPR minta pemerintah tetapkan batas pakai galon guna ulang
+TF-IDF,P3,7,D69,0.06588317531341943,False,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo
+TF-IDF,P3,8,D228,0.06457965084654411,True,Menkum: Karya jurnalis miliki hak ekonomi jika masuk rezim hak cipta
+TF-IDF,P3,9,D107,0.060840072509781344,False,Pemuda Masjid Dunia dukung Prabowo soal deeskalasi Timur Tengah
+TF-IDF,P3,10,D265,0.05543373428745184,False,Wamenlu Anis Matta perkuat kemitraan strategis Indonesia-Bangladesh
+TF-IDF,P4,1,D288,0.10878837906785874,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+TF-IDF,P4,2,D130,0.07946731075427495,False,Puan minta pemerintah optimalkan penanganan darurat banjir di Padang
+TF-IDF,P4,3,D267,0.0755315872688174,False,DPR pastikan harmonisasi aturan 3 kementerian usai Perpres Ojol terbit
+TF-IDF,P4,4,D59,0.07110626744263418,False,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+TF-IDF,P4,5,D112,0.07095339763186168,False,"Rapat karhutla, Prabowo perintahkan pemadaman fokus ke Tanjung Puting"
+TF-IDF,P4,6,D296,0.07059669593614742,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+TF-IDF,P4,7,D119,0.06087077525114801,False,Eks Kadis Samosir dituntut 4 tahun terkait bantuan korban bencana
+TF-IDF,P4,8,D13,0.05301799673774124,False,"Spesifikasi KRI Gajah Mada, kapal induk baru TNI AL dari Italia"
+TF-IDF,P4,9,D109,0.04733168163804484,False,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+TF-IDF,P4,10,D54,0.04641890295059504,False,Gerindra kritik rapor Celios soal dua tahun Prabowo-Gibran
+TF-IDF,P5,1,D281,0.13407246167748998,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+TF-IDF,P5,2,D115,0.11628879046043283,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+TF-IDF,P5,3,D70,0.09561318006275282,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+TF-IDF,P5,4,D198,0.08326335686528892,True,Polrestabes Makassar perketat pintu masuk narkoba di Sulsel
+TF-IDF,P5,5,D297,0.06515616502385636,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+TF-IDF,P5,6,D173,0.06419153510136334,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+TF-IDF,P5,7,D154,0.05982487440794397,False,Prabowo-El-Sisi anjurkan deeskalasi konflik di Timur Tengah
+TF-IDF,P5,8,D117,0.04435863386614942,True,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+TF-IDF,P5,9,D172,0.04399960098197124,False,GANNAS: Penguatan rehabilitasi SAE cegah pengulangan pidana narkoba
+TF-IDF,P5,10,D158,0.03520099308256307,False,RI-Mesir sepakat perkuat kerja sama berantas penangkapan ikan ilegal
+TF-IDF,P6,1,D145,0.1936270602050252,False,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+TF-IDF,P6,2,D169,0.12614940664636604,False,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+TF-IDF,P6,3,D224,0.1223103897362708,False,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+TF-IDF,P6,4,D98,0.11007006831242794,False,Bupati Rejang Lebong dituntut 5 tahun dan pencabutan hak politik
+TF-IDF,P6,5,D3,0.06774756089031254,False,Apa itu Ombudsman dan apa saja tugasnya?
+TF-IDF,P6,6,D193,0.05775610868711854,False,Dugaan perundungan Telkom University menanti laporan resmi korban
+TF-IDF,P6,7,D70,0.04420531397811783,False,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+TF-IDF,P6,8,D82,0.042433052087277635,False,DPRD Situbondo pertimbangkan tes urine jadi kegiatan rutin
+TF-IDF,P6,9,D174,0.042267450337938946,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+TF-IDF,P6,10,D140,0.04169147877399803,False,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi"
+TF-IDF,P7,1,D257,0.16692912747503347,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+TF-IDF,P7,2,D45,0.13040824506918022,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+TF-IDF,P7,3,D260,0.09255216675228292,False,Menhan tekankan kesiapan tempur prajurit di Perbatasan Kalbar
+TF-IDF,P7,4,D12,0.08734638248521681,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+TF-IDF,P7,5,D237,0.08238309577857353,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+TF-IDF,P7,6,D73,0.08013047564436353,False,Penggerebekan narkoba di Kayumalue diwarnai perlawanan warga
+TF-IDF,P7,7,D241,0.0765161811424823,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+TF-IDF,P7,8,D206,0.07456163361288147,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+TF-IDF,P7,9,D148,0.06381705828925882,False,"Prabowo antar kepulangan el-Sisi, tunjukkan persahabatan RI-Mesir"
+TF-IDF,P7,10,D85,0.058784274341642566,False,Kapolda Jabar janji penegakan hukum adil dan transparan
+TF-IDF,P8,1,D242,0.17420477294313289,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+TF-IDF,P8,2,D34,0.15848050670650896,False,Cara membuat SIM digital resmi dengan mudah dan cepat
+TF-IDF,P8,3,D14,0.11498518073364382,False,Apa itu IKD dan cara buatnya? Cek fungsi KTP digital resmi
+TF-IDF,P8,4,D207,0.10974087055072501,True,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+TF-IDF,P8,5,D68,0.09341925086920168,False,Bank Jakarta perkuat kerja sama strategis dengan BUMD dan BUMN
+TF-IDF,P8,6,D219,0.0767327468026674,False,Menkum lanjutkan digitalisasi menyeluruh layanan kepegawaian pada 2027
+TF-IDF,P8,7,D131,0.07522241750279743,False,Komisi X DPR: Dua tahun pemerintahan Prabowo serius benahi pendidikan
+TF-IDF,P8,8,D262,0.07434535013791611,True,"Terpopuler, Perpres perlindungan ojol terbit hingga rapat RUU Pemilu"
+TF-IDF,P8,9,D95,0.0677447617039261,False,Ketua DPRD Jatim ingatkan APBD harus berdampak bagi rakyat
+TF-IDF,P8,10,D8,0.06756151796586571,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+TF-IDF,P9,1,D183,0.13831814987171578,False,Anggota DPR: Keselamatan warga prioritas penanganan banjir di Padang
+TF-IDF,P9,2,D224,0.09359233493851937,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+TF-IDF,P9,3,D165,0.09328607969394875,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+TF-IDF,P9,4,D169,0.08720215514657159,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+TF-IDF,P9,5,D145,0.07921242492584671,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+TF-IDF,P9,6,D150,0.07155026884782614,False,Prabowo tegaskan Indonesia dukung Mesir amankan hak air di Sungai Nil
+TF-IDF,P9,7,D162,0.053575429090179524,False,Polisi tetapkan tersangka kasus pembubaran ibadah di GKPI Tangerang
+TF-IDF,P9,8,D86,0.04627044887432367,False,Bupati Syamsul Auliya minta maaf karena rusak citra Kabupaten Cilacap
+TF-IDF,P9,9,D134,0.0448030094773116,False,"Politik kemarin, pertemuan Prabowo dengan el-Sisi hingga penanganan karhutla"
+TF-IDF,P9,10,D71,0.04449954971881514,False,Hakim MNH disanksi nonpalu 1 tahun karena menikah siri tanpa izin
+TF-IDF,P10,1,D200,0.17390003041738739,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+TF-IDF,P10,2,D125,0.1690457427334364,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+TF-IDF,P10,3,D133,0.16857944111730733,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+TF-IDF,P10,4,D42,0.14956491123443696,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+TF-IDF,P10,5,D174,0.13524284810509793,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+TF-IDF,P10,6,D22,0.10991559714301308,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+TF-IDF,P10,7,D239,0.10384317877608575,False,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+TF-IDF,P10,8,D10,0.0798063897519893,False,Susunan terbaru Kabinet Prabowo-Gibran usai Menkeu diganti
+TF-IDF,P10,9,D144,0.07319718075942026,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+TF-IDF,P10,10,D21,0.06506215585258923,False,"Daftar 26 kapolri dari masa ke masa, terbaru Suyudi Ario Seto"
+TF-IDF,P11,1,D241,0.15658372115162286,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+TF-IDF,P11,2,D69,0.13024387989606173,False,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo
+TF-IDF,P11,3,D202,0.08023321921485217,False,"Soroti kasus Cibinong-Depok, Rieke desak Perpres tata kelola lapas"
+TF-IDF,P11,4,D181,0.06649044384053175,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+TF-IDF,P11,5,D55,0.06278153804530241,False,Zulhas tunjuk Mendag Budi Santoso pimpin PAN NTB
+TF-IDF,P11,6,D239,0.06260836218365391,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+TF-IDF,P11,7,D284,0.0558255113889799,False,Sjafrie nilai BUMN dan swasta bisa perkuat negara lewat komcad
+TF-IDF,P11,8,D272,0.055569066851178184,False,Yusril manfaatkan pulau kosong untuk rehabilitasi penyalahguna narkoba
+TF-IDF,P11,9,D126,0.05518474412886514,False,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur
+TF-IDF,P11,10,D271,0.054215286571485936,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+BM25,Q1,1,D44,14.910749567971134,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+BM25,Q1,2,D77,14.702444801380329,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+BM25,Q1,3,D97,14.629746596388753,True,Pemkab Kapuas kembali perpanjang status darurat karhutla
+BM25,Q1,4,D253,14.603720450804119,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+BM25,Q1,5,D100,14.591859874879963,True,KPH Ketapang Utara: Areal terbakar di perusahaan capai 1.000 hektare
+BM25,Q1,6,D122,14.552397191852005,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+BM25,Q1,7,D105,14.490166611439196,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+BM25,Q1,8,D106,14.474767107771221,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+BM25,Q1,9,D59,14.438061313648507,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+BM25,Q1,10,D108,14.347019793554328,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+BM25,Q2,1,D152,21.153827230552302,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+BM25,Q2,2,D148,21.12151102714196,True,"Prabowo antar kepulangan el-Sisi, tunjukkan persahabatan RI-Mesir"
+BM25,Q2,3,D176,20.58538211462218,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+BM25,Q2,4,D180,20.258518023728563,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+BM25,Q2,5,D178,19.98140010000329,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+BM25,Q2,6,D182,19.87061915921499,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+BM25,Q2,7,D160,19.587302306805228,True,Prabowo nilai kunjungan el-Sisi tonggak penguatan kemitraan RI-Mesir
+BM25,Q2,8,D149,18.901670038713064,True,"El-Sisi apresiasi sambutan hangat RI, dorong kerja sama konkret"
+BM25,Q2,9,D159,18.85292857817575,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+BM25,Q2,10,D134,18.60248708958182,True,"Politik kemarin, pertemuan Prabowo dengan el-Sisi hingga penanganan karhutla"
+BM25,Q3,1,D251,22.403980041161724,True,Kemkomdigi tekankan pentingnya pelindungan hak cipta karya jurnalistik
+BM25,Q3,2,D250,22.128340921187675,True,Menkum: Perkembangan teknologi harus seiring pelindungan karya pers
+BM25,Q3,3,D254,21.903480546775704,True,Forum ASEAN bahas pelindungan karya jurnalistik pada era digital
+BM25,Q3,4,D248,21.797399290599152,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+BM25,Q3,5,D256,21.32956395710303,True,Kemenkum: Pelindungan karya jurnalistik butuh kolaborasi lintas negara
+BM25,Q3,6,D221,21.173115800568663,True,Forum jurnalis ASEAN serukan pelindungan karya jurnalistik era digital
+BM25,Q3,7,D245,21.07625203589668,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+BM25,Q3,8,D247,20.89003457325056,True,Menteri Hukum: Karya jurnalistik masuk hak cipta peroleh royalti
+BM25,Q3,9,D230,20.71082129151921,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+BM25,Q3,10,D226,20.63573938387953,True,ANTARA apresiasi pemerintah perjuangkan hak cipta karya jurnalistik
+BM25,Q4,1,D288,16.66111412245448,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+BM25,Q4,2,D276,15.528219809867181,True,Imipas asesmen 40 ribu napi ikuti program atasi over kapasitas
+BM25,Q4,3,D274,14.41021611249533,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+BM25,Q4,4,D296,14.118170920239134,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+BM25,Q4,5,D293,13.429268695663186,True,Pemerintah percepat revisi UU Narkotika atasi over kapasitas lapas
+BM25,Q4,6,D102,8.898172803264686,True,"Sempat terhenti, Lapas Wamena akan hidupkan lagi pendidikan kesetaraan"
+BM25,Q4,7,D273,8.251003880406476,True,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+BM25,Q4,8,D272,8.242924049541124,True,Yusril manfaatkan pulau kosong untuk rehabilitasi penyalahguna narkoba
+BM25,Q4,9,D279,7.59650859190195,False,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong
+BM25,Q4,10,D202,7.512033733971354,True,"Soroti kasus Cibinong-Depok, Rieke desak Perpres tata kelola lapas"
+BM25,Q5,1,D297,13.968765459646223,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+BM25,Q5,2,D300,13.38504741069605,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+BM25,Q5,3,D146,13.28163429987251,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+BM25,Q5,4,D173,12.220098342560323,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+BM25,Q5,5,D70,11.760190223825381,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+BM25,Q5,6,D135,11.606176306251648,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+BM25,Q5,7,D281,11.401807412625805,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+BM25,Q5,8,D73,11.145035478543562,True,Penggerebekan narkoba di Kayumalue diwarnai perlawanan warga
+BM25,Q5,9,D198,11.0339238984042,True,Polrestabes Makassar perketat pintu masuk narkoba di Sulsel
+BM25,Q5,10,D195,9.114722255817464,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+BM25,Q6,1,D163,18.885974541640213,True,KPK panggil eks Direktur Keuangan Bank BJB sebagai saksi kasus iklan
+BM25,Q6,2,D72,18.37451577696043,True,KPK panggil ulang eks Direktur Keuangan BJB terkait kasus iklan
+BM25,Q6,3,D147,17.56813728981812,True,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+BM25,Q6,4,D142,17.503136611219368,True,KPK dalami peran mantan Kepala KPP Madya Banjarmasin terkait restitusi
+BM25,Q6,5,D166,16.50756965077478,True,KPK panggil Sekda Sukoharjo pada kasus Etik Suryani
+BM25,Q6,6,D168,15.923009817403107,True,KPK panggil Wakil Ketua DPRD Pemalang pada kasus Anom Widiyantoro
+BM25,Q6,7,D75,14.869421136853568,True,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+BM25,Q6,8,D74,13.306521254315385,True,KPK ungkap identitas delapan tersangka pengembangan kasus jalan Sumut
+BM25,Q6,9,D271,13.294567000879713,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+BM25,Q6,10,D279,12.114724776564143,False,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong
+BM25,Q7,1,D257,27.933048034342953,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+BM25,Q7,2,D45,26.340952895041255,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+BM25,Q7,3,D237,25.06682467527619,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+BM25,Q7,4,D206,24.501577475755035,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+BM25,Q7,5,D8,14.349526506055232,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+BM25,Q7,6,D52,8.42427731712738,False,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+BM25,Q7,7,D53,8.347585563392723,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+BM25,Q7,8,D43,7.290183687343072,False,Pangkormar dan KSAL bahas pembentukan Batalyon Sniper
+BM25,Q7,9,D12,7.2182051178762725,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+BM25,Q7,10,D13,6.744623598509643,False,"Spesifikasi KRI Gajah Mada, kapal induk baru TNI AL dari Italia"
+BM25,Q8,1,D242,20.693480546730672,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+BM25,Q8,2,D207,18.826563698932162,True,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+BM25,Q8,3,D267,16.75096572269696,True,DPR pastikan harmonisasi aturan 3 kementerian usai Perpres Ojol terbit
+BM25,Q8,4,D181,14.587534034519695,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+BM25,Q8,5,D262,14.309268821410889,True,"Terpopuler, Perpres perlindungan ojol terbit hingga rapat RUU Pemilu"
+BM25,Q8,6,D264,12.815851407099299,True,"Politik kemarin, proyek hilirisasi hingga perpres perlindungan ojol"
+BM25,Q8,7,D36,8.754353382680744,False,Profil Laras Faizati
+BM25,Q8,8,D227,7.3247824925407405,False,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak
+BM25,Q8,9,D241,7.01201709424657,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+BM25,Q8,10,D170,6.661346019914538,False,Polres Kudus daftarkan 548 pekerja rentan sebagai peserta JKN-KIS
+BM25,Q9,1,D169,37.000561376201155,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+BM25,Q9,2,D224,34.74272617458576,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+BM25,Q9,3,D165,34.1530972107329,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+BM25,Q9,4,D145,27.22020289618125,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+BM25,Q9,5,D141,9.017374682380737,False,Nyumarno: Luka terbukti tidak sama dengan pelaku terbukti
+BM25,Q9,6,D147,8.575795601252752,False,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+BM25,Q9,7,D29,8.064109793276728,False,Kronologi perempuan ditendang saat antre makanan di Senayan City
+BM25,Q9,8,D270,6.881185977886785,False,Puan bicara tatanan global yang adil di sidang parlemen dunia
+BM25,Q9,9,D54,6.775522709016214,False,Gerindra kritik rapor Celios soal dua tahun Prabowo-Gibran
+BM25,Q9,10,D176,6.4397744717791285,False,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+BM25,Q10,1,D133,20.634528664126496,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+BM25,Q10,2,D125,17.376883514627533,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+BM25,Q10,3,D200,14.45180764302697,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+BM25,Q10,4,D174,11.504958250099516,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+BM25,Q10,5,D144,11.388417740394953,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+BM25,Q10,6,D42,9.529182250802467,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+BM25,Q10,7,D22,8.520787935279404,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+BM25,Q10,8,D109,7.8232351684840875,False,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+BM25,Q10,9,D105,7.210784874175168,False,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+BM25,Q10,10,D21,6.734094635013683,False,"Daftar 26 kapolri dari masa ke masa, terbaru Suyudi Ario Seto"
+BM25,Q11,1,D241,21.7706303931057,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+BM25,Q11,2,D271,21.490079908340153,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+BM25,Q11,3,D239,18.818797896845506,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+BM25,Q11,4,D181,16.079489242487654,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+BM25,Q11,5,D227,11.593793375119922,False,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak
+BM25,Q11,6,D45,9.458304392545205,False,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+BM25,Q11,7,D207,9.378707449366456,False,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+BM25,Q11,8,D209,9.322100876035268,False,Asops: Wirra Jaya Ausindo perkuat kerja sama pertahanan RI-Australia
+BM25,Q11,9,D105,8.932784446664503,False,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+BM25,Q11,10,D41,8.68961442713669,False,436 prajurit TNI AU resmi jadi pasukan Korpasgat
+BM25,Q12,1,D122,12.956252585695397,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+BM25,Q12,2,D59,12.845574817755463,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+BM25,Q12,3,D44,12.835778142105667,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+BM25,Q12,4,D97,12.798491117134152,True,Pemkab Kapuas kembali perpanjang status darurat karhutla
+BM25,Q12,5,D76,12.798093233130736,True,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+BM25,Q12,6,D77,12.76877671946639,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+BM25,Q12,7,D58,12.739252341791584,True,Anggota DPR minta status karhutla bencana nasional sebab sudah 3 bulan
+BM25,Q12,8,D289,12.725001776752851,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+BM25,Q12,9,D253,12.655511506156573,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+BM25,Q12,10,D108,12.641459732063087,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+BM25,Q13,1,D195,5.626338268452859,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+BM25,Q13,2,D300,5.418216676163353,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+BM25,Q13,3,D135,5.403106035830518,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+BM25,Q13,4,D117,5.325513659024437,True,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+BM25,Q13,5,D197,5.215664830876621,True,"Satgas Pamtas gagalkan penyelundupan 5,2 kilogram sabu"
+BM25,Q13,6,D146,4.534326093527762,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+BM25,Q13,7,D173,4.374992953861652,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+BM25,Q13,8,D281,3.4339319426713355,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+BM25,Q13,9,D297,3.381471024550349,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+BM25,Q13,10,D70,3.0927312785974177,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+BM25,Q14,1,D89,7.518760811204332,True,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024
+BM25,Q14,2,D195,6.722013149157764,True,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+BM25,Q14,3,D138,6.554411000987998,True,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan
+BM25,Q14,4,D174,5.495731309243799,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+BM25,Q14,5,D288,4.462262775673827,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+BM25,Q15,1,D299,8.314875625631439,True,Polrestabes Bandung bongkar budidaya 27 batang ganja di atap rumah
+BM25,Q15,2,D52,7.7656432877207004,True,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+BM25,Q15,3,D135,7.041037320727026,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+BM25,Q15,4,D115,4.312642692069092,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+BM25,P1,1,D62,26.735079143026105,True,"Malaysia angkat isu kabut asap ke ASEAN, akui upaya RI telah maksimal"
+BM25,P1,2,D253,22.212052231386888,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+BM25,P1,3,D105,19.813206329314518,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+BM25,P1,4,D106,19.185627502921335,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+BM25,P1,5,D59,15.916510396057696,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+BM25,P1,6,D151,15.824787454430766,True,Cairan asal Brasil jadi opsi baru pemadaman karhutla
+BM25,P1,7,D109,15.349587715065189,True,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+BM25,P1,8,D108,15.302157808385896,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+BM25,P1,9,D112,14.292721233185716,True,"Rapat karhutla, Prabowo perintahkan pemadaman fokus ke Tanjung Puting"
+BM25,P1,10,D44,13.458993091390672,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+BM25,P2,1,D180,8.476438059918912,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+BM25,P2,2,D182,6.846393282261193,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+BM25,P2,3,D178,6.76014876395557,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+BM25,P2,4,D155,6.658145703560824,True,"RI-Mesir perkuat kerja sama pendidikan, tambah beasiswa mahasiswa RI"
+BM25,P2,5,D159,6.144666168620923,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+BM25,P2,6,D176,5.138015191896676,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+BM25,P2,7,D184,4.557894472876032,True,Presiden Mesir tiba di Jakarta untuk bertemu Prabowo Minggu
+BM25,P2,8,D165,3.4405521489740134,False,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+BM25,P2,9,D21,3.3321096295565846,False,"Daftar 26 kapolri dari masa ke masa, terbaru Suyudi Ario Seto"
+BM25,P2,10,D169,3.3003398269389135,False,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+BM25,P3,1,D294,11.24662569343154,False,Akademisi: Sertifikat elektronik perlu ditopang kepastian hukum
+BM25,P3,2,D230,9.437299900381264,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+BM25,P3,3,D245,9.072110883945456,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+BM25,P3,4,D248,8.014964788900471,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+BM25,P3,5,D98,8.001947910112104,False,Bupati Rejang Lebong dituntut 5 tahun dan pencabutan hak politik
+BM25,P3,6,D69,7.451905940731653,False,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo
+BM25,P3,7,D228,7.2084840037635525,True,Menkum: Karya jurnalis miliki hak ekonomi jika masuk rezim hak cipta
+BM25,P3,8,D107,7.107625802218285,False,Pemuda Masjid Dunia dukung Prabowo soal deeskalasi Timur Tengah
+BM25,P3,9,D265,6.221613782513694,False,Wamenlu Anis Matta perkuat kemitraan strategis Indonesia-Bangladesh
+BM25,P3,10,D258,6.118303550165073,False,Anggota DPR minta pemerintah tetapkan batas pakai galon guna ulang
+BM25,P4,1,D288,8.921441380166382,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+BM25,P4,2,D119,7.09500816371412,False,Eks Kadis Samosir dituntut 4 tahun terkait bantuan korban bencana
+BM25,P4,3,D130,6.234161478410341,False,Puan minta pemerintah optimalkan penanganan darurat banjir di Padang
+BM25,P4,4,D13,5.8288066502642,False,"Spesifikasi KRI Gajah Mada, kapal induk baru TNI AL dari Italia"
+BM25,P4,5,D296,5.641664279025185,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+BM25,P4,6,D25,5.402486642729933,False,"Bikin stiker WhatsApp dari wajah orang lain, bisa dipidana?"
+BM25,P4,7,D112,5.282912407389433,False,"Rapat karhutla, Prabowo perintahkan pemadaman fokus ke Tanjung Puting"
+BM25,P4,8,D222,5.250662913390345,False,Polda Bali selamatkan 22 ekor penyu hijau dari upaya penyelundupan
+BM25,P4,9,D274,5.136821798481402,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+BM25,P4,10,D36,5.048963015257211,False,Profil Laras Faizati
+BM25,P5,1,D198,8.29906853219703,True,Polrestabes Makassar perketat pintu masuk narkoba di Sulsel
+BM25,P5,2,D281,7.162351777731801,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+BM25,P5,3,D115,6.704528106183783,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+BM25,P5,4,D70,6.299860405010645,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+BM25,P5,5,D173,5.325942997759986,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+BM25,P5,6,D275,4.175731667350236,False,Buronan penipuan Rp50 miliar ditangkap saat liburan di Bali
+BM25,P5,7,D297,4.116468784123606,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+BM25,P5,8,D40,3.89892376869361,False,"Profil Ade Kuswara Kunang, Bupati Bekasi yang ditangkap KPK"
+BM25,P5,9,D154,3.8981104491637475,False,Prabowo-El-Sisi anjurkan deeskalasi konflik di Timur Tengah
+BM25,P5,10,D290,3.7955013946935985,False,"Buron berbulan-bulan, tersangka pemerkosaan disabilitas ditangkap"
+BM25,P6,1,D145,13.09834985658628,False,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+BM25,P6,2,D3,10.48336794080889,False,Apa itu Ombudsman dan apa saja tugasnya?
+BM25,P6,3,D169,10.207879624656982,False,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+BM25,P6,4,D98,9.672499870476951,False,Bupati Rejang Lebong dituntut 5 tahun dan pencabutan hak politik
+BM25,P6,5,D224,9.154073585031655,False,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+BM25,P6,6,D193,8.435632946186255,False,Dugaan perundungan Telkom University menanti laporan resmi korban
+BM25,P6,7,D189,8.19813232507453,False,Pengamat nilai peran Ferry Hongkiriwang perlu didalami kasus Febrie
+BM25,P6,8,D174,8.083160337107502,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+BM25,P6,9,D195,7.690848938713918,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+BM25,P6,10,D175,7.3682803852112535,False,Polda Sultra tahan dua oknum polisi penganiaya jurnalis di Baubau
+BM25,P7,1,D257,16.3932219461189,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+BM25,P7,2,D45,15.075423009053711,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+BM25,P7,3,D12,13.489702155376392,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+BM25,P7,4,D237,12.784714820241852,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+BM25,P7,5,D206,10.877499683732989,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+BM25,P7,6,D260,10.796941395854715,False,Menhan tekankan kesiapan tempur prajurit di Perbatasan Kalbar
+BM25,P7,7,D73,9.278065224678496,False,Penggerebekan narkoba di Kayumalue diwarnai perlawanan warga
+BM25,P7,8,D8,8.937125819722494,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+BM25,P7,9,D241,8.056841250462469,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+BM25,P7,10,D275,7.3034170883266345,False,Buronan penipuan Rp50 miliar ditangkap saat liburan di Bali
+BM25,P8,1,D242,17.6005404778683,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+BM25,P8,2,D34,14.539960752542664,False,Cara membuat SIM digital resmi dengan mudah dan cepat
+BM25,P8,3,D207,13.757093595185898,True,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+BM25,P8,4,D68,11.286593278475973,False,Bank Jakarta perkuat kerja sama strategis dengan BUMD dan BUMN
+BM25,P8,5,D14,8.922790917507147,False,Apa itu IKD dan cara buatnya? Cek fungsi KTP digital resmi
+BM25,P8,6,D262,8.591474753521066,True,"Terpopuler, Perpres perlindungan ojol terbit hingga rapat RUU Pemilu"
+BM25,P8,7,D8,7.7945726087314515,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+BM25,P8,8,D95,7.257615447841063,False,Ketua DPRD Jatim ingatkan APBD harus berdampak bagi rakyat
+BM25,P8,9,D131,6.4413707509341265,False,Komisi X DPR: Dua tahun pemerintahan Prabowo serius benahi pendidikan
+BM25,P8,10,D78,6.4082914986029795,False,Bareskrim gerak cepat tangkap komplotan curanmor usai terima aduan
+BM25,P9,1,D169,9.01527258193293,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+BM25,P9,2,D224,8.621582521451275,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+BM25,P9,3,D183,8.31025557828503,False,Anggota DPR: Keselamatan warga prioritas penanganan banjir di Padang
+BM25,P9,4,D165,7.977054507384654,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+BM25,P9,5,D145,7.828171288456957,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+BM25,P9,6,D71,5.524409906844962,False,Hakim MNH disanksi nonpalu 1 tahun karena menikah siri tanpa izin
+BM25,P9,7,D162,5.246982275077885,False,Polisi tetapkan tersangka kasus pembubaran ibadah di GKPI Tangerang
+BM25,P9,8,D150,5.059581119892622,False,Prabowo tegaskan Indonesia dukung Mesir amankan hak air di Sungai Nil
+BM25,P9,9,D86,4.7658711637012,False,Bupati Syamsul Auliya minta maaf karena rusak citra Kabupaten Cilacap
+BM25,P9,10,D52,4.560744952213395,False,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+BM25,P10,1,D125,16.164511616353696,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+BM25,P10,2,D200,16.1151706530185,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+BM25,P10,3,D133,14.04532995234894,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+BM25,P10,4,D42,12.395560164285262,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+BM25,P10,5,D174,12.353251594968775,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+BM25,P10,6,D22,12.275476198607503,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+BM25,P10,7,D21,10.520962882896018,False,"Daftar 26 kapolri dari masa ke masa, terbaru Suyudi Ario Seto"
+BM25,P10,8,D91,7.848190184286496,False,"KSAU rombak jajaran pejabat, empat posisi asisten berganti"
+BM25,P10,9,D144,7.472860049483804,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+BM25,P10,10,D10,7.150425475261632,False,Susunan terbaru Kabinet Prabowo-Gibran usai Menkeu diganti
+BM25,P11,1,D241,19.57284486193504,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+BM25,P11,2,D181,11.557908642250887,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+BM25,P11,3,D271,10.701545581785062,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+BM25,P11,4,D69,10.150449453494122,False,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo
+BM25,P11,5,D284,8.152448044084174,False,Sjafrie nilai BUMN dan swasta bisa perkuat negara lewat komcad
+BM25,P11,6,D239,7.853335649871246,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+BM25,P11,7,D168,7.718261645743318,False,KPK panggil Wakil Ketua DPRD Pemalang pada kasus Anom Widiyantoro
+BM25,P11,8,D300,7.6961162713956925,False,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+BM25,P11,9,D202,7.542730197079012,False,"Soroti kasus Cibinong-Depok, Rieke desak Perpres tata kelola lapas"
+BM25,P11,10,D121,7.506471360812333,False,Eks Pj Gubernur Sulsel bantah arahkan proyek nanas Rp60 miliar
+Semantic,Q1,1,D100,0.8666712641716003,True,KPH Ketapang Utara: Areal terbakar di perusahaan capai 1.000 hektare
+Semantic,Q1,2,D122,0.8613349199295044,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+Semantic,Q1,3,D108,0.8607054352760315,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+Semantic,Q1,4,D76,0.8565928936004639,True,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+Semantic,Q1,5,D253,0.8547336459159851,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+Semantic,Q1,6,D289,0.853824257850647,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+Semantic,Q1,7,D106,0.853230357170105,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+Semantic,Q1,8,D105,0.8488280177116394,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+Semantic,Q1,9,D79,0.8486051559448242,True,Komnas HAM dorong transparansi penegakan hukum karhutla
+Semantic,Q1,10,D48,0.8481573462486267,True,"Politik kemarin, bencana nasional karhutla hingga Bupati Klaten dilantik"
+Semantic,Q2,1,D148,0.887637734413147,True,"Prabowo antar kepulangan el-Sisi, tunjukkan persahabatan RI-Mesir"
+Semantic,Q2,2,D152,0.8867863416671753,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+Semantic,Q2,3,D184,0.8838257789611816,True,Presiden Mesir tiba di Jakarta untuk bertemu Prabowo Minggu
+Semantic,Q2,4,D182,0.8810757398605347,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+Semantic,Q2,5,D180,0.880101203918457,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+Semantic,Q2,6,D160,0.879727840423584,True,Prabowo nilai kunjungan el-Sisi tonggak penguatan kemitraan RI-Mesir
+Semantic,Q2,7,D149,0.8792392015457153,True,"El-Sisi apresiasi sambutan hangat RI, dorong kerja sama konkret"
+Semantic,Q2,8,D176,0.8771921396255493,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+Semantic,Q2,9,D178,0.871242880821228,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+Semantic,Q2,10,D155,0.8676233291625977,True,"RI-Mesir perkuat kerja sama pendidikan, tambah beasiswa mahasiswa RI"
+Semantic,Q3,1,D248,0.9070920944213867,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+Semantic,Q3,2,D251,0.8969297409057617,True,Kemkomdigi tekankan pentingnya pelindungan hak cipta karya jurnalistik
+Semantic,Q3,3,D245,0.896629273891449,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+Semantic,Q3,4,D228,0.8855022192001343,True,Menkum: Karya jurnalis miliki hak ekonomi jika masuk rezim hak cipta
+Semantic,Q3,5,D250,0.8838988542556763,True,Menkum: Perkembangan teknologi harus seiring pelindungan karya pers
+Semantic,Q3,6,D230,0.881744384765625,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+Semantic,Q3,7,D254,0.880143404006958,True,Forum ASEAN bahas pelindungan karya jurnalistik pada era digital
+Semantic,Q3,8,D247,0.876495361328125,True,Menteri Hukum: Karya jurnalistik masuk hak cipta peroleh royalti
+Semantic,Q3,9,D256,0.8719016909599304,True,Kemenkum: Pelindungan karya jurnalistik butuh kolaborasi lintas negara
+Semantic,Q3,10,D226,0.8713221549987793,True,ANTARA apresiasi pemerintah perjuangkan hak cipta karya jurnalistik
+Semantic,Q4,1,D288,0.8734621405601501,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+Semantic,Q4,2,D273,0.8626188039779663,True,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+Semantic,Q4,3,D276,0.8580023646354675,True,Imipas asesmen 40 ribu napi ikuti program atasi over kapasitas
+Semantic,Q4,4,D274,0.8503519296646118,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+Semantic,Q4,5,D138,0.8437342643737793,False,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan
+Semantic,Q4,6,D174,0.8432424068450928,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Semantic,Q4,7,D89,0.8387174606323242,False,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024
+Semantic,Q4,8,D296,0.8370674252510071,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+Semantic,Q4,9,D201,0.8333261013031006,False,DPR ingatkan bilik keluarga di lapas jangan jadi ladang pungli
+Semantic,Q4,10,D102,0.8320977091789246,True,"Sempat terhenti, Lapas Wamena akan hidupkan lagi pendidikan kesetaraan"
+Semantic,Q5,1,D146,0.861229419708252,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+Semantic,Q5,2,D195,0.8553895354270935,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Semantic,Q5,3,D70,0.8508579730987549,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+Semantic,Q5,4,D173,0.8480716943740845,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+Semantic,Q5,5,D300,0.8447763323783875,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+Semantic,Q5,6,D281,0.8408274054527283,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+Semantic,Q5,7,D199,0.8398762941360474,False,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih"
+Semantic,Q5,8,D73,0.837553858757019,True,Penggerebekan narkoba di Kayumalue diwarnai perlawanan warga
+Semantic,Q5,9,D135,0.8370646238327026,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Semantic,Q5,10,D75,0.8368125557899475,False,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Semantic,Q6,1,D147,0.8680806756019592,True,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+Semantic,Q6,2,D166,0.8658813238143921,True,KPK panggil Sekda Sukoharjo pada kasus Etik Suryani
+Semantic,Q6,3,D72,0.8636143803596497,True,KPK panggil ulang eks Direktur Keuangan BJB terkait kasus iklan
+Semantic,Q6,4,D163,0.8624585866928101,True,KPK panggil eks Direktur Keuangan Bank BJB sebagai saksi kasus iklan
+Semantic,Q6,5,D142,0.8610605597496033,True,KPK dalami peran mantan Kepala KPP Madya Banjarmasin terkait restitusi
+Semantic,Q6,6,D271,0.8544113636016846,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,Q6,7,D140,0.8536787033081055,False,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi"
+Semantic,Q6,8,D75,0.8520530462265015,True,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Semantic,Q6,9,D168,0.8503663539886475,True,KPK panggil Wakil Ketua DPRD Pemalang pada kasus Anom Widiyantoro
+Semantic,Q6,10,D74,0.8498879075050354,True,KPK ungkap identitas delapan tersangka pengembangan kasus jalan Sumut
+Semantic,Q7,1,D257,0.8887308835983276,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+Semantic,Q7,2,D237,0.8768247961997986,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+Semantic,Q7,3,D45,0.8670015931129456,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+Semantic,Q7,4,D206,0.8617269396781921,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+Semantic,Q7,5,D53,0.855858564376831,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+Semantic,Q7,6,D8,0.8415249586105347,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+Semantic,Q7,7,D12,0.8355608582496643,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+Semantic,Q7,8,D52,0.8298326730728149,False,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+Semantic,Q7,9,D271,0.8289362192153931,False,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,Q7,10,D207,0.8279917240142822,False,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+Semantic,Q8,1,D242,0.8423442840576172,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+Semantic,Q8,2,D262,0.8331700563430786,True,"Terpopuler, Perpres perlindungan ojol terbit hingga rapat RUU Pemilu"
+Semantic,Q8,3,D267,0.827613115310669,True,DPR pastikan harmonisasi aturan 3 kementerian usai Perpres Ojol terbit
+Semantic,Q8,4,D241,0.8238128423690796,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Semantic,Q8,5,D78,0.8211781978607178,False,Bareskrim gerak cepat tangkap komplotan curanmor usai terima aduan
+Semantic,Q8,6,D264,0.8191468715667725,True,"Politik kemarin, proyek hilirisasi hingga perpres perlindungan ojol"
+Semantic,Q8,7,D69,0.8178355693817139,False,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo
+Semantic,Q8,8,D271,0.8165490031242371,False,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,Q8,9,D297,0.8162926435470581,False,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+Semantic,Q8,10,D36,0.8158369064331055,False,Profil Laras Faizati
+Semantic,Q9,1,D169,0.8718727231025696,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+Semantic,Q9,2,D224,0.8671743869781494,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+Semantic,Q9,3,D145,0.8577088117599487,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+Semantic,Q9,4,D165,0.8562841415405273,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+Semantic,Q9,5,D271,0.8336151838302612,False,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,Q9,6,D195,0.8317227363586426,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Semantic,Q9,7,D55,0.831648588180542,False,Zulhas tunjuk Mendag Budi Santoso pimpin PAN NTB
+Semantic,Q9,8,D71,0.8315045833587646,False,Hakim MNH disanksi nonpalu 1 tahun karena menikah siri tanpa izin
+Semantic,Q9,9,D175,0.8308587074279785,False,Polda Sultra tahan dua oknum polisi penganiaya jurnalis di Baubau
+Semantic,Q9,10,D136,0.8306711316108704,False,"Eks Bupati Bengkulu Utara dituntut 4,5 tahun terkait izin tambang"
+Semantic,Q10,1,D133,0.8753547072410583,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+Semantic,Q10,2,D200,0.8688853979110718,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+Semantic,Q10,3,D125,0.859501838684082,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+Semantic,Q10,4,D144,0.8573662638664246,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+Semantic,Q10,5,D174,0.8525475859642029,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Semantic,Q10,6,D84,0.8433189392089844,False,"Perkuat pelayanan, Polri resmikan posko Polisi Bersama Masyarakat"
+Semantic,Q10,7,D223,0.8379979133605957,False,"Membaca transformasi Polri dalam visi ""Polisi Bersama Masyarakat"""
+Semantic,Q10,8,D42,0.8372364044189453,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+Semantic,Q10,9,D252,0.8339679837226868,False,Kejagung serahkan tersangka pengadaan motor listrik di BGN ke JPU
+Semantic,Q10,10,D85,0.8339124917984009,False,Kapolda Jabar janji penegakan hukum adil dan transparan
+Semantic,Q11,1,D241,0.8824647665023804,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Semantic,Q11,2,D271,0.8776121139526367,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,Q11,3,D239,0.862368643283844,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+Semantic,Q11,4,D181,0.8359389305114746,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+Semantic,Q11,5,D41,0.8346799612045288,False,436 prajurit TNI AU resmi jadi pasukan Korpasgat
+Semantic,Q11,6,D46,0.8333407640457153,False,"Tempuh lintas medan 350 km, 752 prajurit sandang baret ungu"
+Semantic,Q11,7,D126,0.8314974904060364,False,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur
+Semantic,Q11,8,D45,0.826591968536377,False,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+Semantic,Q11,9,D224,0.8248741626739502,False,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+Semantic,Q11,10,D53,0.823261022567749,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+Semantic,Q12,1,D124,0.8446359634399414,True,Prabowo panggil menteri-menteri evaluasi penanggulangan karhutla
+Semantic,Q12,2,D44,0.8329596519470215,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+Semantic,Q12,3,D109,0.8321795463562012,True,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+Semantic,Q12,4,D77,0.8298342227935791,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+Semantic,Q12,5,D48,0.8294904232025146,True,"Politik kemarin, bencana nasional karhutla hingga Bupati Klaten dilantik"
+Semantic,Q12,6,D58,0.8262128829956055,True,Anggota DPR minta status karhutla bencana nasional sebab sudah 3 bulan
+Semantic,Q12,7,D106,0.8255236148834229,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+Semantic,Q12,8,D81,0.8240985870361328,True,"Karhutla ganggu penerbangan, 1.070 penumpang terdampak"
+Semantic,Q12,9,D76,0.8223972320556641,True,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+Semantic,Q12,10,D112,0.8217906951904297,True,"Rapat karhutla, Prabowo perintahkan pemadaman fokus ke Tanjung Puting"
+Semantic,Q13,1,D146,0.8148502111434937,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+Semantic,Q13,2,D195,0.8136957287788391,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Semantic,Q13,3,D233,0.8096686601638794,False,"Cegah kecurangan antrean haji, pemerintah perkuat verifikasi data"
+Semantic,Q13,4,D300,0.8058640956878662,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+Semantic,Q13,5,D91,0.8055512309074402,False,"KSAU rombak jajaran pejabat, empat posisi asisten berganti"
+Semantic,Q13,6,D42,0.8022083044052124,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+Semantic,Q13,7,D18,0.8002055287361145,False,"Mengenal Sayuti Melik, sosok di balik pengetik teks Proklamasi"
+Semantic,Q13,8,D230,0.7992339134216309,False,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+Semantic,Q13,9,D82,0.7990573644638062,False,DPRD Situbondo pertimbangkan tes urine jadi kegiatan rutin
+Semantic,Q13,10,D265,0.7990415096282959,False,Wamenlu Anis Matta perkuat kemitraan strategis Indonesia-Bangladesh
+Semantic,Q14,1,D89,0.8401496410369873,True,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024
+Semantic,Q14,2,D195,0.8294462561607361,True,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Semantic,Q14,3,D138,0.8289479613304138,True,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan
+Semantic,Q14,4,D16,0.8217511773109436,False,Formasi 17-8-45 Paskibraka: Sejarah dan makna di baliknya
+Semantic,Q14,5,D288,0.821226179599762,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+Semantic,Q14,6,D218,0.8208826780319214,False,"Hukum sepekan, MK soal ijazah Gibran hingga Satgas PKH serahkan uang"
+Semantic,Q14,7,D212,0.8204714059829712,False,"Dari RS Haji hingga Nias, Bobby bawa lima prioritas ke Bappenas"
+Semantic,Q14,8,D76,0.8181594610214233,False,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+Semantic,Q14,9,D289,0.81770920753479,False,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+Semantic,Q14,10,D260,0.8167070150375366,False,Menhan tekankan kesiapan tempur prajurit di Perbatasan Kalbar
+Semantic,Q15,1,D299,0.8331323266029358,True,Polrestabes Bandung bongkar budidaya 27 batang ganja di atap rumah
+Semantic,Q15,2,D135,0.81756192445755,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Semantic,Q15,3,D52,0.8155738711357117,True,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+Semantic,Q15,4,D172,0.7973340749740601,False,GANNAS: Penguatan rehabilitasi SAE cegah pengulangan pidana narkoba
+Semantic,Q15,5,D146,0.7935099601745605,False,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+Semantic,Q15,6,D115,0.776452898979187,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+Semantic,Q15,7,D246,0.7758155465126038,False,Legislator dorong Polri tindak polisi gadungan catut nama polres-BNN
+Semantic,Q15,8,D199,0.7757932543754578,False,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih"
+Semantic,Q15,9,D190,0.775042712688446,False,"Polisi usut jaringan penyelundupan 3,6 kg kokain cair di Bali"
+Semantic,Q15,10,D75,0.7748456001281738,False,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Semantic,P1,1,D253,0.8346928358078003,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+Semantic,P1,2,D108,0.8231044411659241,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+Semantic,P1,3,D151,0.821736216545105,True,Cairan asal Brasil jadi opsi baru pemadaman karhutla
+Semantic,P1,4,D225,0.8154529333114624,False,Polda Jabar tangkap terduga penembak pelajar di Garut
+Semantic,P1,5,D51,0.8141236305236816,False,Kodaeral IV bentuk Quick Response Naval Command untuk situasi darurat
+Semantic,P1,6,D105,0.8141041398048401,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+Semantic,P1,7,D282,0.8137651681900024,False,Wamendagri minta pemda bangun ketangguhan dan responsif bencana
+Semantic,P1,8,D77,0.8135809302330017,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+Semantic,P1,9,D289,0.8129702806472778,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+Semantic,P1,10,D286,0.8108090758323669,False,Wapres tekankan penguatan toleransi saat buka Kongres ke-V API
+Semantic,P2,1,D184,0.8488403558731079,True,Presiden Mesir tiba di Jakarta untuk bertemu Prabowo Minggu
+Semantic,P2,2,D180,0.8485146760940552,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+Semantic,P2,3,D182,0.8441126346588135,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+Semantic,P2,4,D134,0.8416575193405151,True,"Politik kemarin, pertemuan Prabowo dengan el-Sisi hingga penanganan karhutla"
+Semantic,P2,5,D178,0.8395781517028809,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+Semantic,P2,6,D148,0.835037887096405,True,"Prabowo antar kepulangan el-Sisi, tunjukkan persahabatan RI-Mesir"
+Semantic,P2,7,D159,0.8331016898155212,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+Semantic,P2,8,D176,0.8313801288604736,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+Semantic,P2,9,D133,0.8293101787567139,False,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+Semantic,P2,10,D152,0.8274500966072083,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+Semantic,P3,1,D248,0.849239706993103,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+Semantic,P3,2,D230,0.8490137457847595,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+Semantic,P3,3,D226,0.8452890515327454,True,ANTARA apresiasi pemerintah perjuangkan hak cipta karya jurnalistik
+Semantic,P3,4,D245,0.8452193737030029,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+Semantic,P3,5,D228,0.8440498113632202,True,Menkum: Karya jurnalis miliki hak ekonomi jika masuk rezim hak cipta
+Semantic,P3,6,D247,0.8429858684539795,True,Menteri Hukum: Karya jurnalistik masuk hak cipta peroleh royalti
+Semantic,P3,7,D250,0.8356369733810425,True,Menkum: Perkembangan teknologi harus seiring pelindungan karya pers
+Semantic,P3,8,D251,0.8353532552719116,True,Kemkomdigi tekankan pentingnya pelindungan hak cipta karya jurnalistik
+Semantic,P3,9,D221,0.8344958424568176,True,Forum jurnalis ASEAN serukan pelindungan karya jurnalistik era digital
+Semantic,P3,10,D254,0.8335363864898682,True,Forum ASEAN bahas pelindungan karya jurnalistik pada era digital
+Semantic,P4,1,D288,0.8278244733810425,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+Semantic,P4,2,D174,0.8219999074935913,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Semantic,P4,3,D119,0.813612163066864,False,Eks Kadis Samosir dituntut 4 tahun terkait bantuan korban bencana
+Semantic,P4,4,D296,0.8127822875976562,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+Semantic,P4,5,D273,0.812080979347229,True,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+Semantic,P4,6,D165,0.8116785287857056,False,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+Semantic,P4,7,D276,0.8109201192855835,True,Imipas asesmen 40 ribu napi ikuti program atasi over kapasitas
+Semantic,P4,8,D274,0.8100966215133667,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+Semantic,P4,9,D135,0.809881329536438,False,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Semantic,P4,10,D202,0.8092653751373291,True,"Soroti kasus Cibinong-Depok, Rieke desak Perpres tata kelola lapas"
+Semantic,P5,1,D27,0.8543546795845032,False,Kronologi Jule terseret kasus vape etomidate hingga direhabilitasi
+Semantic,P5,2,D115,0.8470028638839722,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+Semantic,P5,3,D195,0.8451011180877686,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Semantic,P5,4,D281,0.8430930972099304,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+Semantic,P5,5,D197,0.8420305252075195,True,"Satgas Pamtas gagalkan penyelundupan 5,2 kilogram sabu"
+Semantic,P5,6,D190,0.8417575359344482,False,"Polisi usut jaringan penyelundupan 3,6 kg kokain cair di Bali"
+Semantic,P5,7,D70,0.8388859033584595,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+Semantic,P5,8,D135,0.8380130529403687,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Semantic,P5,9,D198,0.8362119793891907,True,Polrestabes Makassar perketat pintu masuk narkoba di Sulsel
+Semantic,P5,10,D117,0.8360986709594727,True,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+Semantic,P6,1,D174,0.8415939211845398,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Semantic,P6,2,D145,0.8395199775695801,False,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+Semantic,P6,3,D75,0.832941472530365,True,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Semantic,P6,4,D193,0.8313283920288086,False,Dugaan perundungan Telkom University menanti laporan resmi korban
+Semantic,P6,5,D271,0.8305321931838989,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,P6,6,D233,0.830326497554779,False,"Cegah kecurangan antrean haji, pemerintah perkuat verifikasi data"
+Semantic,P6,7,D273,0.8296269774436951,False,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+Semantic,P6,8,D162,0.8282415866851807,False,Polisi tetapkan tersangka kasus pembubaran ibadah di GKPI Tangerang
+Semantic,P6,9,D296,0.8281084299087524,False,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+Semantic,P6,10,D191,0.8278399705886841,False,Anggota DPR dorong penegakan hukum seiring pemulihan Tesso Nilo
+Semantic,P7,1,D154,0.8369498252868652,False,Prabowo-El-Sisi anjurkan deeskalasi konflik di Timur Tengah
+Semantic,P7,2,D260,0.8361754417419434,False,Menhan tekankan kesiapan tempur prajurit di Perbatasan Kalbar
+Semantic,P7,3,D257,0.8359792232513428,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+Semantic,P7,4,D12,0.8349181413650513,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+Semantic,P7,5,D206,0.8342961668968201,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+Semantic,P7,6,D8,0.8340674638748169,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+Semantic,P7,7,D237,0.8331583738327026,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+Semantic,P7,8,D164,0.8306255340576172,False,Polresta Batang amankan pelaku perusakan bus tim Persib Bandung
+Semantic,P7,9,D225,0.8292943239212036,False,Polda Jabar tangkap terduga penembak pelajar di Garut
+Semantic,P7,10,D263,0.8286627531051636,False,Menhan sebut YTP mampu perkuat pertahanan RI di wilayah perbatasan
+Semantic,P8,1,D242,0.854645311832428,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+Semantic,P8,2,D137,0.8293775320053101,False,"Belum akhir tahun, PNBP Imigrasi lampaui target capai Rp8,68 triliun"
+Semantic,P8,3,D170,0.8239585161209106,False,Polres Kudus daftarkan 548 pekerja rentan sebagai peserta JKN-KIS
+Semantic,P8,4,D233,0.8220435380935669,False,"Cegah kecurangan antrean haji, pemerintah perkuat verifikasi data"
+Semantic,P8,5,D34,0.8197110295295715,False,Cara membuat SIM digital resmi dengan mudah dan cepat
+Semantic,P8,6,D33,0.8165585994720459,False,Segini tarif pelepasan status WNI berdasarkan aturan terbaru
+Semantic,P8,7,D216,0.8157289028167725,False,"Kasus Jeju mencuat, penempatan PMI ke Korea Selatan tetap berjalan"
+Semantic,P8,8,D68,0.8152155876159668,False,Bank Jakarta perkuat kerja sama strategis dengan BUMD dan BUMN
+Semantic,P8,9,D23,0.8129384517669678,False,Passport Index 2026: Paspor Indonesia peringkat 56 dunia
+Semantic,P8,10,D32,0.812292218208313,False,Tarif naturalisasi WNI terbaru 2026: WNA kini harus bayar Rp75 juta
+Semantic,P9,1,D224,0.8466199636459351,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+Semantic,P9,2,D145,0.8364024758338928,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+Semantic,P9,3,D71,0.8345246911048889,False,Hakim MNH disanksi nonpalu 1 tahun karena menikah siri tanpa izin
+Semantic,P9,4,D169,0.8322662115097046,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+Semantic,P9,5,D165,0.8317579627037048,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+Semantic,P9,6,D218,0.8307167291641235,False,"Hukum sepekan, MK soal ijazah Gibran hingga Satgas PKH serahkan uang"
+Semantic,P9,7,D189,0.8302933573722839,False,Pengamat nilai peran Ferry Hongkiriwang perlu didalami kasus Febrie
+Semantic,P9,8,D252,0.8226866722106934,False,Kejagung serahkan tersangka pengadaan motor listrik di BGN ke JPU
+Semantic,P9,9,D239,0.8218817114830017,False,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+Semantic,P9,10,D279,0.8210084438323975,False,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong
+Semantic,P10,1,D125,0.8764537572860718,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+Semantic,P10,2,D133,0.8701236844062805,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+Semantic,P10,3,D200,0.8689240217208862,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+Semantic,P10,4,D21,0.8550710678100586,False,"Daftar 26 kapolri dari masa ke masa, terbaru Suyudi Ario Seto"
+Semantic,P10,5,D85,0.8539908528327942,False,Kapolda Jabar janji penegakan hukum adil dan transparan
+Semantic,P10,6,D22,0.8517823219299316,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+Semantic,P10,7,D144,0.8517447710037231,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+Semantic,P10,8,D91,0.8464645147323608,False,"KSAU rombak jajaran pejabat, empat posisi asisten berganti"
+Semantic,P10,9,D42,0.8429330587387085,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+Semantic,P10,10,D202,0.8427659273147583,False,"Soroti kasus Cibinong-Depok, Rieke desak Perpres tata kelola lapas"
+Semantic,P11,1,D241,0.8717254400253296,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Semantic,P11,2,D239,0.8537847995758057,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+Semantic,P11,3,D271,0.847489595413208,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Semantic,P11,4,D181,0.8226673007011414,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+Semantic,P11,5,D78,0.8175656795501709,False,Bareskrim gerak cepat tangkap komplotan curanmor usai terima aduan
+Semantic,P11,6,D174,0.8159940242767334,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Semantic,P11,7,D298,0.8150680065155029,False,86 korban penipuan investasi emas PT Divine Gems melapor ke Bareskrim
+Semantic,P11,8,D117,0.8144066333770752,False,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+Semantic,P11,9,D197,0.8143249750137329,False,"Satgas Pamtas gagalkan penyelundupan 5,2 kilogram sabu"
+Semantic,P11,10,D275,0.8139947056770325,False,Buronan penipuan Rp50 miliar ditangkap saat liburan di Bali
+Hybrid (RRF),Q1,1,D100,0.03177805800756621,True,KPH Ketapang Utara: Areal terbakar di perusahaan capai 1.000 hektare
+Hybrid (RRF),Q1,2,D122,0.03128054740957967,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+Hybrid (RRF),Q1,3,D253,0.031009615384615385,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+Hybrid (RRF),Q1,4,D77,0.03021353930031804,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+Hybrid (RRF),Q1,5,D108,0.030158730158730156,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+Hybrid (RRF),Q1,6,D44,0.029726775956284153,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+Hybrid (RRF),Q1,7,D105,0.029631255487269532,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+Hybrid (RRF),Q1,8,D106,0.029631255487269532,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+Hybrid (RRF),Q1,9,D76,0.029513888888888888,True,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+Hybrid (RRF),Q1,10,D289,0.029236022193768675,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+Hybrid (RRF),Q2,1,D148,0.03252247488101534,True,"Prabowo antar kepulangan el-Sisi, tunjukkan persahabatan RI-Mesir"
+Hybrid (RRF),Q2,2,D152,0.03252247488101534,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+Hybrid (RRF),Q2,3,D180,0.031009615384615385,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+Hybrid (RRF),Q2,4,D182,0.030776515151515152,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+Hybrid (RRF),Q2,5,D176,0.03057889822595705,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+Hybrid (RRF),Q2,6,D160,0.03007688828584351,True,Prabowo nilai kunjungan el-Sisi tonggak penguatan kemitraan RI-Mesir
+Hybrid (RRF),Q2,7,D178,0.029877369007803793,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+Hybrid (RRF),Q2,8,D149,0.029631255487269532,True,"El-Sisi apresiasi sambutan hangat RI, dorong kerja sama konkret"
+Hybrid (RRF),Q2,9,D184,0.029386529386529386,True,Presiden Mesir tiba di Jakarta untuk bertemu Prabowo Minggu
+Hybrid (RRF),Q2,10,D159,0.028577260665441927,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+Hybrid (RRF),Q3,1,D251,0.03252247488101534,True,Kemkomdigi tekankan pentingnya pelindungan hak cipta karya jurnalistik
+Hybrid (RRF),Q3,2,D248,0.032018442622950824,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+Hybrid (RRF),Q3,3,D250,0.0315136476426799,True,Menkum: Perkembangan teknologi harus seiring pelindungan karya pers
+Hybrid (RRF),Q3,4,D245,0.030798389007344232,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+Hybrid (RRF),Q3,5,D254,0.030798389007344232,True,Forum ASEAN bahas pelindungan karya jurnalistik pada era digital
+Hybrid (RRF),Q3,6,D256,0.029877369007803793,True,Kemenkum: Pelindungan karya jurnalistik butuh kolaborasi lintas negara
+Hybrid (RRF),Q3,7,D228,0.029709507042253523,True,Menkum: Karya jurnalis miliki hak ekonomi jika masuk rezim hak cipta
+Hybrid (RRF),Q3,8,D230,0.02964426877470356,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+Hybrid (RRF),Q3,9,D247,0.029411764705882353,True,Menteri Hukum: Karya jurnalistik masuk hak cipta peroleh royalti
+Hybrid (RRF),Q3,10,D221,0.029236022193768675,True,Forum jurnalis ASEAN serukan pelindungan karya jurnalistik era digital
+Hybrid (RRF),Q4,1,D288,0.03278688524590164,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+Hybrid (RRF),Q4,2,D276,0.03200204813108039,True,Imipas asesmen 40 ribu napi ikuti program atasi over kapasitas
+Hybrid (RRF),Q4,3,D274,0.03149801587301587,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+Hybrid (RRF),Q4,4,D273,0.031054405392392875,True,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+Hybrid (RRF),Q4,5,D296,0.030330882352941176,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+Hybrid (RRF),Q4,6,D138,0.02946912242686891,False,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan
+Hybrid (RRF),Q4,7,D102,0.029437229437229435,True,"Sempat terhenti, Lapas Wamena akan hidupkan lagi pendidikan kesetaraan"
+Hybrid (RRF),Q4,8,D293,0.029083245521601686,True,Pemerintah percepat revisi UU Narkotika atasi over kapasitas lapas
+Hybrid (RRF),Q4,9,D89,0.028814262023217248,False,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024
+Hybrid (RRF),Q4,10,D279,0.028577260665441927,False,Yusril buka peluang pengusutan pidana kasus kamar mewah Lapas Cibinong
+Hybrid (RRF),Q5,1,D146,0.032266458495966696,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+Hybrid (RRF),Q5,2,D300,0.0315136476426799,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+Hybrid (RRF),Q5,3,D70,0.03125763125763126,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+Hybrid (RRF),Q5,4,D173,0.03125,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+Hybrid (RRF),Q5,5,D297,0.03047794966520434,True,Polrestabes Bandung gencarkan patroli media sosial saat Operasi Antik
+Hybrid (RRF),Q5,6,D195,0.0304147465437788,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Hybrid (RRF),Q5,7,D281,0.03007688828584351,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+Hybrid (RRF),Q5,8,D135,0.02964426877470356,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Hybrid (RRF),Q5,9,D73,0.029411764705882353,True,Penggerebekan narkoba di Kayumalue diwarnai perlawanan warga
+Hybrid (RRF),Q5,10,D199,0.028258706467661692,False,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih"
+Hybrid (RRF),Q6,1,D147,0.032266458495966696,True,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+Hybrid (RRF),Q6,2,D163,0.032018442622950824,True,KPK panggil eks Direktur Keuangan Bank BJB sebagai saksi kasus iklan
+Hybrid (RRF),Q6,3,D72,0.03200204813108039,True,KPK panggil ulang eks Direktur Keuangan BJB terkait kasus iklan
+Hybrid (RRF),Q6,4,D166,0.0315136476426799,True,KPK panggil Sekda Sukoharjo pada kasus Etik Suryani
+Hybrid (RRF),Q6,5,D142,0.031009615384615385,True,KPK dalami peran mantan Kepala KPP Madya Banjarmasin terkait restitusi
+Hybrid (RRF),Q6,6,D168,0.02964426877470356,True,KPK panggil Wakil Ketua DPRD Pemalang pada kasus Anom Widiyantoro
+Hybrid (RRF),Q6,7,D271,0.02964426877470356,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Hybrid (RRF),Q6,8,D75,0.029631255487269532,True,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Hybrid (RRF),Q6,9,D74,0.028991596638655463,True,KPK ungkap identitas delapan tersangka pengembangan kasus jalan Sumut
+Hybrid (RRF),Q6,10,D140,0.028814262023217248,False,"Kasus Bupati Pemalang nonaktif, KPK sita dokumen usai geledah tiga lokasi"
+Hybrid (RRF),Q7,1,D257,0.03278688524590164,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+Hybrid (RRF),Q7,2,D45,0.03200204813108039,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+Hybrid (RRF),Q7,3,D237,0.03200204813108039,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+Hybrid (RRF),Q7,4,D206,0.03125,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+Hybrid (RRF),Q7,5,D8,0.030536130536130537,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+Hybrid (RRF),Q7,6,D53,0.030309988518943745,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+Hybrid (RRF),Q7,7,D52,0.029857397504456328,False,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+Hybrid (RRF),Q7,8,D12,0.029418126757516764,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+Hybrid (RRF),Q7,9,D88,0.02797339593114241,False,"Dua warga diserang di Yahukimo, satu tewas dan seorang ASN terluka"
+Hybrid (RRF),Q7,10,D94,0.026234567901234566,False,Wagub Papua Tengah serukan konflik di Mimika dihentikan
+Hybrid (RRF),Q8,1,D242,0.03278688524590164,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+Hybrid (RRF),Q8,2,D267,0.031746031746031744,True,DPR pastikan harmonisasi aturan 3 kementerian usai Perpres Ojol terbit
+Hybrid (RRF),Q8,3,D262,0.0315136476426799,True,"Terpopuler, Perpres perlindungan ojol terbit hingga rapat RUU Pemilu"
+Hybrid (RRF),Q8,4,D264,0.030303030303030304,True,"Politik kemarin, proyek hilirisasi hingga perpres perlindungan ojol"
+Hybrid (RRF),Q8,5,D241,0.030117753623188408,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Hybrid (RRF),Q8,6,D36,0.029211087420042643,False,Profil Laras Faizati
+Hybrid (RRF),Q8,7,D207,0.028949545078577336,True,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+Hybrid (RRF),Q8,8,D227,0.02821939586645469,False,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak
+Hybrid (RRF),Q8,9,D271,0.02803921568627451,False,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Hybrid (RRF),Q8,10,D239,0.02758751902587519,False,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+Hybrid (RRF),Q9,1,D169,0.03278688524590164,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+Hybrid (RRF),Q9,2,D224,0.03225806451612903,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+Hybrid (RRF),Q9,3,D145,0.03149801587301587,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+Hybrid (RRF),Q9,4,D165,0.03149801587301587,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+Hybrid (RRF),Q9,5,D271,0.02701252236135957,False,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Hybrid (RRF),Q9,6,D136,0.0264808362369338,False,"Eks Bupati Bengkulu Utara dituntut 4,5 tahun terkait izin tambang"
+Hybrid (RRF),Q9,7,D175,0.02625745950554135,False,Polda Sultra tahan dua oknum polisi penganiaya jurnalis di Baubau
+Hybrid (RRF),Q9,8,D147,0.026140526140526144,False,KPK panggil mantan direksi dan pejabat Jasindo sebagai saksi
+Hybrid (RRF),Q9,9,D29,0.025794938351719664,False,Kronologi perempuan ditendang saat antre makanan di Senayan City
+Hybrid (RRF),Q9,10,D255,0.024350649350649352,False,PERADI Prof: Hukum kehilangan makna jika hanya dijangkau yang 'kuat'
+Hybrid (RRF),Q10,1,D133,0.03278688524590164,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+Hybrid (RRF),Q10,2,D125,0.03200204813108039,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+Hybrid (RRF),Q10,3,D200,0.03200204813108039,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+Hybrid (RRF),Q10,4,D144,0.031009615384615385,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+Hybrid (RRF),Q10,5,D174,0.031009615384615385,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Hybrid (RRF),Q10,6,D42,0.029857397504456328,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+Hybrid (RRF),Q10,7,D84,0.02904040404040404,False,"Perkuat pelayanan, Polri resmikan posko Polisi Bersama Masyarakat"
+Hybrid (RRF),Q10,8,D109,0.028404512489927477,False,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+Hybrid (RRF),Q10,9,D223,0.027425373134328357,False,"Membaca transformasi Polri dalam visi ""Polisi Bersama Masyarakat"""
+Hybrid (RRF),Q10,10,D24,0.027071520029266508,False,"SIM palsu marak beredar, kenali ciri-ciri dan cara mengeceknya"
+Hybrid (RRF),Q11,1,D241,0.03278688524590164,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Hybrid (RRF),Q11,2,D271,0.03225806451612903,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Hybrid (RRF),Q11,3,D239,0.031746031746031744,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+Hybrid (RRF),Q11,4,D181,0.03125,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+Hybrid (RRF),Q11,5,D45,0.029857397504456328,False,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+Hybrid (RRF),Q11,6,D41,0.02967032967032967,False,436 prajurit TNI AU resmi jadi pasukan Korpasgat
+Hybrid (RRF),Q11,7,D46,0.02904040404040404,False,"Tempuh lintas medan 350 km, 752 prajurit sandang baret ungu"
+Hybrid (RRF),Q11,8,D53,0.028370221327967807,False,TNI siapkan 2.700 prajurit untuk enam Batalyon TP Papua Tengah
+Hybrid (RRF),Q11,9,D126,0.028258706467661692,False,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur
+Hybrid (RRF),Q11,10,D227,0.025588697017268444,False,Wabup Banyumas ajak semua pihak kolaborasi cegah kekerasan pada anak
+Hybrid (RRF),Q12,1,D44,0.03200204813108039,True,Ketua DPD usul pemerintah kaji bantuan asing atasi karhutla
+Hybrid (RRF),Q12,2,D77,0.030776515151515152,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+Hybrid (RRF),Q12,3,D122,0.03047794966520434,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+Hybrid (RRF),Q12,4,D124,0.03028233151183971,True,Prabowo panggil menteri-menteri evaluasi penanggulangan karhutla
+Hybrid (RRF),Q12,5,D58,0.03007688828584351,True,Anggota DPR minta status karhutla bencana nasional sebab sudah 3 bulan
+Hybrid (RRF),Q12,6,D76,0.029877369007803793,True,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+Hybrid (RRF),Q12,7,D97,0.0293236301369863,True,Pemkab Kapuas kembali perpanjang status darurat karhutla
+Hybrid (RRF),Q12,8,D109,0.02886002886002886,True,Dudung pastikan pemadam karhutla dirotasi untuk cegah kelelahan
+Hybrid (RRF),Q12,9,D59,0.028629032258064516,True,Pemerintah belum bahas tawaran bantuan pemadaman karhutla dari Malaysia
+Hybrid (RRF),Q12,10,D106,0.028438886647841874,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+Hybrid (RRF),Q13,1,D195,0.03252247488101534,False,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Hybrid (RRF),Q13,2,D300,0.031754032258064516,True,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+Hybrid (RRF),Q13,3,D146,0.031544957774465976,True,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+Hybrid (RRF),Q13,4,D197,0.027149321266968326,True,"Satgas Pamtas gagalkan penyelundupan 5,2 kilogram sabu"
+Hybrid (RRF),Q13,5,D70,0.025274725274725275,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+Hybrid (RRF),Q13,6,D174,0.024288588674906582,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Hybrid (RRF),Q13,7,D22,0.023822791864028976,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+Hybrid (RRF),Q13,8,D117,0.02375508130081301,True,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+Hybrid (RRF),Q13,9,D173,0.022388059701492536,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+Hybrid (RRF),Q13,10,D135,0.02048131080389145,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Hybrid (RRF),Q14,1,D89,0.03278688524590164,True,Ditjenpas pindahkan 3.510 napi ke Nusakambangan sejak 2024
+Hybrid (RRF),Q14,2,D195,0.03225806451612903,True,Ditjenpas Jabar pindahkan 120 WBP Rutan Depok ke Nusakambangan
+Hybrid (RRF),Q14,3,D138,0.031746031746031744,True,36 napi berisiko tinggi Lapas Semarang dipindah ke Nusakambangan
+Hybrid (RRF),Q14,4,D288,0.03076923076923077,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+Hybrid (RRF),Q14,5,D174,0.026860955056179775,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Hybrid (RRF),Q14,6,D16,0.015625,False,Formasi 17-8-45 Paskibraka: Sejarah dan makna di baliknya
+Hybrid (RRF),Q14,7,D218,0.015151515151515152,False,"Hukum sepekan, MK soal ijazah Gibran hingga Satgas PKH serahkan uang"
+Hybrid (RRF),Q14,8,D212,0.014925373134328358,False,"Dari RS Haji hingga Nias, Bobby bawa lima prioritas ke Bappenas"
+Hybrid (RRF),Q14,9,D76,0.014705882352941176,False,Menhut siapkan sanksi bagi 5-6 perusahaan lagi terkait karhutla
+Hybrid (RRF),Q14,10,D289,0.014492753623188406,False,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+Hybrid (RRF),Q15,1,D299,0.03278688524590164,True,Polrestabes Bandung bongkar budidaya 27 batang ganja di atap rumah
+Hybrid (RRF),Q15,2,D52,0.03200204813108039,True,Kodaeral X butuh kapal patroli tambahan di perbatasan RI-PNG
+Hybrid (RRF),Q15,3,D135,0.03200204813108039,True,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Hybrid (RRF),Q15,4,D115,0.030776515151515152,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+Hybrid (RRF),Q15,5,D172,0.015625,False,GANNAS: Penguatan rehabilitasi SAE cegah pengulangan pidana narkoba
+Hybrid (RRF),Q15,6,D146,0.015384615384615385,False,Polisi telusuri jaringan narkoba internasional di Pasar Gaung Padang
+Hybrid (RRF),Q15,7,D246,0.014925373134328358,False,Legislator dorong Polri tindak polisi gadungan catut nama polres-BNN
+Hybrid (RRF),Q15,8,D199,0.014705882352941176,False,"Jutaan obat keras disita, Kapolda Jatim: Jawa Timur harus bersih"
+Hybrid (RRF),Q15,9,D190,0.014492753623188406,False,"Polisi usut jaringan penyelundupan 3,6 kg kokain cair di Bali"
+Hybrid (RRF),Q15,10,D75,0.014285714285714285,False,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Hybrid (RRF),P1,1,D253,0.03252247488101534,True,Polda Kalteng optimalkan pembuatan sekat cegah karhutla meluas
+Hybrid (RRF),P1,2,D105,0.031024531024531024,True,Prabowo apresiasi TNI-Polri dan relawan penanganan karhutla
+Hybrid (RRF),P1,3,D151,0.031024531024531024,True,Cairan asal Brasil jadi opsi baru pemadaman karhutla
+Hybrid (RRF),P1,4,D108,0.030834914611005692,True,Mendagri ingatkan kepala daerah tegakkan larangan pembakaran lahan
+Hybrid (RRF),P1,5,D62,0.02889344262295082,True,"Malaysia angkat isu kabut asap ke ASEAN, akui upaya RI telah maksimal"
+Hybrid (RRF),P1,6,D289,0.028577260665441927,True,DPR RI dorong penegakan hukum terhadap pelaku karhutla di Sumsel
+Hybrid (RRF),P1,7,D106,0.02797067901234568,True,Dudung: Pemerintah prioritaskan mitigasi karhutla sejak dini
+Hybrid (RRF),P1,8,D113,0.027417840375586856,False,Dudung sebut Dirjen KSDAE calon Kepala BPGMN
+Hybrid (RRF),P1,9,D77,0.027205882352941177,True,Komnas HAM dorong pemulihan korban dan lingkungan pascakarhutla
+Hybrid (RRF),P1,10,D122,0.026856524873828405,True,Menhut: Jumlah polisi hutan akan ditingkatkan menjadi 70 ribu
+Hybrid (RRF),P2,1,D180,0.03252247488101534,True,Prabowo dan el-Sisi bertemu empat mata di Istana Merdeka hari ini
+Hybrid (RRF),P2,2,D182,0.03200204813108039,True,"Sukhoi TNI AU ""flypast"" di atas Lanud Halim sambut el-Sisi"
+Hybrid (RRF),P2,3,D184,0.03131881575727918,True,Presiden Mesir tiba di Jakarta untuk bertemu Prabowo Minggu
+Hybrid (RRF),P2,4,D178,0.03125763125763126,True,Prabowo terima Presiden Mesir Abdel Fattah el-Sisi di Istana Merdeka
+Hybrid (RRF),P2,5,D159,0.030309988518943745,True,Prabowo dan el-Sisi kecam pembangunan permukiman ilegal Israel
+Hybrid (RRF),P2,6,D176,0.029857397504456328,True,RI dan Mesir tandatangani MoU bidang diplomatik dan kelautan
+Hybrid (RRF),P2,7,D152,0.027272727272727275,True,"Prabowo undang kembali el-Sisi ke Indonesia, anggap RI rumah kedua"
+Hybrid (RRF),P2,8,D155,0.027119252873563218,True,"RI-Mesir perkuat kerja sama pendidikan, tambah beasiswa mahasiswa RI"
+Hybrid (RRF),P2,9,D232,0.026500526500526502,False,Ketua DPR minta IPU perkuat perdamaian usai pimpinan baru terpilih
+Hybrid (RRF),P2,10,D134,0.026041666666666664,True,"Politik kemarin, pertemuan Prabowo dengan el-Sisi hingga penanganan karhutla"
+Hybrid (RRF),P3,1,D230,0.03225806451612903,True,Menkum dorong ASEAN satukan langkah lindungi karya jurnalistik
+Hybrid (RRF),P3,2,D248,0.032018442622950824,True,Menkum: Karya jurnalis penuhi syarat pelindungan hukum harus dihormati
+Hybrid (RRF),P3,3,D245,0.03149801587301587,True,Menkum soroti hak cipta sebagai penopang jurnalisme digital
+Hybrid (RRF),P3,4,D228,0.030309988518943745,True,Menkum: Karya jurnalis miliki hak ekonomi jika masuk rezim hak cipta
+Hybrid (RRF),P3,5,D226,0.02792120864410021,True,ANTARA apresiasi pemerintah perjuangkan hak cipta karya jurnalistik
+Hybrid (RRF),P3,6,D250,0.027425373134328357,True,Menkum: Perkembangan teknologi harus seiring pelindungan karya pers
+Hybrid (RRF),P3,7,D251,0.02690100430416069,True,Kemkomdigi tekankan pentingnya pelindungan hak cipta karya jurnalistik
+Hybrid (RRF),P3,8,D69,0.026387470207694927,False,Komnas HAM periksa dasar hukum penghapusan 486 konten usai demo
+Hybrid (RRF),P3,9,D25,0.02604430914933198,False,"Bikin stiker WhatsApp dari wajah orang lain, bisa dipidana?"
+Hybrid (RRF),P3,10,D36,0.02581612258494337,False,Profil Laras Faizati
+Hybrid (RRF),P4,1,D288,0.03278688524590164,True,Ditjenpas Jatim: Redistribusi warga binaan atasi over kapasitas lapas
+Hybrid (RRF),P4,2,D119,0.03200204813108039,False,Eks Kadis Samosir dituntut 4 tahun terkait bantuan korban bencana
+Hybrid (RRF),P4,3,D296,0.031009615384615385,True,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+Hybrid (RRF),P4,4,D274,0.02919863597612958,True,Komnas HAM sebut Pemerintah punya komitmen benahi lapas
+Hybrid (RRF),P4,5,D135,0.028577260665441927,False,Polda Banten gagalkan peredaran 11 kg ganja dan sabu modus ekspedisi
+Hybrid (RRF),P4,6,D136,0.0260840108401084,False,"Eks Bupati Bengkulu Utara dituntut 4,5 tahun terkait izin tambang"
+Hybrid (RRF),P4,7,D130,0.02607709750566893,False,Puan minta pemerintah optimalkan penanganan darurat banjir di Padang
+Hybrid (RRF),P4,8,D120,0.02541827541827542,False,"MA batalkan vonis bebas, eks Direktur RSUD Gowa dipenjara 3 tahun"
+Hybrid (RRF),P4,9,D222,0.0242296918767507,False,Polda Bali selamatkan 22 ekor penyu hijau dari upaya penyelundupan
+Hybrid (RRF),P4,10,D273,0.023076923076923078,True,Bappisus sebut ada dua agenda utama benahi persoalan Lapas
+Hybrid (RRF),P5,1,D115,0.03200204813108039,True,"63 positif narkoba di MP Club, polisi dalami peran delapan orang"
+Hybrid (RRF),P5,2,D281,0.031754032258064516,True,Polrestabes Bandung gerebek kawasan Saritem terkait peredaran narkoba
+Hybrid (RRF),P5,3,D198,0.030886196246139225,True,Polrestabes Makassar perketat pintu masuk narkoba di Sulsel
+Hybrid (RRF),P5,4,D70,0.03055037313432836,True,Polri gencarkan pemberantasan narkoba lewat operasi terpadu
+Hybrid (RRF),P5,5,D275,0.02904040404040404,False,Buronan penipuan Rp50 miliar ditangkap saat liburan di Bali
+Hybrid (RRF),P5,6,D27,0.0287391216352965,False,Kronologi Jule terseret kasus vape etomidate hingga direhabilitasi
+Hybrid (RRF),P5,7,D173,0.02804284323271665,True,Bareskrim Polri gerebek sembilan sarang narkoba di Sumut
+Hybrid (RRF),P5,8,D117,0.027984344422700584,True,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+Hybrid (RRF),P5,9,D78,0.027071520029266508,False,Bareskrim gerak cepat tangkap komplotan curanmor usai terima aduan
+Hybrid (RRF),P5,10,D164,0.027031963470319637,False,Polresta Batang amankan pelaku perusakan bus tim Persib Bandung
+Hybrid (RRF),P6,1,D145,0.03252247488101534,False,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+Hybrid (RRF),P6,2,D174,0.031099324975891997,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Hybrid (RRF),P6,3,D193,0.030776515151515152,False,Dugaan perundungan Telkom University menanti laporan resmi korban
+Hybrid (RRF),P6,4,D175,0.028370221327967807,False,Polda Sultra tahan dua oknum polisi penganiaya jurnalis di Baubau
+Hybrid (RRF),P6,5,D169,0.02736726874657909,False,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+Hybrid (RRF),P6,6,D291,0.025978407557354925,False,"Kasus kekerasan mahasiswa Untad bergulir, polisi tunggu saksi"
+Hybrid (RRF),P6,7,D246,0.025708635464733027,False,Legislator dorong Polri tindak polisi gadungan catut nama polres-BNN
+Hybrid (RRF),P6,8,D168,0.025657894736842105,True,KPK panggil Wakil Ketua DPRD Pemalang pada kasus Anom Widiyantoro
+Hybrid (RRF),P6,9,D75,0.02558175373709354,True,"Hukum kemarin, Sarang narkoba digerebek hingga pembubaran ibadah"
+Hybrid (RRF),P6,10,D296,0.02513105149552883,False,Yusril: Pembenahan Pemasyarakatan jadi perhatian serius
+Hybrid (RRF),P7,1,D257,0.032266458495966696,True,Tiga anggota OPM tewas saat kontak senjata dengan TNI di Maybrat
+Hybrid (RRF),P7,2,D12,0.03149801587301587,False,Profil 3 pegawai Dinas Pertanian Jayawijaya yang tewas ditembak
+Hybrid (RRF),P7,3,D260,0.03128054740957967,False,Menhan tekankan kesiapan tempur prajurit di Perbatasan Kalbar
+Hybrid (RRF),P7,4,D206,0.03076923076923077,True,Pangkogabwilhan III sebut intelijen dukung operasi keamanan di Papua
+Hybrid (RRF),P7,5,D237,0.03055037313432836,True,TNI: Komandan operasi OPM dan dua anggota tewas di Maybrat
+Hybrid (RRF),P7,6,D154,0.03047794966520434,False,Prabowo-El-Sisi anjurkan deeskalasi konflik di Timur Tengah
+Hybrid (RRF),P7,7,D8,0.029857397504456328,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+Hybrid (RRF),P7,8,D164,0.028594771241830064,False,Polresta Batang amankan pelaku perusakan bus tim Persib Bandung
+Hybrid (RRF),P7,9,D241,0.028577260665441927,False,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Hybrid (RRF),P7,10,D45,0.02724014336917563,True,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+Hybrid (RRF),P8,1,D242,0.03278688524590164,True,Anggota DPR dorong perlindungan ojol berujung pada kesejahteraan
+Hybrid (RRF),P8,2,D34,0.0315136476426799,False,Cara membuat SIM digital resmi dengan mudah dan cepat
+Hybrid (RRF),P8,3,D68,0.030330882352941176,False,Bank Jakarta perkuat kerja sama strategis dengan BUMD dan BUMN
+Hybrid (RRF),P8,4,D14,0.0288981288981289,False,Apa itu IKD dan cara buatnya? Cek fungsi KTP digital resmi
+Hybrid (RRF),P8,5,D170,0.027236652236652236,False,Polres Kudus daftarkan 548 pekerja rentan sebagai peserta JKN-KIS
+Hybrid (RRF),P8,6,D28,0.02632034632034632,False,Cek fisik STNK 5 tahunan bayar? Ini biaya dan ketentuannya
+Hybrid (RRF),P8,7,D233,0.026263297872340427,False,"Cegah kecurangan antrean haji, pemerintah perkuat verifikasi data"
+Hybrid (RRF),P8,8,D267,0.026132699813337858,True,DPR pastikan harmonisasi aturan 3 kementerian usai Perpres Ojol terbit
+Hybrid (RRF),P8,9,D207,0.024963924963924963,True,"Politik kemarin, kasus Jeju hingga perlindungan ojol"
+Hybrid (RRF),P8,10,D8,0.024634110998406025,False,Kronologi sopir travel asal Toraja ditembak di Wamena
+Hybrid (RRF),P9,1,D224,0.03252247488101534,True,KY: Insiden PN Pati jadi pengingat perlindungan terhadap hakim
+Hybrid (RRF),P9,2,D169,0.032018442622950824,True,MA sesalkan insiden penyiraman terhadap Jubir PN Pati
+Hybrid (RRF),P9,3,D145,0.0315136476426799,True,"Dituduh terima Rp1 miliar, hakim PN Pati dibela MA usai klarifikasi"
+Hybrid (RRF),P9,4,D71,0.031024531024531024,False,Hakim MNH disanksi nonpalu 1 tahun karena menikah siri tanpa izin
+Hybrid (RRF),P9,5,D165,0.031009615384615385,True,MA imbau jajaran beri pelayanan terbaik pascainsiden PN Pati
+Hybrid (RRF),P9,6,D222,0.02797339593114241,False,Polda Bali selamatkan 22 ekor penyu hijau dari upaya penyelundupan
+Hybrid (RRF),P9,7,D119,0.026856524873828405,False,Eks Kadis Samosir dituntut 4 tahun terkait bantuan korban bencana
+Hybrid (RRF),P9,8,D218,0.026779422128259338,False,"Hukum sepekan, MK soal ijazah Gibran hingga Satgas PKH serahkan uang"
+Hybrid (RRF),P9,9,D86,0.026687875574407917,False,Bupati Syamsul Auliya minta maaf karena rusak citra Kabupaten Cilacap
+Hybrid (RRF),P9,10,D36,0.02571241401899771,False,Profil Laras Faizati
+Hybrid (RRF),P10,1,D125,0.03278688524590164,True,"Kapolri rotasi 88 perwira, PDIP ingatkan PR besar reformasi Polri"
+Hybrid (RRF),P10,2,D133,0.03200204813108039,True,Sahroni nilai rotasi pejabat Polri perlu diikuti pengawasan
+Hybrid (RRF),P10,3,D200,0.03200204813108039,True,"Polri mutasi 199 personel, Kakorlantas hingga Kapolda Lampung berganti"
+Hybrid (RRF),P10,4,D21,0.03055037313432836,False,"Daftar 26 kapolri dari masa ke masa, terbaru Suyudi Ario Seto"
+Hybrid (RRF),P10,5,D22,0.030303030303030304,False,Perjalanan karier Suyudi Ario Seto hingga jadi kapolri baru
+Hybrid (RRF),P10,6,D42,0.030117753623188408,False,Bursa Panglima TNI: Giliran matra atau kebutuhan strategis?
+Hybrid (RRF),P10,7,D144,0.029418126757516764,True,Kapolri pimpin sertijab Kakorlantas Polri dan tiga Kapolda
+Hybrid (RRF),P10,8,D91,0.029411764705882353,False,"KSAU rombak jajaran pejabat, empat posisi asisten berganti"
+Hybrid (RRF),P10,9,D174,0.029273504273504274,True,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"
+Hybrid (RRF),P10,10,D85,0.02804284323271665,False,Kapolda Jabar janji penegakan hukum adil dan transparan
+Hybrid (RRF),P11,1,D241,0.03278688524590164,True,KSAD jelaskan kronologi penggerebekan rumah dinas jadi tempat judol
+Hybrid (RRF),P11,2,D181,0.031754032258064516,True,"Politik sepekan, 204 satuan baru TNI hingga respons Gibran soal ijazah"
+Hybrid (RRF),P11,3,D271,0.031746031746031744,True,"Hukum kemarin, prajurit TNI terlibat ""judol"" hingga Plt Dirjenpas"
+Hybrid (RRF),P11,4,D239,0.03128054740957967,True,Komisi I DPR dukung TNI dalami rumah dinas jadi markas judi daring
+Hybrid (RRF),P11,5,D284,0.029083245521601686,False,Sjafrie nilai BUMN dan swasta bisa perkuat negara lewat komcad
+Hybrid (RRF),P11,6,D300,0.028594771241830064,False,"Operasi gabungan di Karang Bagu sita 51,58 gram sabu dan Rp23 juta"
+Hybrid (RRF),P11,7,D45,0.026153846153846153,False,KSAL apresiasi prajurit Marinir yang berhasil tumpas OPM
+Hybrid (RRF),P11,8,D126,0.02571241401899771,False,Prajurit Marinir latihan bela diri untuk perkuat kemampuan tempur
+Hybrid (RRF),P11,9,D117,0.025694893341952164,False,"BNNP NTB amankan empat orang dan 58,77 gram sabu di Sumbawa"
+Hybrid (RRF),P11,10,D174,0.02486025301559282,False,"Hukum kemarin, dari mutasi Polri hingga perundungan di Telkom University"

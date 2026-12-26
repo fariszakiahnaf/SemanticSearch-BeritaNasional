@@ -23,7 +23,14 @@ from src.data_loader import (
 )
 from src.notebook_snapshot import SNAPSHOT_SAMPLE_INTERACTIVE
 from src.search_engine import SearchHit, encode_e5_query
-from src.styles import method_badge, relevance_badge, svg_icon
+from src.styles import (
+    method_badge,
+    relevance_badge,
+    render_hand_drawn_compare_chart,
+    render_hand_drawn_search_charts,
+    render_writing_notebook_loader,
+    svg_icon,
+)
 from src.text_processing import ClassicPreprocessor
 from src.ui_helpers import (
     callout,
@@ -318,16 +325,30 @@ def render_search_lab(bundle: ResearchBundle) -> None:
         and not use_sem_snippets
     )
 
+    # Animasi pena sedang menulis di buku sembari memuat indeks / encoder E5 & mencari hasil
+    writing_slot = st.empty()
+    search_sig = (
+        f"{clean_q}|{view_mode}|{','.join(compare_methods)}|"
+        f"{category_filter}|{top_k}|{k1_val:.2f}|{b_val:.2f}|{k_rrf}|{use_sem_snippets}"
+    )
+    is_fresh_search = st.session_state.get("_last_search_sig") != search_sig
+    t_anim_start = time.perf_counter()
+    method_desc_label = selected_method if view_mode == "list" else " · ".join(compare_methods)
+    writing_slot.markdown(
+        render_writing_notebook_loader(clean_q, method_desc_label or "Hybrid (RRF)"),
+        unsafe_allow_html=True,
+    )
+
     if can_use_instant_precomputed:
         engine = None
         preproc_for_view = ClassicPreprocessor()
-        _render_query_transparency(clean_q, preproc_for_view, matched_qid, bundle.has_embeddings)
     else:
         engine = get_retrieval_engine(corpus_sig)
         if engine is None:
+            writing_slot.empty()
             _render_snapshot_preview_mode(bundle)
             return
-        _render_query_transparency(clean_q, engine.preprocessor, matched_qid, bundle.has_embeddings)
+        preproc_for_view = engine.preprocessor
 
     # Muat encoder Semantic E5 hanya jika query bebas atau cuplikan paragraf E5 diaktifkan
     needs_semantic = any(m in ("Semantic", "Hybrid (RRF)") for m in compare_methods)
@@ -353,18 +374,8 @@ def render_search_lab(bundle: ResearchBundle) -> None:
             elif encoder is not None:
                 query_vec = encode_e5_query(encoder, clean_q)
 
-    if semantic_err:
-        callout(f"<strong>Info Encoder Semantic:</strong> {html.escape(semantic_err)}", kind="warn")
-    elif used_precomputed_fallback and needs_semantic:
-        callout(
-            f"<strong>Replikasi Bobot Resmi Penelitian ({html.escape(matched_qid)}):</strong> "
-            "Peringkat &amp; skor diambil langsung dari <code>output/top10_semua_metode.csv</code> dengan cuplikan penuh dari "
-            "<code>output/metadata_dokumen.csv</code>. Saat berjalan di Streamlit Cloud (<code>sentence-transformers</code> terpasang), "
-            "query bebas apa pun akan di-encode langsung terhadap <code>output/embeddings_dokumen.npy</code> (300×384).",
-            kind="info",
-        )
-
     if not compare_methods:
+        writing_slot.empty()
         st.warning("Pilih minimal satu metode pencarian untuk menampilkan hasil.")
         return
 
@@ -454,6 +465,25 @@ def render_search_lab(bundle: ResearchBundle) -> None:
     # TAMPILAN 1: Daftar Editorial (Single Method)
     if view_mode == "list":
         hits, total_matched, elapsed_ms, source_note = run_single_method(selected_method)
+        if is_fresh_search:
+            rem_s = 0.60 - (time.perf_counter() - t_anim_start)
+            if rem_s > 0:
+                time.sleep(rem_s)
+            st.session_state["_last_search_sig"] = search_sig
+        writing_slot.empty()
+
+        _render_query_transparency(clean_q, preproc_for_view, matched_qid, bundle.has_embeddings)
+        if semantic_err:
+            callout(f"<strong>Info Encoder Semantic:</strong> {html.escape(semantic_err)}", kind="warn")
+        elif used_precomputed_fallback and needs_semantic:
+            callout(
+                f"<strong>Replikasi Bobot Resmi Penelitian ({html.escape(matched_qid)}):</strong> "
+                "Peringkat &amp; skor diambil langsung dari <code>output/top10_semua_metode.csv</code> dengan cuplikan penuh dari "
+                "<code>output/metadata_dokumen.csv</code>. Saat berjalan di Streamlit Cloud (<code>sentence-transformers</code> terpasang), "
+                "query bebas apa pun akan di-encode langsung terhadap <code>output/embeddings_dokumen.npy</code> (300×384).",
+                kind="info",
+            )
+
         desc = METHOD_DESCRIPTIONS[selected_method]
         src_pill = (
             '<span class="tki-doc-chip">Top-10 Resmi Notebook</span>'
@@ -463,7 +493,7 @@ def render_search_lab(bundle: ResearchBundle) -> None:
 
         st.markdown(
             f"""
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin:0.55rem 0 0.9rem 0;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin:0.55rem 0 0.6rem 0;">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
                     {method_badge(selected_method)}
                     {src_pill}
@@ -485,6 +515,8 @@ def render_search_lab(bundle: ResearchBundle) -> None:
             )
             return
 
+        st.markdown(render_hand_drawn_search_charts(hits, selected_method), unsafe_allow_html=True)
+
         if relevant_set is not None:
             hit_rel = sum(1 for h in hits if h.is_relevant)
             st.caption(f"Kecocokan terhadap Ground Truth {matched_qid}: {hit_rel}/{len(hits)} relevan di Top-{len(hits)}.")
@@ -497,6 +529,32 @@ def render_search_lab(bundle: ResearchBundle) -> None:
         results_by_method: dict[str, tuple[list[SearchHit], int, float, str]] = {}
         for m in compare_methods:
             results_by_method[m] = run_single_method(m)
+
+        if is_fresh_search:
+            rem_s = 0.60 - (time.perf_counter() - t_anim_start)
+            if rem_s > 0:
+                time.sleep(rem_s)
+            st.session_state["_last_search_sig"] = search_sig
+        writing_slot.empty()
+
+        _render_query_transparency(clean_q, preproc_for_view, matched_qid, bundle.has_embeddings)
+        if semantic_err:
+            callout(f"<strong>Info Encoder Semantic:</strong> {html.escape(semantic_err)}", kind="warn")
+        elif used_precomputed_fallback and needs_semantic:
+            callout(
+                f"<strong>Replikasi Bobot Resmi Penelitian ({html.escape(matched_qid)}):</strong> "
+                "Peringkat &amp; skor diambil langsung dari <code>output/top10_semua_metode.csv</code> dengan cuplikan penuh dari "
+                "<code>output/metadata_dokumen.csv</code>. Saat berjalan di Streamlit Cloud (<code>sentence-transformers</code> terpasang), "
+                "query bebas apa pun akan di-encode langsung terhadap <code>output/embeddings_dokumen.npy</code> (300×384).",
+                kind="info",
+            )
+
+        cmp_summary: list[tuple[str, int, int, float]] = []
+        for m in compare_methods:
+            m_hits, _tot, m_ms, _src = results_by_method[m]
+            rel_n = sum(1 for h in m_hits if h.is_relevant) if relevant_set is not None else -1
+            cmp_summary.append((m, len(m_hits), rel_n, m_ms))
+        st.markdown(render_hand_drawn_compare_chart(cmp_summary), unsafe_allow_html=True)
 
         if "BM25" in results_by_method and "Semantic" in results_by_method:
             set_b = {h.doc_id for h in results_by_method["BM25"][0]}

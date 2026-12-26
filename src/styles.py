@@ -1032,6 +1032,105 @@ def inject_notebook_search_css() -> None:
                 0 8px 20px rgba(0, 0, 0, 0.5) !important;
             color: var(--book-ink) !important;
             position: relative;
+            animation: nbBookUnfold 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes nbBookUnfold {
+            0% { opacity: 0; transform: perspective(1800px) rotateX(10deg) scale(0.95) translateY(16px); }
+            100% { opacity: 1; transform: perspective(1800px) rotateX(0deg) scale(1) translateY(0); }
+        }
+
+        /* Animasi Pena Menulis di Buku saat Menunggu Hasil Pencarian */
+        .nb-writing-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem 1.25rem;
+            margin: 0.9rem 0 1.1rem 0;
+            background: rgba(255, 251, 242, 0.86);
+            border: 1.8px dashed #6e3d1e;
+            border-radius: 14px 5px 15px 6px / 6px 14px 5px 15px;
+            box-shadow: 3px 4px 0 rgba(61, 49, 39, 0.16);
+        }
+        .nb-writing-title {
+            font-family: var(--hand);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--book-ink);
+            margin-top: 0.45rem;
+        }
+        .nb-writing-sub {
+            font-family: var(--hand-body);
+            font-size: 1.02rem;
+            color: var(--book-ink-2);
+            margin-top: 0.2rem;
+        }
+        .nb-pen-mover {
+            transform-box: fill-box;
+            animation: nbPenWrite 1.35s ease-in-out infinite;
+        }
+        .nb-ink-1 { stroke-dasharray: 170; stroke-dashoffset: 170; animation: nbInkDraw1 1.35s ease-out infinite; }
+        .nb-ink-2 { stroke-dasharray: 155; stroke-dashoffset: 155; animation: nbInkDraw2 1.35s ease-out infinite; }
+        .nb-ink-3 { stroke-dasharray: 120; stroke-dashoffset: 120; animation: nbInkDraw3 1.35s ease-out infinite; }
+        .nb-spark { animation: nbSpark 0.7s ease-in-out infinite alternate; }
+        @keyframes nbPenWrite {
+            0%   { transform: translate(0px, 0px) rotate(-4deg); }
+            16%  { transform: translate(65px, -3px) rotate(3deg); }
+            32%  { transform: translate(135px, 1px) rotate(-3deg); }
+            38%  { transform: translate(6px, 24px) rotate(-5deg); }
+            54%  { transform: translate(72px, 22px) rotate(3deg); }
+            68%  { transform: translate(128px, 25px) rotate(-2deg); }
+            74%  { transform: translate(10px, 48px) rotate(-5deg); }
+            92%  { transform: translate(104px, 46px) rotate(3deg); }
+            100% { transform: translate(0px, 0px) rotate(-4deg); }
+        }
+        @keyframes nbInkDraw1 {
+            0%   { stroke-dashoffset: 170; opacity: 1; }
+            34%  { stroke-dashoffset: 0; opacity: 1; }
+            92%  { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.25; }
+        }
+        @keyframes nbInkDraw2 {
+            0%, 34% { stroke-dashoffset: 155; opacity: 0.9; }
+            70%     { stroke-dashoffset: 0; opacity: 1; }
+            92%     { stroke-dashoffset: 0; opacity: 1; }
+            100%    { stroke-dashoffset: 0; opacity: 0.25; }
+        }
+        @keyframes nbInkDraw3 {
+            0%, 70% { stroke-dashoffset: 120; opacity: 0.9; }
+            94%     { stroke-dashoffset: 0; opacity: 1; }
+            100%    { stroke-dashoffset: 0; opacity: 0.25; }
+        }
+        @keyframes nbSpark {
+            0%   { opacity: 0.35; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.18); }
+        }
+
+        /* Animasi Lembaran Baru & Kartu Grafik Sketsa Tangan */
+        .nb-sketch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 0.65rem 0 1rem 0;
+            animation: nbPageTurnIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .nb-sketch-card {
+            background: #fffcf5;
+            border: 1.6px solid #3d3127;
+            border-radius: 16px 4px 15px 5px / 5px 15px 4px 16px;
+            padding: 0.85rem 1rem 0.65rem 1rem;
+            box-shadow: 2.5px 3.5px 0 rgba(61, 49, 39, 0.18);
+        }
+        .nb-sketch-card h4 {
+            margin: 0 0 0.35rem 0 !important;
+            font-family: var(--hand) !important;
+            font-size: 1.08rem !important;
+            color: var(--book-ink) !important;
+        }
+        @keyframes nbPageTurnIn {
+            0%   { opacity: 0; transform: perspective(1400px) rotateY(-8deg) translateX(12px); }
+            100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) translateX(0); }
         }
 
         /* Pita pembatas buku di sudut kiri atas kontainer buku */
@@ -1523,3 +1622,202 @@ def inject_notebook_search_css() -> None:
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_writing_notebook_loader(query: str, method_label: str) -> str:
+    """Animasi SVG pena menulis di buku catatan saat sedang mencari berita."""
+    q_short = query.strip()
+    if len(q_short) > 64:
+        q_short = q_short[:64] + "…"
+    return f"""
+    <div class="nb-writing-loader" role="status" aria-live="polite">
+        <svg viewBox="0 0 260 155" width="244" height="145" aria-hidden="true">
+            <defs>
+                <filter id="nbWriteWobble" x="-6%" y="-6%" width="112%" height="112%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="9" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+            </defs>
+            <g filter="url(#nbWriteWobble)">
+                <rect x="26" y="18" width="208" height="120" rx="6" fill="#fffaf0" stroke="#3d3127" stroke-width="2"/>
+                <line x1="46" y1="18" x2="46" y2="138" stroke="#d48c6a" stroke-width="1.2" stroke-opacity="0.65"/>
+                <line x1="52" y1="54" x2="216" y2="54" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+                <line x1="52" y1="78" x2="216" y2="78" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+                <line x1="52" y1="102" x2="216" y2="102" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
+            </g>
+            <path class="nb-ink-1" d="M56 50 Q 74 44, 92 50 T 130 49 T 168 50 T 202 48" fill="none" stroke="#2c2117" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="nb-ink-2" d="M56 74 Q 78 69, 98 75 T 140 73 T 194 74" fill="none" stroke="#5a3316" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="nb-ink-3" d="M56 98 Q 76 93, 98 99 T 142 97 T 170 98" fill="none" stroke="#2c2117" stroke-width="2.1" stroke-linecap="round"/>
+            <g class="nb-pen-mover">
+                <g transform="translate(56, 48)">
+                    <path d="M0 0 L8 -16 L38 -46 C42 -50, 49 -44, 45 -40 L15 -10 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M0 0 L6 -12 L13 -6 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.4" stroke-linejoin="round"/>
+                    <line x1="2" y1="-2" x2="8" y2="-8" stroke="#221b15" stroke-width="1.1"/>
+                    <circle class="nb-spark" cx="-3" cy="2" r="2.6" fill="#d98c45"/>
+                </g>
+            </g>
+        </svg>
+        <div class="nb-writing-title">Penjaga perpustakaan sedang menulis &amp; menelusuri arsip...</div>
+        <div class="nb-writing-sub">Mencocokkan <em>“{html.escape(q_short)}”</em> dengan <strong>{html.escape(method_label)}</strong> pada 300 berita ANTARA News</div>
+    </div>
+    """
+
+
+def render_hand_drawn_search_charts(hits: list, method: str) -> str:
+    """Dua grafik SVG bergaya gambar tangan (kurva skor & komposisi kategori/relevansi)."""
+    if not hits:
+        return ""
+
+    # 1. Sketsa Kurva Skor Peringkat
+    w1, h1, pl, pr, pt, pb = 340, 152, 32, 18, 22, 26
+    vals = [float(h.score) for h in hits]
+    min_v, max_v = min(vals), max(vals)
+    span = max(max_v - min_v, 1e-4)
+    pts: list[tuple[float, float, object]] = []
+    for i, hit in enumerate(hits):
+        x = pl + ((w1 - pl - pr) / 2.0 if len(hits) == 1 else (i / (len(hits) - 1)) * (w1 - pl - pr))
+        y = pt + (1.0 - (float(hit.score) - min_v) / span) * (h1 - pt - pb - 14) + 6
+        pts.append((x, y, hit))
+
+    poly = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)
+    area = f"{pts[0][0]:.1f},{h1 - pb} {poly} {pts[-1][0]:.1f},{h1 - pb}"
+    dots = "".join(
+        f'<g><title>#{i + 1} {html.escape(str(hit.doc_id))}: {float(hit.score):.4f}</title>'
+        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4.5 if i == 0 else 3.5}" '
+        f'fill="{"#e59356" if i == 0 else "#3d3127"}" stroke="#fffcf5" stroke-width="1.3"/></g>'
+        for i, (x, y, hit) in enumerate(pts)
+    )
+    pk_x, pk_y, pk_hit = pts[0]
+
+    # 2. Sketsa Batang Kategori & Relevansi
+    pol_n = sum(1 for h in hits if str(h.category).lower() == "politik")
+    huk_n = sum(1 for h in hits if str(h.category).lower() == "hukum")
+    rel_y = sum(1 for h in hits if h.is_relevant is True)
+    rel_n = sum(1 for h in hits if h.is_relevant is False)
+    bar_items = [
+        ("Politik", pol_n, "url(#nbHatchSage)"),
+        ("Hukum", huk_n, "url(#nbHatchOchre)"),
+        ("Relevan", rel_y, "url(#nbHatchGold)"),
+        ("Non-GT", rel_n, "url(#nbHatchCoral)"),
+    ]
+    w2, h2, p2l, p2b, p2t = 320, 152, 28, 28, 22
+    mx = max(1, *(v for _, v, _ in bar_items))
+    bw, gap = 42, 22
+    bars_svg = ""
+    for i, (lbl, val, fill_pat) in enumerate(bar_items):
+        bh = (val / mx) * (h2 - p2t - p2b - 12)
+        bx = p2l + 18 + i * (bw + gap)
+        by = h2 - p2b - bh
+        bars_svg += (
+            f'<g><title>{lbl}: {val}</title>'
+            f'<rect x="{bx}" y="{by:.1f}" width="{bw}" height="{max(bh, 3.0):.1f}" rx="2" '
+            f'fill="{fill_pat}" stroke="#3d3127" stroke-width="1.4" filter="url(#nbSketchWobble)"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" '
+            f'font-family="Fira Code,monospace" font-size="11" fill="#221b15">{val}</text>'
+            f'<text x="{bx + bw / 2:.1f}" y="{h2 - 9}" text-anchor="middle" '
+            f'font-family="Patrick Hand,cursive" font-size="13" fill="#4b3e33">{lbl}</text></g>'
+        )
+
+    return f"""
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="nbSketchWobble" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.55" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <pattern id="nbHatchSage" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="7" height="7" fill="#9ab095" fill-opacity="0.80"/>
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#284d2a" stroke-width="1.2" stroke-opacity="0.32"/>
+        </pattern>
+        <pattern id="nbHatchOchre" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+          <rect width="7" height="7" fill="#d29b68" fill-opacity="0.80"/>
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#6e3d17" stroke-width="1.2" stroke-opacity="0.32"/>
+        </pattern>
+        <pattern id="nbHatchGold" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <rect width="7" height="7" fill="#e8cd70" fill-opacity="0.82"/>
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#785c12" stroke-width="1.2" stroke-opacity="0.32"/>
+        </pattern>
+        <pattern id="nbHatchCoral" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+          <rect width="7" height="7" fill="#e49876" fill-opacity="0.80"/>
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#7a2a19" stroke-width="1.2" stroke-opacity="0.32"/>
+        </pattern>
+      </defs>
+    </svg>
+    <div class="nb-sketch-grid">
+      <div class="nb-sketch-card">
+        <h4>Sketsa Kurva Skor Peringkat ({html.escape(method)})</h4>
+        <svg viewBox="0 0 {w1} {h1}" width="100%" style="display:block;">
+          <g filter="url(#nbSketchWobble)">
+            <polygon points="{area}" fill="#e8cd70" fill-opacity="0.25"/>
+            <line x1="{pl}" y1="{h1 - pb}" x2="{w1 - 10}" y2="{h1 - pb}" stroke="#3d3127" stroke-width="1.6"/>
+            <path d="M{w1 - 15} {h1 - pb - 3.5} L{w1 - 8} {h1 - pb} L{w1 - 15} {h1 - pb + 3.5}" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+            <line x1="{pl}" y1="{h1 - pb}" x2="{pl}" y2="12" stroke="#3d3127" stroke-width="1.6"/>
+            <path d="M{pl - 3.5} 17 L{pl} 10 L{pl + 3.5} 17" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+            <polyline points="{poly}" fill="none" stroke="#3d3127" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          </g>
+          {dots}
+          <text x="{min(pk_x + 12, w1 - 108):.1f}" y="{max(pk_y - 7, 17):.1f}" font-family="Patrick Hand,cursive" font-size="12.5" fill="#6e3d1e">Puncak #1 ({float(pk_hit.score):.3f})</text>
+          <text x="{w1 / 2:.1f}" y="{h1 - 6}" text-anchor="middle" font-family="Patrick Hand,cursive" font-size="12.5" fill="#4b3e33">Peringkat #1 → #{len(hits)}</text>
+        </svg>
+      </div>
+      <div class="nb-sketch-card">
+        <h4>Sketsa Kategori &amp; Relevansi GT (Top-{len(hits)})</h4>
+        <svg viewBox="0 0 {w2} {h2}" width="100%" style="display:block;">
+          <g filter="url(#nbSketchWobble)">
+            <line x1="{p2l}" y1="{h2 - p2b}" x2="{w2 - 10}" y2="{h2 - p2b}" stroke="#3d3127" stroke-width="1.6"/>
+            <path d="M{w2 - 15} {h2 - p2b - 3.5} L{w2 - 8} {h2 - p2b} L{w2 - 15} {h2 - p2b + 3.5}" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+            <line x1="{p2l}" y1="{h2 - p2b}" x2="{p2l}" y2="12" stroke="#3d3127" stroke-width="1.6"/>
+            <path d="M{p2l - 3.5} 17 L{p2l} 10 L{p2l + 3.5} 17" fill="none" stroke="#3d3127" stroke-width="1.6"/>
+          </g>
+          {bars_svg}
+        </svg>
+      </div>
+    </div>
+    """
+
+
+def render_hand_drawn_compare_chart(summary_rows: list[tuple[str, int, int, float]]) -> str:
+    """Grafik sketsa tangan perbandingan antar metode untuk tampilan Adu Metode."""
+    if not summary_rows:
+        return ""
+    hatch_map = {
+        "TF-IDF": "#94a4b3",
+        "BM25": "#d29b68",
+        "Semantic": "#7ea3c4",
+        "Hybrid (RRF)": "#e59356",
+    }
+    w, row_h = 620, 34
+    h = 28 + len(summary_rows) * row_h + 14
+    max_val = max(1, *(max(rel, cnt) for _, cnt, rel, _ in summary_rows))
+    bars = ""
+    for i, (m_name, cnt, rel_cnt, ms) in enumerate(summary_rows):
+        y = 22 + i * row_h
+        col = hatch_map.get(m_name, "#c9b68f")
+        bw_total = max(6.0, (cnt / max_val) * 320.0)
+        bw_rel = max(0.0, (rel_cnt / max_val) * 320.0)
+        lbl_right = f"{rel_cnt}/{cnt} GT · {ms:.1f} ms" if rel_cnt >= 0 else f"{cnt} hasil · {ms:.1f} ms"
+        bars += (
+            f'<text x="114" y="{y + 15}" text-anchor="end" font-family="Patrick Hand,cursive" font-size="14" fill="#221b15">{html.escape(m_name)}</text>'
+            f'<rect x="122" y="{y + 2}" width="{bw_total:.1f}" height="18" rx="3" fill="{col}" fill-opacity="0.32" stroke="#3d3127" stroke-width="1.3" filter="url(#nbCmpWobble)"/>'
+        )
+        if bw_rel > 0:
+            bars += (
+                f'<rect x="122" y="{y + 2}" width="{bw_rel:.1f}" height="18" rx="3" fill="{col}" fill-opacity="0.88" stroke="#3d3127" stroke-width="1.3" filter="url(#nbCmpWobble)"/>'
+            )
+        bars += f'<text x="{130 + bw_total:.1f}" y="{y + 15}" font-family="Fira Code,monospace" font-size="11" fill="#221b15">{html.escape(lbl_right)}</text>'
+
+    return f"""
+    <div class="nb-sketch-card" style="margin:0.55rem 0 0.9rem 0;animation:nbPageTurnIn 440ms cubic-bezier(0.22,1,0.36,1) both;">
+      <h4>Sketsa Perbandingan Hasil Adu Metode (Solid = Relevan GT · Transparan = Total Top-K)</h4>
+      <svg viewBox="0 0 {w} {h}" width="100%" style="display:block;">
+        <defs>
+          <filter id="nbCmpWobble" x="-6%" y="-6%" width="112%" height="112%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="14" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.45" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <line x1="122" y1="14" x2="122" y2="{h - 10}" stroke="#3d3127" stroke-width="1.6" filter="url(#nbCmpWobble)"/>
+        {bars}
+      </svg>
+    </div>
+    """

@@ -1278,105 +1278,178 @@ def inject_notebook_search_css() -> None:
             outline-offset: 2px !important;
         }
 
-        /* Tombol bergaya kertas & stempel tinta (target sentuh >= 44px) */
-        .stButton > button {
+        /* Tombol bergaya kertas & stempel tinta — kompatibel Streamlit 1.35 s.d. 1.65+ */
+        [data-testid="stButton"] button,
+        .stButton button,
+        button[data-testid="stBaseButton-secondary"],
+        button[kind="secondary"] {
             min-height: 44px !important;
             border-radius: 9px !important;
+            background: #fffaf0 !important;
+            background-color: #fffaf0 !important;
+            color: #221b15 !important;
+            border: 1.8px solid #3d3127 !important;
+            box-shadow: 2px 3px 0 rgba(61, 49, 39, 0.28) !important;
             font-family: var(--hand-body) !important;
-            font-size: 0.98rem !important;
-            font-weight: 600 !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
             letter-spacing: 0.01em !important;
             transition: background-color 180ms var(--out), transform 180ms var(--out), box-shadow 180ms var(--out) !important;
             cursor: pointer !important;
         }
-        .stButton > button[kind="primary"] {
+        [data-testid="stButton"] button:hover,
+        .stButton button:hover,
+        button[data-testid="stBaseButton-secondary"]:hover,
+        button[kind="secondary"]:hover {
+            background: #f0e2c6 !important;
+            background-color: #f0e2c6 !important;
+            border-color: #221b15 !important;
+            color: #16100a !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 2.5px 4px 0 rgba(61, 49, 39, 0.36) !important;
+        }
+        [data-testid="stButton"] button[data-testid="stBaseButton-primary"],
+        button[data-testid="stBaseButton-primary"],
+        .stButton button[kind="primary"],
+        button[kind="primary"] {
+            background: #e3b378 !important;
             background-color: #e3b378 !important;
             color: #221b15 !important;
             border: 1.8px solid #3d3127 !important;
             box-shadow: 2px 3px 0 #3d3127 !important;
         }
-        .stButton > button[kind="primary"]:hover {
-            background-color: #d99f5b !important;
+        [data-testid="stButton"] button[data-testid="stBaseButton-primary"]:hover,
+        button[data-testid="stBaseButton-primary"]:hover,
+        .stButton button[kind="primary"]:hover,
+        button[kind="primary"]:hover {
+            background: #d69c56 !important;
+            background-color: #d69c56 !important;
             color: #16100a !important;
             transform: translateY(-1px) !important;
         }
-        .stButton > button[kind="secondary"] {
-            background-color: #fffaf0 !important;
-            color: #221b15 !important;
-            border: 1.6px solid #3d3127 !important;
-            box-shadow: 1.5px 2px 0 rgba(61, 49, 39, 0.35) !important;
-        }
-        .stButton > button[kind="secondary"]:hover {
-            background-color: #f0e3ca !important;
-            border-color: #221b15 !important;
-            color: #16100a !important;
-            transform: translateY(-1px) !important;
-        }
-        .stButton > button p {
-            color: inherit !important;
-            font-family: var(--hand-body) !important;
-            font-size: 0.98rem !important;
-            font-weight: 600 !important;
-        }
-
-        /* Input, Selectbox, MultiSelect, Slider & Checkbox bergaya sketsa buku */
-        div[data-baseweb="input"] > div,
-        div[data-baseweb="select"] > div,
-        div[data-baseweb="base-input"] > textarea {
-            background-color: #fffcf5 !important;
-            border: 1.8px solid #3d3127 !important;
-            color: #221b15 !important;
-            border-radius: 8px !important;
-            box-shadow: 2px 2px 0 rgba(61, 49, 39, 0.16) !important;
-        }
-        div[data-baseweb="input"] input,
-        div[data-baseweb="base-input"] textarea {
+        [data-testid="stButton"] button p,
+        [data-testid="stButton"] button span,
+        [data-testid="stButton"] button [data-testid="stMarkdownContainer"],
+        [data-testid="stButton"] button [data-testid="stMarkdownContainer"] p,
+        button[data-testid="stBaseButton-secondary"] p,
+        button[data-testid="stBaseButton-primary"] p {
             color: #221b15 !important;
             -webkit-text-fill-color: #221b15 !important;
+            font-family: var(--hand-body) !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+        }
+
+        /* Input Teks, Selectbox, MultiSelect — paksa latar kertas krem & tinta gelap (Streamlit 1.65+) */
+        [data-testid="stTextInput"] [data-baseweb="input"],
+        [data-testid="stTextArea"] [data-baseweb="textarea"] {
+            background: #fffcf5 !important;
+            background-color: #fffcf5 !important;
+            border: 1.8px solid #3d3127 !important;
+            border-radius: 9px !important;
+            box-shadow: 2px 2.5px 0 rgba(61, 49, 39, 0.18) !important;
+        }
+        [data-testid="stTextInput"] [data-baseweb="base-input"],
+        [data-testid="stTextInput"] [data-baseweb="input"] > div,
+        [data-testid="stTextArea"] [data-baseweb="base-input"] {
+            background: #fffcf5 !important;
+            background-color: #fffcf5 !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stTextInput"] input,
+        [data-testid="stTextArea"] textarea,
+        div[data-baseweb="input"] input,
+        div[data-baseweb="base-input"] input,
+        div[data-baseweb="base-input"] textarea {
+            background: #fffcf5 !important;
+            background-color: #fffcf5 !important;
+            color: #221b15 !important;
+            -webkit-text-fill-color: #221b15 !important;
+            caret-color: #221b15 !important;
             font-family: var(--book-serif) !important;
             font-size: 0.96rem !important;
         }
+        [data-testid="stTextInput"] input::placeholder,
         div[data-baseweb="input"] input::placeholder {
             color: #6e5f52 !important;
             -webkit-text-fill-color: #6e5f52 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stTextInput"] [data-testid="InputInstructions"] {
+            color: #5c4d40 !important;
+        }
+
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+        [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+        div[data-baseweb="select"] > div {
+            background: #fffcf5 !important;
+            background-color: #fffcf5 !important;
+            border: 1.8px solid #3d3127 !important;
+            border-radius: 9px !important;
+            color: #221b15 !important;
+            box-shadow: 2px 2.5px 0 rgba(61, 49, 39, 0.18) !important;
+        }
+        [data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+        [data-testid="stMultiSelect"] [data-baseweb="select"] > div > div {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #221b15 !important;
+        }
+        [data-testid="stSelectbox"] [data-baseweb="select"] input,
+        [data-testid="stMultiSelect"] [data-baseweb="select"] input {
+            color: #221b15 !important;
+            -webkit-text-fill-color: #221b15 !important;
+            caret-color: #221b15 !important;
         }
         div[data-baseweb="select"] span,
         div[data-baseweb="select"] div,
         div[data-baseweb="select"] svg {
             color: #221b15 !important;
-            fill: #221b15 !important;
+            fill: #3d3127 !important;
         }
         /* Dropdown popover / menu (penting karena config.toml base=dark) */
         div[data-baseweb="popover"],
+        div[data-baseweb="popover"] > div,
         ul[data-baseweb="menu"],
         ul[role="listbox"] {
+            background: #fffaf0 !important;
             background-color: #fffaf0 !important;
             color: #221b15 !important;
             border: 1.5px solid #3d3127 !important;
-            border-radius: 8px !important;
+            border-radius: 9px !important;
         }
         ul[role="listbox"] li,
-        ul[data-baseweb="menu"] li {
+        ul[data-baseweb="menu"] li,
+        li[role="option"] {
             color: #221b15 !important;
+            background: transparent !important;
             background-color: transparent !important;
             font-family: var(--book-serif) !important;
         }
         ul[role="listbox"] li:hover,
-        ul[role="listbox"] li[aria-selected="true"] {
+        ul[role="listbox"] li[aria-selected="true"],
+        li[role="option"]:hover,
+        li[role="option"][aria-selected="true"] {
+            background: #ecdab9 !important;
             background-color: #ecdab9 !important;
             color: #221b15 !important;
         }
         /* MultiSelect tag chips */
         span[data-baseweb="tag"] {
-            background-color: #e8d5b3 !important;
+            background: #e8cfa3 !important;
+            background-color: #e8cfa3 !important;
             color: #221b15 !important;
-            border: 1px solid #3d3127 !important;
+            border: 1.3px solid #3d3127 !important;
             border-radius: 6px !important;
         }
         span[data-baseweb="tag"] span,
         span[data-baseweb="tag"] svg {
             color: #221b15 !important;
             fill: #221b15 !important;
+            -webkit-text-fill-color: #221b15 !important;
         }
         /* Slider ticks & values */
         div[data-testid="stSlider"] [data-testid="stTickBarMin"],
@@ -1387,6 +1460,7 @@ def inject_notebook_search_css() -> None:
         }
         /* Expander bergaya kotak catatan lipat */
         div[data-testid="stExpander"] {
+            background: #efe4cc !important;
             background-color: #efe4cc !important;
             border: 1.6px solid #3d3127 !important;
             border-radius: 10px !important;

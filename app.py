@@ -132,19 +132,21 @@ def _inject_fullscreen_room_chrome() -> None:
             padding: 0 !important;
             z-index: 1 !important;
         }
-        /* Tombol kertas krem mengambang di pojok kanan bawah (diberi jarak dari panel Streamlit Cloud) */
-        div[data-testid="stButton"]:has(button[kind="secondary"]) {
+        /* Tombol kertas krem mengambang di pojok kanan bawah (kompatibel Streamlit 1.35-1.65+) */
+        div[data-testid="stButton"] {
             position: fixed !important;
             right: 68px !important;
             bottom: 18px !important;
             z-index: 99999 !important;
             width: auto !important;
         }
-        div[data-testid="stButton"]:has(button[kind="secondary"]) button {
+        div[data-testid="stButton"] button,
+        button[data-testid="stBaseButton-secondary"] {
             min-height: 42px !important;
             padding: 0 18px !important;
             border-radius: 999px !important;
             background: #f6efe0 !important;
+            background-color: #f6efe0 !important;
             border: 1.8px solid #3d3127 !important;
             color: #221b15 !important;
             font-family: "Patrick Hand", "Kalam", sans-serif !important;
@@ -154,13 +156,19 @@ def _inject_fullscreen_room_chrome() -> None:
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58), 2px 3px 0 #3d3127 !important;
             transition: background-color 0.2s ease, transform 0.2s ease !important;
         }
-        div[data-testid="stButton"]:has(button[kind="secondary"]) button:hover {
+        div[data-testid="stButton"] button p {
+            color: #221b15 !important;
+            -webkit-text-fill-color: #221b15 !important;
+        }
+        div[data-testid="stButton"] button:hover,
+        button[data-testid="stBaseButton-secondary"]:hover {
             background: #ebcf9b !important;
+            background-color: #ebcf9b !important;
             color: #16100a !important;
             transform: translateY(-2px) !important;
         }
         @media (max-width: 760px) {
-            div[data-testid="stButton"]:has(button[kind="secondary"]) {
+            div[data-testid="stButton"] {
                 right: 14px !important;
                 bottom: 66px !important;
             }

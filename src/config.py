@@ -165,10 +165,11 @@ REQUIRED_DATA_FILES = [
     "queries_parafrase.csv",
 ]
 
-OPTIONAL_DATA_FILES = ["stem_cache.json"]
+OPTIONAL_DATA_FILES = ["stem_cache.json", "dataset_preprocessed.csv"]
 
 OUTPUT_FILES_EXPECTED = [
     "embeddings_dokumen.npy",
+    "lexical_index.json.gz",
     "metadata_dokumen.csv",
     "evaluasi_rata2.csv",
     "evaluasi_per_query.csv",

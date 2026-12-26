@@ -288,19 +288,21 @@ def load_research_bundle() -> ResearchBundle:
     )
 
 
-@st.cache_resource(show_spinner="Membangun indeks TF-IDF & BM25 pada 300 berita...")
+@st.cache_resource(show_spinner="Memuat bobot indeks TF-IDF & BM25...")
 def get_retrieval_engine(corpus_signature: str) -> RetrievalEngine | None:
-    """Bangun RetrievalEngine menggunakan bobot embedding penelitian & indeks klasik."""
+    """Bangun RetrievalEngine memakai bobot embedding & indeks leksikal precomputed."""
     _ = corpus_signature
     bundle = load_research_bundle()
     if not bundle.is_live_corpus or bundle.docs_df is None:
         return None
     stem_cache_path = DATA_DIR / "stem_cache.json"
+    lexical_index_path = OUTPUT_DIR / "lexical_index.json.gz"
     preprocessor = ClassicPreprocessor(stem_cache_path=stem_cache_path)
     return RetrievalEngine(
         docs_df=bundle.docs_df,
         doc_embeddings=bundle.embeddings,
         preprocessor=preprocessor,
+        lexical_index_path=lexical_index_path,
     )
 
 

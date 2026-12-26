@@ -6,9 +6,12 @@ cuplikan paragraf terbaik mengikuti implementasi Tugas3_Semantic_Search.ipynb.
 
 from __future__ import annotations
 
+import gzip
+import json
 import math
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -65,6 +68,7 @@ class RetrievalEngine:
         docs_df: pd.DataFrame,
         doc_embeddings: np.ndarray | None,
         preprocessor: ClassicPreprocessor,
+        lexical_index_path: Path | None = None,
     ) -> None:
         self.docs_df = docs_df.reset_index(drop=True).copy()
         if "isi_bersih" not in self.docs_df.columns and "content" in self.docs_df.columns:
@@ -81,11 +85,15 @@ class RetrievalEngine:
             else None
         )
 
-        # Indeks klasik (TF-IDF ltc.ltc + BM25)
+        # Indeks klasik (TF-IDF ltc.ltc + BM25): muat instan dari lexical_index.json.gz bila ada
         self.tokens: dict[str, list[str]] = {}
         self.doc_len: dict[str, int] = {}
         self.inverted_index: dict[str, dict[str, int]] = {}
-        self._build_lexical_index()
+        self.used_precomputed_lexical = False
+        if lexical_index_path and lexical_index_path.exists():
+            self._load_precomputed_lexical_index(lexical_index_path)
+        else:
+            self._build_lexical_index()
 
         # Cache paragraf & embedding paragraf per doc_id (lazy untuk kecepatan CPU)
         self._paragraphs_by_doc: dict[str, list[str]] = {}
@@ -94,6 +102,22 @@ class RetrievalEngine:
             raw_body = str(row.get("isi_bersih", "") or row.get("content", ""))
             paras = [p.strip() for p in raw_body.split("\n") if len(p.split()) >= 5]
             self._paragraphs_by_doc[doc_id] = paras
+
+    def _load_precomputed_lexical_index(self, path: Path) -> None:
+        """Muat bobot indeks TF-IDF & BM25 precomputed (< 0,03 detik, tanpa stemming ulang)."""
+        with gzip.open(path, "rt", encoding="utf-8") as gz:
+            data = json.load(gz)
+        self.n_docs = int(data["n_docs"])
+        self.avgdl = float(data["avgdl"])
+        self.doc_len = {str(k): int(v) for k, v in data["doc_len"].items()}
+        self.doc_norms = {str(k): float(v) for k, v in data["doc_norms"].items()}
+        self.idf_tfidf = {str(k): float(v) for k, v in data["idf_tfidf"].items()}
+        self.idf_bm25 = {str(k): float(v) for k, v in data["idf_bm25"].items()}
+        self.inverted_index = {
+            str(t): {str(d): int(tf) for d, tf in postings.items()}
+            for t, postings in data["inv"].items()
+        }
+        self.used_precomputed_lexical = True
 
     def _build_lexical_index(self) -> None:
         text_col = "content" if "content" in self.docs_df.columns else "isi_bersih"

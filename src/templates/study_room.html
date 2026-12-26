@@ -702,7 +702,14 @@
         if (exp) expanded.push(...exp.split(" "));
         else expanded.push(w);
       }
-      return expanded.filter((w) => w.length > 1 && !STOP_ID.has(w));
+      const sc = DATA.stemCache || {};
+      const stemmed = [];
+      for (const w of expanded) {
+        if (w.length <= 1 || STOP_ID.has(w)) continue;
+        const s = /^\d+$/.test(w) ? w : (sc[w] || w);
+        if (s.length > 1 && !STOP_ID.has(s)) stemmed.push(s);
+      }
+      return stemmed;
     }
 
     const LEX_INDEX = { built: false, inv: Object.create(null), docLen: {}, avgdl: 1, idfT: {}, normT: {}, idfB: {}, docsById: {} };

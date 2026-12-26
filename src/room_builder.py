@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import streamlit as st
 
-from src.config import PROJECT_META
+from src.config import DATA_DIR, PROJECT_META
 from src.data_loader import ResearchBundle
 from src.notebook_snapshot import SNAPSHOT_CASE_STUDIES
 from src.text_processing import ABBREV
@@ -337,6 +337,15 @@ def _build_research_payload(bundle: ResearchBundle) -> dict:
         for rec in bundle.theoretical_max.to_dict(orient="records")
     ]
 
+    stem_cache_compact: dict[str, str] = {}
+    sc_path = DATA_DIR / "stem_cache.json"
+    if sc_path.exists():
+        try:
+            raw_sc = json.loads(sc_path.read_text(encoding="utf-8"))
+            stem_cache_compact = {str(k): str(v) for k, v in raw_sc.items() if k != v}
+        except Exception:
+            stem_cache_compact = {}
+
     return {
         "meta": PROJECT_META,
         "info": bundle.info,
@@ -355,6 +364,7 @@ def _build_research_payload(bundle: ResearchBundle) -> dict:
         "top10": top10_map,
         "cases": SNAPSHOT_CASE_STUDIES,
         "abbrev": ABBREV,
+        "stemCache": stem_cache_compact,
     }
 
 

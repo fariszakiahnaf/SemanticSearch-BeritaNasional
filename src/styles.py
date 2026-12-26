@@ -1032,11 +1032,28 @@ def inject_notebook_search_css() -> None:
                 0 8px 20px rgba(0, 0, 0, 0.5) !important;
             color: var(--book-ink) !important;
             position: relative;
-            animation: nbBookUnfold 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            overflow: visible;
+            animation: nbBookUnfold 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        /* Sapuan bayangan membalik lembar kertas saat memasuki Meja Live E5 */
+        .block-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 5px;
+            pointer-events: none;
+            z-index: 20;
+            background: linear-gradient(90deg, rgba(45, 28, 14, 0) 0%, rgba(255, 250, 238, 0.42) 45%, rgba(45, 28, 14, 0.26) 56%, rgba(45, 28, 14, 0) 100%);
+            animation: nbLeafSweep 720ms cubic-bezier(0.38, 0.04, 0.22, 1) forwards;
         }
         @keyframes nbBookUnfold {
-            0% { opacity: 0; transform: perspective(1800px) rotateX(10deg) scale(0.95) translateY(16px); }
-            100% { opacity: 1; transform: perspective(1800px) rotateX(0deg) scale(1) translateY(0); }
+            0% { opacity: 0; transform: perspective(2200px) rotateY(-12deg) rotateX(8deg) scale(0.95) translateY(16px); }
+            60% { opacity: 1; transform: perspective(2200px) rotateY(1.2deg) rotateX(-1deg) scale(1.004) translateY(-1px); }
+            100% { opacity: 1; transform: perspective(2200px) rotateY(0deg) rotateX(0deg) scale(1) translateY(0); }
+        }
+        @keyframes nbLeafSweep {
+            0%   { opacity: 0.9; transform: translateX(42%); }
+            100% { opacity: 0; transform: translateX(-52%); }
         }
 
         /* Halaman Kosong di Awal Sebelum User Mencari */

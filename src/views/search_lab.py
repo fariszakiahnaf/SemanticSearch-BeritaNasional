@@ -26,6 +26,7 @@ from src.search_engine import SearchHit, encode_e5_query
 from src.styles import (
     method_badge,
     relevance_badge,
+    render_blank_notebook_page,
     render_hand_drawn_compare_chart,
     render_hand_drawn_search_charts,
     render_writing_notebook_loader,
@@ -198,11 +199,11 @@ def render_search_lab(bundle: ResearchBundle) -> None:
     research_b = float(bundle.info.get("b", DEFAULT_PARAMS["b"]))
     research_k_rrf = int(bundle.info.get("k_rrf", DEFAULT_PARAMS["k_rrf"]))
 
-    # Sinkronisasi state tombol preset sebelum text_input dirender
+    # Sinkronisasi state tombol preset sebelum text_input dirender (awal kertas kosong!)
     if "_pending_query" in st.session_state:
         st.session_state["search_query_box"] = st.session_state.pop("_pending_query")
     if "search_query_box" not in st.session_state:
-        st.session_state["search_query_box"] = "penjara terlalu penuh melebihi daya tampung"
+        st.session_state["search_query_box"] = ""
     if "search_view_mode_state" not in st.session_state:
         st.session_state["search_view_mode_state"] = "list"  # "list" | "compare"
 
@@ -303,10 +304,7 @@ def render_search_lab(bundle: ResearchBundle) -> None:
 
     clean_q = query_input.strip()
     if not clean_q:
-        callout(
-            "Ketik query pencarian atau klik salah satu contoh query di atas untuk memulai pencarian di 300 berita ANTARA News.",
-            kind="info",
-        )
+        st.markdown(render_blank_notebook_page(), unsafe_allow_html=True)
         return
 
     matched_qid = _match_benchmark_query_id(bundle, clean_q)
@@ -466,7 +464,7 @@ def render_search_lab(bundle: ResearchBundle) -> None:
     if view_mode == "list":
         hits, total_matched, elapsed_ms, source_note = run_single_method(selected_method)
         if is_fresh_search:
-            rem_s = 0.60 - (time.perf_counter() - t_anim_start)
+            rem_s = 1.05 - (time.perf_counter() - t_anim_start)
             if rem_s > 0:
                 time.sleep(rem_s)
             st.session_state["_last_search_sig"] = search_sig
@@ -531,7 +529,7 @@ def render_search_lab(bundle: ResearchBundle) -> None:
             results_by_method[m] = run_single_method(m)
 
         if is_fresh_search:
-            rem_s = 0.60 - (time.perf_counter() - t_anim_start)
+            rem_s = 1.05 - (time.perf_counter() - t_anim_start)
             if rem_s > 0:
                 time.sleep(rem_s)
             st.session_state["_last_search_sig"] = search_sig

@@ -1039,26 +1039,58 @@ def inject_notebook_search_css() -> None:
             100% { opacity: 1; transform: perspective(1800px) rotateX(0deg) scale(1) translateY(0); }
         }
 
-        /* Animasi Pena Menulis di Buku saat Menunggu Hasil Pencarian */
-        .nb-writing-loader {
+        /* Halaman Kosong di Awal Sebelum User Mencari */
+        .nb-blank-sheet {
+            min-height: 290px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 1.5rem 1.25rem;
-            margin: 0.9rem 0 1.1rem 0;
-            background: rgba(255, 251, 242, 0.86);
-            border: 1.8px dashed #6e3d1e;
-            border-radius: 14px 5px 15px 6px / 6px 14px 5px 15px;
-            box-shadow: 3px 4px 0 rgba(61, 49, 39, 0.16);
+            padding: 2rem 1.4rem;
+            margin: 0.9rem 0 1rem 0;
+        }
+        .nb-blank-title {
+            font-family: var(--hand);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: rgba(61, 49, 39, 0.78);
+            margin-top: 0.55rem;
+        }
+        .nb-blank-sub {
+            font-family: var(--hand-body);
+            font-size: 1.04rem;
+            color: rgba(92, 77, 64, 0.88);
+            max-width: 44ch;
+            margin-top: 0.25rem;
+            line-height: 1.45;
+        }
+        .nb-resting-pen {
+            filter: drop-shadow(3px 6px 5px rgba(45, 28, 14, 0.22));
+            animation: nbPenRest 3.4s ease-in-out infinite alternate;
+        }
+        @keyframes nbPenRest {
+            0%   { transform: translateY(0px) rotate(-1.5deg); }
+            100% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+
+        /* Animasi Tangan & Pena Menulis di Kertas Kosong saat Menunggu Hasil */
+        .nb-writing-loader {
+            min-height: 310px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.4rem 1.25rem;
+            margin: 0.85rem 0 1.1rem 0;
         }
         .nb-writing-title {
             font-family: var(--hand);
-            font-size: 1.35rem;
+            font-size: 1.38rem;
             font-weight: 700;
             color: var(--book-ink);
-            margin-top: 0.45rem;
+            margin-top: 0.35rem;
         }
         .nb-writing-sub {
             font-family: var(--hand-body);
@@ -1068,52 +1100,82 @@ def inject_notebook_search_css() -> None:
         }
         .nb-pen-mover {
             transform-box: fill-box;
-            animation: nbPenWrite 1.35s ease-in-out infinite;
+            animation: nbHandWritePage 1.2s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
         }
-        .nb-ink-1 { stroke-dasharray: 170; stroke-dashoffset: 170; animation: nbInkDraw1 1.35s ease-out infinite; }
-        .nb-ink-2 { stroke-dasharray: 155; stroke-dashoffset: 155; animation: nbInkDraw2 1.35s ease-out infinite; }
-        .nb-ink-3 { stroke-dasharray: 120; stroke-dashoffset: 120; animation: nbInkDraw3 1.35s ease-out infinite; }
-        .nb-spark { animation: nbSpark 0.7s ease-in-out infinite alternate; }
-        @keyframes nbPenWrite {
-            0%   { transform: translate(0px, 0px) rotate(-4deg); }
-            16%  { transform: translate(65px, -3px) rotate(3deg); }
-            32%  { transform: translate(135px, 1px) rotate(-3deg); }
-            38%  { transform: translate(6px, 24px) rotate(-5deg); }
-            54%  { transform: translate(72px, 22px) rotate(3deg); }
-            68%  { transform: translate(128px, 25px) rotate(-2deg); }
-            74%  { transform: translate(10px, 48px) rotate(-5deg); }
-            92%  { transform: translate(104px, 46px) rotate(3deg); }
-            100% { transform: translate(0px, 0px) rotate(-4deg); }
+        .nb-wp-head  { stroke-dasharray: 185; stroke-dashoffset: 185; animation: nbWpDraw 1.2s ease-out infinite; }
+        .nb-wp-curve { stroke-dasharray: 190; stroke-dashoffset: 190; animation: nbWpDraw2 1.2s ease-out infinite; }
+        .nb-ink-1    { stroke-dasharray: 245; stroke-dashoffset: 245; animation: nbInkDraw1 1.2s ease-out infinite; }
+        .nb-ink-2    { stroke-dasharray: 225; stroke-dashoffset: 225; animation: nbInkDraw2 1.2s ease-out infinite; }
+        .nb-ink-3    { stroke-dasharray: 195; stroke-dashoffset: 195; animation: nbInkDraw3 1.2s ease-out infinite; }
+        .nb-spark    { animation: nbSpark 0.55s ease-in-out infinite alternate; }
+        @keyframes nbHandWritePage {
+            0%   { transform: translate(75px, 24px) rotate(-5deg); }
+            20%  { transform: translate(235px, 26px) rotate(3deg); }
+            30%  { transform: translate(42px, 98px) rotate(-6deg); }
+            48%  { transform: translate(152px, 74px) rotate(4deg); }
+            58%  { transform: translate(262px, 92px) rotate(-3deg); }
+            66%  { transform: translate(42px, 152px) rotate(-5deg); }
+            80%  { transform: translate(265px, 154px) rotate(3deg); }
+            90%  { transform: translate(48px, 182px) rotate(-4deg); }
+            100% { transform: translate(235px, 184px) rotate(3deg); }
+        }
+        @keyframes nbWpDraw {
+            0%   { stroke-dashoffset: 185; }
+            24%  { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes nbWpDraw2 {
+            0%, 22% { stroke-dashoffset: 190; }
+            52%     { stroke-dashoffset: 0; }
+            100%    { stroke-dashoffset: 0; }
         }
         @keyframes nbInkDraw1 {
-            0%   { stroke-dashoffset: 170; opacity: 1; }
-            34%  { stroke-dashoffset: 0; opacity: 1; }
-            92%  { stroke-dashoffset: 0; opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 0.25; }
+            0%, 54% { stroke-dashoffset: 245; }
+            78%     { stroke-dashoffset: 0; }
+            100%    { stroke-dashoffset: 0; }
         }
         @keyframes nbInkDraw2 {
-            0%, 34% { stroke-dashoffset: 155; opacity: 0.9; }
-            70%     { stroke-dashoffset: 0; opacity: 1; }
-            92%     { stroke-dashoffset: 0; opacity: 1; }
-            100%    { stroke-dashoffset: 0; opacity: 0.25; }
+            0%, 68% { stroke-dashoffset: 225; }
+            90%     { stroke-dashoffset: 0; }
+            100%    { stroke-dashoffset: 0; }
         }
         @keyframes nbInkDraw3 {
-            0%, 70% { stroke-dashoffset: 120; opacity: 0.9; }
-            94%     { stroke-dashoffset: 0; opacity: 1; }
-            100%    { stroke-dashoffset: 0; opacity: 0.25; }
+            0%, 80% { stroke-dashoffset: 195; }
+            98%     { stroke-dashoffset: 0; }
+            100%    { stroke-dashoffset: 0; }
         }
         @keyframes nbSpark {
             0%   { opacity: 0.35; transform: scale(0.85); }
-            100% { opacity: 1; transform: scale(1.18); }
+            100% { opacity: 1; transform: scale(1.2); }
         }
 
-        /* Animasi Lembaran Baru & Kartu Grafik Sketsa Tangan */
+        /* Animasi Lembaran Baru & Penggambaran Langsung Grafik & Hasil */
         .nb-sketch-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1rem;
             margin: 0.65rem 0 1rem 0;
             animation: nbPageTurnIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .nb-draw-curve {
+            stroke-dasharray: 560;
+            stroke-dashoffset: 560;
+            animation: nbCurveDraw 680ms 100ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .nb-draw-bar {
+            transform-box: fill-box;
+            transform-origin: bottom;
+            transform: scaleY(0);
+            animation: nbBarGrow 420ms calc(160ms + var(--bi, 0) * 90ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tki-result, .tki-cmp-item {
+            animation: nbRowWriteIn 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes nbCurveDraw { to { stroke-dashoffset: 0; } }
+        @keyframes nbBarGrow { to { transform: scaleY(1); } }
+        @keyframes nbRowWriteIn {
+            0%   { opacity: 0.15; clip-path: inset(0 100% 0 0); }
+            100% { opacity: 1; clip-path: inset(0 0 0 0); }
         }
         .nb-sketch-card {
             background: #fffcf5;
@@ -1624,41 +1686,61 @@ def inject_notebook_search_css() -> None:
     )
 
 
+def render_blank_notebook_page() -> str:
+    """Tampilan kertas buku kosong dengan pena tergeletak sebelum user mengetik pencarian."""
+    return """
+    <div class="nb-blank-sheet" aria-live="polite">
+        <svg class="nb-resting-pen" viewBox="0 0 210 110" width="194" height="100" aria-hidden="true">
+            <ellipse cx="106" cy="86" rx="76" ry="7" fill="rgba(61,49,39,0.12)"/>
+            <g transform="translate(36, 72) rotate(-14)">
+                <path d="M0 0 L18 -11 L132 -11 C141 -11, 145 -6, 145 0 C145 6, 141 11, 132 11 L18 11 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="30" y="-11" width="9" height="22" fill="#e8cd70" stroke="#221b15" stroke-width="1.4"/>
+                <path d="M0 0 L22 -9 L22 9 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.5" stroke-linejoin="round"/>
+                <line x1="2" y1="0" x2="15" y2="0" stroke="#221b15" stroke-width="1.2"/>
+                <circle cx="14" cy="0" r="1.6" fill="#221b15"/>
+                <path d="M98 -11 L134 -11 L134 -15 L100 -15" fill="none" stroke="#c2a25e" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+        </svg>
+        <div class="nb-blank-title">Lembar hasil masih kosong...</div>
+        <div class="nb-blank-sub">
+            Ketik kata kunci di kotak pencarian di atas (lalu tekan <strong>Enter</strong>) atau pilih salah satu catatan contoh query cepat — pena akan mulai menuliskan grafik sketsa dan hasil berita langsung di buku ini.
+        </div>
+    </div>
+    """
+
+
 def render_writing_notebook_loader(query: str, method_label: str) -> str:
-    """Animasi SVG pena menulis di buku catatan saat sedang mencari berita."""
+    """Animasi SVG tangan memegang pena menulis langsung di kertas kosong saat mencari."""
     q_short = query.strip()
     if len(q_short) > 64:
         q_short = q_short[:64] + "…"
     return f"""
     <div class="nb-writing-loader" role="status" aria-live="polite">
-        <svg viewBox="0 0 260 155" width="244" height="145" aria-hidden="true">
-            <defs>
-                <filter id="nbWriteWobble" x="-6%" y="-6%" width="112%" height="112%">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="9" result="noise"/>
-                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
-                </filter>
-            </defs>
-            <g filter="url(#nbWriteWobble)">
-                <rect x="26" y="18" width="208" height="120" rx="6" fill="#fffaf0" stroke="#3d3127" stroke-width="2"/>
-                <line x1="46" y1="18" x2="46" y2="138" stroke="#d48c6a" stroke-width="1.2" stroke-opacity="0.65"/>
-                <line x1="52" y1="54" x2="216" y2="54" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
-                <line x1="52" y1="78" x2="216" y2="78" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
-                <line x1="52" y1="102" x2="216" y2="102" stroke="#8a7968" stroke-width="0.9" stroke-dasharray="3 4"/>
-            </g>
-            <path class="nb-ink-1" d="M56 50 Q 74 44, 92 50 T 130 49 T 168 50 T 202 48" fill="none" stroke="#2c2117" stroke-width="2.2" stroke-linecap="round"/>
-            <path class="nb-ink-2" d="M56 74 Q 78 69, 98 75 T 140 73 T 194 74" fill="none" stroke="#5a3316" stroke-width="2.1" stroke-linecap="round"/>
-            <path class="nb-ink-3" d="M56 98 Q 76 93, 98 99 T 142 97 T 170 98" fill="none" stroke="#2c2117" stroke-width="2.1" stroke-linecap="round"/>
+        <svg viewBox="0 0 340 232" width="335" height="228" aria-hidden="true">
+            <path class="nb-wp-head" d="M84 30 Q 170 24, 256 30" fill="none" stroke="#3d3127" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="nb-wp-curve" d="M36 108 L36 58 M36 108 L152 108 M44 70 Q 76 72, 94 90 T 146 101" fill="none" stroke="#3d3127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="186" y1="108" x2="304" y2="108" stroke="#3d3127" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="202" y="62" width="22" height="46" rx="2" fill="#d29b68" fill-opacity="0.72" stroke="#3d3127" stroke-width="1.4"/>
+            <rect x="234" y="76" width="22" height="32" rx="2" fill="#e8cd70" fill-opacity="0.76" stroke="#3d3127" stroke-width="1.4"/>
+            <rect x="266" y="86" width="22" height="22" rx="2" fill="#e49876" fill-opacity="0.76" stroke="#3d3127" stroke-width="1.4"/>
+            <path class="nb-ink-1" d="M36 148 Q 95 142, 155 148 T 296 146" fill="none" stroke="#2c2117" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="nb-ink-2" d="M36 174 Q 100 169, 165 175 T 278 173" fill="none" stroke="#5a3316" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="nb-ink-3" d="M36 200 Q 92 195, 154 201 T 242 199" fill="none" stroke="#2c2117" stroke-width="2.1" stroke-linecap="round"/>
             <g class="nb-pen-mover">
-                <g transform="translate(56, 48)">
-                    <path d="M0 0 L8 -16 L38 -46 C42 -50, 49 -44, 45 -40 L15 -10 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M0 0 L6 -12 L13 -6 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.4" stroke-linejoin="round"/>
-                    <line x1="2" y1="-2" x2="8" y2="-8" stroke="#221b15" stroke-width="1.1"/>
-                    <circle class="nb-spark" cx="-3" cy="2" r="2.6" fill="#d98c45"/>
+                <g transform="translate(0, 0)">
+                    <path d="M0 0 L9 -17 L44 -52 C49 -57, 56 -50, 51 -45 L16 -10 Z" fill="#6b4428" stroke="#221b15" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M0 0 L7 -13 L14 -6 Z" fill="#e8cd70" stroke="#221b15" stroke-width="1.4" stroke-linejoin="round"/>
+                    <line x1="2" y1="-2" x2="9" y2="-9" stroke="#221b15" stroke-width="1.1"/>
+                    <ellipse cx="32" cy="-22" rx="13" ry="8" transform="rotate(-38 32 -22)" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
+                    <ellipse cx="42" cy="-16" rx="14" ry="9" transform="rotate(-24 42 -16)" fill="#e8be9e" stroke="#3d3127" stroke-width="1.4"/>
+                    <path d="M34 -34 C46 -44, 62 -36, 68 -20 L52 -8 C44 -14, 34 -22, 34 -34 Z" fill="#f0cbb0" stroke="#3d3127" stroke-width="1.4"/>
+                    <path d="M56 -28 L78 -42 L90 -24 L66 -10 Z" fill="#6b4730" stroke="#221b15" stroke-width="1.5"/>
+                    <circle class="nb-spark" cx="-3" cy="2" r="2.8" fill="#d98c45"/>
                 </g>
             </g>
         </svg>
-        <div class="nb-writing-title">Penjaga perpustakaan sedang menulis &amp; menelusuri arsip...</div>
-        <div class="nb-writing-sub">Mencocokkan <em>“{html.escape(q_short)}”</em> dengan <strong>{html.escape(method_label)}</strong> pada 300 berita ANTARA News</div>
+        <div class="nb-writing-title">Menulis hasil ke lembar buku catatan...</div>
+        <div class="nb-writing-sub">Menyusun sketsa grafik &amp; peringkat <strong>{html.escape(method_label)}</strong> untuk <em>“{html.escape(q_short)}”</em></div>
     </div>
     """
 
@@ -1710,7 +1792,7 @@ def render_hand_drawn_search_charts(hits: list, method: str) -> str:
         by = h2 - p2b - bh
         bars_svg += (
             f'<g><title>{lbl}: {val}</title>'
-            f'<rect x="{bx}" y="{by:.1f}" width="{bw}" height="{max(bh, 3.0):.1f}" rx="2" '
+            f'<rect class="nb-draw-bar" style="--bi:{i};" x="{bx}" y="{by:.1f}" width="{bw}" height="{max(bh, 3.0):.1f}" rx="2" '
             f'fill="{fill_pat}" stroke="#3d3127" stroke-width="1.4" filter="url(#nbSketchWobble)"/>'
             f'<text x="{bx + bw / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" '
             f'font-family="Fira Code,monospace" font-size="11" fill="#221b15">{val}</text>'
@@ -1753,7 +1835,7 @@ def render_hand_drawn_search_charts(hits: list, method: str) -> str:
             <path d="M{w1 - 15} {h1 - pb - 3.5} L{w1 - 8} {h1 - pb} L{w1 - 15} {h1 - pb + 3.5}" fill="none" stroke="#3d3127" stroke-width="1.6"/>
             <line x1="{pl}" y1="{h1 - pb}" x2="{pl}" y2="12" stroke="#3d3127" stroke-width="1.6"/>
             <path d="M{pl - 3.5} 17 L{pl} 10 L{pl + 3.5} 17" fill="none" stroke="#3d3127" stroke-width="1.6"/>
-            <polyline points="{poly}" fill="none" stroke="#3d3127" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <polyline class="nb-draw-curve" points="{poly}" fill="none" stroke="#3d3127" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
           </g>
           {dots}
           <text x="{min(pk_x + 12, w1 - 108):.1f}" y="{max(pk_y - 7, 17):.1f}" font-family="Patrick Hand,cursive" font-size="12.5" fill="#6e3d1e">Puncak #1 ({float(pk_hit.score):.3f})</text>

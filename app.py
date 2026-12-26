@@ -132,11 +132,11 @@ def _inject_fullscreen_room_chrome() -> None:
             padding: 0 !important;
             z-index: 1 !important;
         }
-        /* Tombol kertas krem mengambang di pojok kanan bawah -> Meja Penjaga (Live E5 Python) */
+        /* Tombol kertas krem mengambang di pojok kanan bawah (diberi jarak dari panel Streamlit Cloud) */
         div[data-testid="stButton"]:has(button[kind="secondary"]) {
             position: fixed !important;
-            right: 22px !important;
-            bottom: 20px !important;
+            right: 68px !important;
+            bottom: 18px !important;
             z-index: 99999 !important;
             width: auto !important;
         }
